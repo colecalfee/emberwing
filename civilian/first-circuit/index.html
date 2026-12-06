@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12">
+<meta name="robots" content="noindex">
+<title>Emberwing — First Circuit (review prototype)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="title">
+<section id="title" aria-label="First Circuit">
+  <p class="eyebrow">EMBERWING // FIRST CIRCUIT</p>
+  <h1>Runway 01, at dawn</h1>
+  <p class="lede">A small field in north-Georgia hill country. Cessna 172S, two miles out on a straight-in final, trimmed at 65 knots with full flaps.</p>
+  <div class="choices">
+    <button data-scenario="calm"><span>1</span>Calm air</button>
+    <button data-scenario="shift"><span>2</span>Wind change</button>
+  </div>
+  <p class="awos" id="awos"></p>
+  <dl class="controls">
+    <div><dt>Press &amp; drag</dt><dd>pitch and bank. Let go for neutral</dd></div>
+    <div><dt>W / S</dt><dd>throttle (or two-finger scroll)</dd></div>
+    <div><dt>F / V</dt><dd>flaps up / down a notch</dd></div>
+    <div><dt>[ / ]</dt><dd>trim</dd></div>
+    <div><dt>A / D</dt><dd>rudder</dd></div>
+    <div><dt>R · P · Esc</dt><dd>again · pause · menu</dd></div>
+  </dl>
+  <p class="disclaimer">Review prototype. Not approved flight training and not a substitute for instruction from a certificated flight instructor.</p>
+  <p id="loadError" hidden>The prototype could not load. Reload to try again.</p>
+</section>
+<p id="status" aria-live="off"></p>
+<div id="yoke" hidden aria-hidden="true"><i></i></div>
+<p id="toast" hidden role="status"></p>
+<p id="paused">PAUSED · P TO CONTINUE</p>
+<section id="debrief" hidden aria-live="polite">
+  <p class="eyebrow">DEBRIEF</p>
+  <h2 id="dTitle"></h2>
+  <p id="dSub"></p>
+  <ul id="dLines"></ul>
+  <div class="choices small">
+    <button id="again"><span>R</span>Fly it again</button>
+    <button data-scenario="calm"><span>1</span>Calm air</button>
+    <button data-scenario="shift"><span>2</span>Wind change</button>
+    <button id="menu"><span>Esc</span>Menu</button>
+  </div>
+</section>
+<script type="module">
+import('./src/main.js').catch((error) => { document.getElementById('loadError').hidden = false; console.error(error); });
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* Emberwing / First Circuit: same restraint as Emberwing. Small bone type, no chrome. */
+:root{
+  --ink:#0d0f12; --bone:#ece9df; --dim:rgba(236,233,223,.5); --faint:rgba(236,233,223,.3);
+  --hair:rgba(236,233,223,.16); --warm:#e8c79a; --good:#a9c9a5;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--bone);
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+canvas#view{display:block;outline:none;cursor:grab}
+body[data-mode=flying] canvas#view:active{cursor:grabbing}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible{outline:1px solid var(--bone);outline-offset:5px}
+.eyebrow{margin:0 0 12px;font:500 8px/1 var(--mono);letter-spacing:.28em;color:var(--dim)}
+
+/* Title: editorial, bottom-left, over the live view */
+#title{position:fixed;left:max(32px,3.4vw);bottom:max(30px,4.4vh);z-index:10;max-width:520px;
+  text-shadow:0 2px 18px rgba(0,0,0,.55);transition:opacity .5s ease}
+body:not([data-mode=title]) #title{opacity:0;pointer-events:none}
+#title h1{margin:0 0 12px;font-weight:500;font-size:clamp(24px,2.6vw,36px);line-height:1;letter-spacing:.02em}
+.lede{margin:0 0 18px;font-size:13px;line-height:1.55;color:rgba(236,233,223,.74);max-width:440px}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.choices button{display:flex;align-items:center;gap:10px;padding:11px 16px 11px 12px;border:1px solid var(--hair);
+  background:rgba(12,14,17,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-size:12px;letter-spacing:.06em;transition:border-color .2s,background .2s}
+.choices button:hover{border-color:rgba(236,233,223,.45);background:rgba(236,233,223,.06)}
+.choices button span{font:500 9px/1 var(--mono);color:var(--dim);border:1px solid var(--hair);padding:4px 6px;min-width:22px;text-align:center}
+.awos{margin:0 0 16px;font:500 9px/1.4 var(--mono);letter-spacing:.14em;color:var(--warm);text-transform:uppercase}
+.controls{margin:0 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px;max-width:500px}
+.controls div{display:flex;gap:8px;font-size:10px;line-height:1.5;color:var(--faint)}
+.controls dt{font-family:var(--mono);color:var(--dim);white-space:nowrap}
+.controls dd{margin:0}
+.disclaimer{margin:0;font-size:9.5px;line-height:1.5;color:var(--faint);max-width:440px}
+#loadError{color:#e3b39c;font-size:12px}
+
+/* In flight: almost nothing on screen */
+#status{position:fixed;top:max(18px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));margin:0;
+  font:500 7px/1 var(--mono);letter-spacing:.26em;color:rgba(236,233,223,.32);text-shadow:0 1px 6px rgba(0,0,0,.5);pointer-events:none}
+body[data-mode=title] #status{opacity:0}
+#toast{position:fixed;left:50%;top:34%;transform:translateX(-50%);margin:0;font:500 10px/1 var(--mono);letter-spacing:.34em;
+  color:var(--good);text-shadow:0 1px 10px rgba(0,0,0,.6);pointer-events:none;animation:fade 2.8s ease forwards}
+@keyframes fade{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}
+#paused{display:none;position:fixed;left:50%;top:30%;transform:translateX(-50%);margin:0;font:500 9px/1 var(--mono);letter-spacing:.3em;color:var(--dim)}
+body[data-mode=paused] #paused{display:block}
+
+/* Press-and-drag indicator: a faint ring at the press point and a dot for the yoke */
+#yoke{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border:1px solid rgba(236,233,223,.22);border-radius:50%;pointer-events:none}
+#yoke i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(236,233,223,.7);
+  transform:translate(var(--dx,0),var(--dy,0));box-shadow:0 0 6px rgba(0,0,0,.4)}
+
+/* Debrief */
+#debrief{position:fixed;left:max(32px,3.4vw);top:max(54px,9vh);z-index:12;max-width:560px;padding:26px 28px 22px;
+  background:linear-gradient(100deg,rgba(10,12,15,.78),rgba(10,12,15,.5) 70%,rgba(10,12,15,0));text-shadow:0 1px 10px rgba(0,0,0,.5)}
+#debrief h2{margin:0 0 6px;font:500 22px/1.1 var(--mono);letter-spacing:.18em}
+#debrief[data-outcome=goaround] h2{color:var(--good)}
+#debrief[data-outcome=accident] h2{color:#e2a48a}
+#dSub{margin:0 0 14px;font-size:13px;color:rgba(236,233,223,.8)}
+#dLines{margin:0 0 18px;padding:0;list-style:none;font-size:12px;line-height:1.6;color:rgba(236,233,223,.66)}
+#dLines li{padding-left:14px;position:relative}
+#dLines li:before{content:'';position:absolute;left:0;top:.75em;width:6px;height:1px;background:var(--faint)}
+.choices.small button{padding:8px 12px 8px 9px;font-size:11px}
+@media(max-width:700px){.controls{grid-template-columns:1fr}#title{left:18px;right:18px}.lede{font-size:12px}}
