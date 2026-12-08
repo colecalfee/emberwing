@@ -100,7 +100,23 @@ Reproduce them with `node tests/capture.mjs slide shots/clips/loose-bend-slide.m
 
 **What was actually listened to: nothing.** I can't hear audio. The mix was checked by measurement only: spectrograms, band levels, and the mixer's own log of every lift, every back-on-gas and every stone (`*.analysis.png`, `*.analysis.json`, `*.events.json` next to each clip). Those measurements are below. Whether it sounds right still needs your ears.
 
-MEASUREMENTS
+Measured from the clips' own audio. Band levels are uncalibrated FFT dB, so compare them with each other, not with anything outside these files:
+
+| | clean pass | controlled slide |
+|---|---|---|
+| Length, peak level | 15.9 s, −1.0 dBFS | 15.3 s, −0.9 dBFS |
+| Engine lifts (mixer log) | 2.1 s (braking point), 12.7 s | 5.6 s (turn-in), 10.4 s |
+| Back on the gas (mixer log) | 10.1 s (bend exit) | 6.7 s (the catch) |
+| Overrun pops | 5 | 0 (random; that lift is carried by the burble and the exhale) |
+| Stones per second, run-in straight | 4.0 (wheelspin, pulling hard) | 1.3 |
+| Stones per second, 2,985–3,025 m | 0.5 | 71 (80 while the rear is sliding, 6.8–9.5 s) |
+| Stones per second just after the bend | 4.1 (accelerating out) | 1.8 (hooked up) |
+| 5–12 kHz band, 2,985–3,025 m | −19.5 dB | −9.0 dB |
+| 1.5–5 kHz band, 2,985–3,025 m | −1.0 dB | +6.2 dB |
+
+In the slide, the stone rate and the top band follow the rear slip up, and both drop back within about half a second of the hook-up: the 5–12 kHz band goes from −7.7 dB while sliding to −18.6 dB once hooked up. The spectrograms show the lift as a sharp loss of everything above about 1 kHz, and the back-on-gas as the honk harmonics returning at once. Two things I could not settle by measuring are whether the stones read as stones rather than static, and whether the load and lift voices sound like a flat six. Those need listening.
+
+**Particles.** In the slide clip the grit shows as dark specks thrown low off the rear tyres. The fine dust hangs around the car as it straightens and drives out. In the thickest part of the slide (about 7–9 s) the dust softens the car's paint by about a third. The silhouette and the next turn stay clear. If that is too much, the knob is the haze opacity in `throwGravel` in `src/main.js`.
 
 ## Asset credits
 
