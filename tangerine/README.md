@@ -71,6 +71,37 @@ Only one photo was supplied: `reference/ref-01-profile.jpg`, a clean left-side p
 
 **Provisional, because no photo shows them:** the front face, the rear panel and tail-light band, the rear view in general, the track width and the whole cabin. These are period-plausible stand-ins and should be checked against further photos.
 
+## Sound & Slide 001: the loose bend
+
+The bend is the existing loose-surface right-hander at about 2,980–3,030 m along the route (tightest radius about 33 m). The route, the car's shape and the handling are unchanged; only sound and particles were added.
+
+**Engine (flat six).** Three states, each with its own sound:
+- **On load** (throttle held open): a resonant intake honk and induction roar open up over the main voice.
+- **On lift**: the honk collapses into a low, loose exhaust burble that wobbles at crank rate, with an intake exhale and a few overrun pops from high revs.
+- **Back on the gas** after a lift of at least 0.35 s: a short bark through the honk, an intake gulp and a driveline clunk.
+
+A lift only counts once the throttle has been held open, so feathering the key at part throttle stays a steady light load instead of a string of barks.
+
+**Gravel.** Rolling straight on loose ground is a low granular hiss with the odd stone. As the rear slips sideways, a broad, toneless wash of ploughed gravel rises and individual stones start hitting the floorpan and wheel wells: hard clicks, some with a short metallic ring, some dull knocks, spread left to right. The rate follows the rear tyres' sideways scrub, from about one stone a second up to roughly 80. When the tyres hook up, the wash and the stones fall away within a quarter of a second. There is no skid squeal, smoke loop or music.
+
+**What you see in the chase view.**
+- Heavy grit and small stones come off a sliding or spinning rear tyre: dark, low and fast, on short ballistic arcs that end where they land.
+- Fine dust is thrown at the same time, a few faint particles at a time. It is pulled along in the car's wake for a moment and rises slowly, so it is still hanging in the light around the car as it straightens and drives out. It brightens slightly when you look toward the sun through it.
+
+Neither effect appears unless the tyres are actually sliding.
+
+**The clips** are in `shots/clips/`. Each is one uncut take: no edits inside the pass, and the full audio track is game audio only.
+- `loose-bend-clean.mp4`: on the gas down the run-in, lift and brake for the bend, feather through at about 10.7 m/s, back on the gas at the exit.
+- `loose-bend-slide.mp4`: on the gas into the bend at about 17 m/s, then lift, flick the handbrake at turn-in, catch it with opposite lock and the throttle, hold 20–25° of slip for about 2 s, then straighten and hook up.
+
+Both were driven with keyboard input by `tests/capture.mjs`. They start from the same route position and speed. This container cannot run the game in real time, so the capture steps game time exactly 1/60 s per frame and grabs every second frame (30 fps). It logs every sound call, then replays the log through the same `Audio` class into an `OfflineAudioContext`. The pictures and sound are the game's own; only the clock is stepped.
+
+Reproduce them with `node tests/capture.mjs slide shots/clips/loose-bend-slide.mp4` (or `clean …`) while the server is running, then run `python3 tests/analyze_audio.py shots/clips/loose-bend-slide`.
+
+**What was actually listened to: nothing.** I can't hear audio. The mix was checked by measurement only: spectrograms, band levels, and the mixer's own log of every lift, every back-on-gas and every stone (`*.analysis.png`, `*.analysis.json`, `*.events.json` next to each clip). Those measurements are below. Whether it sounds right still needs your ears.
+
+MEASUREMENTS
+
 ## Asset credits
 
 - **three.js r180** (MIT, © 2010–2025 three.js authors): `vendor/three.module.js`, `vendor/three.core.js`. The licence is in `vendor/THREE-LICENSE.txt`.
@@ -80,7 +111,7 @@ Only one photo was supplied: `reference/ref-01-profile.jpg`, a clean left-side p
 ## Known limitations
 
 - **Performance is unmeasured on real hardware.** All testing ran on software WebGL (SwiftShader) in a Linux container, at a few frames per second. There is no Mac, GPU or frame-rate result. The renderer lowers its own resolution when frames run long (`?fps` shows it).
-- **Sound was checked by its gain levels only.** No one has listened to it: the mix, the flat-six character and the footstep difference between dirt and concrete need a pass on real speakers.
+- **Sound has been measured but not heard.** I can't listen. The loose-bend mix was checked with spectrograms and the mixer's event log (see Sound & Slide 001). The rest of the game was checked only by gain levels. The flat-six character, the gravel and the footstep difference between dirt and concrete all need a pass on real speakers.
 - **One reference photo.** The front face, rear, tail lights and cabin are provisional (see above).
 - **The takeoff is assisted.** You control the throttle, a little rudder and the rotation. After liftoff the climb, the turn and the view back are scripted. There is no free flight.
 - **On foot** you are a first-person camera with no visible body. The hangar has wall and prop collision, but nothing to climb.

@@ -1,0 +1,59 @@
+{
+ "file": "shots/clips/loose-bend-slide.clip.wav",
+ "seconds": 15.27,
+ "sample_rate": 48000,
+ "peak_dbfs": -0.9,
+ "straight_run_in": {
+  "t": [
+   1.0,
+   4.0
+  ],
+  "engine_40_400": 30.3,
+  "honk_400_1500": 17.9,
+  "gravel_1500_5000": -1.3,
+  "air_5000_12000": -18.8,
+  "stones_per_s": 1.3
+ },
+ "rear_sliding": {
+  "t": [
+   6.82,
+   9.45
+  ],
+  "engine_40_400": 33.5,
+  "honk_400_1500": 22.8,
+  "gravel_1500_5000": 8.0,
+  "air_5000_12000": -7.7,
+  "stones_per_s": 80.2
+ },
+ "bend_2985_3025": {
+  "t": [
+   6.48,
+   9.55
+  ],
+  "engine_40_400": 32.2,
+  "honk_400_1500": 20.6,
+  "gravel_1500_5000": 6.2,
+  "air_5000_12000": -9.0,
+  "stones_per_s": 71.3
+ },
+ "after_hookup_3035_3060": {
+  "t": [
+   10.28,
+   11.92
+  ],
+  "engine_40_400": 30.5,
+  "honk_400_1500": 18.0,
+  "gravel_1500_5000": -0.2,
+  "air_5000_12000": -18.6,
+  "stones_per_s": 1.8
+ },
+ "engine_lifts_at": [
+  5.6,
+  10.42
+ ],
+ "engine_back_on_gas_at": [
+  6.73
+ ],
+ "overrun_crackles": 0,
+ "stones_total": 241
+}
