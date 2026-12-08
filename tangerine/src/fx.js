@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { radialTexture } from './geom.js';
 import { SUN_DIR } from './world.js';
 
-const MAX = 1400;
+const MAX = 2000;
 
 export class Dust {
   constructor(scene) {
@@ -16,6 +16,7 @@ export class Dust {
     this.attrAlpha = new Float32Array(MAX);
     this.attrCol = new Float32Array(MAX * 3);
     this.alpha0 = new Float32Array(MAX);
+    this.hang = new Uint8Array(MAX); // 1 = fine haze that hangs in the air
     this.next = 0;
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage));
@@ -29,16 +30,20 @@ export class Dust {
         uScale: { value: 600 },
         uFogColor: { value: new THREE.Color() },
         uFogDensity: { value: 0.0001 },
-        uSun: { value: new THREE.Vector3(SUN_DIR.x, SUN_DIR.y, SUN_DIR.z) },
+        uSun: { value: new THREE.Vector3(SUN_DIR.x, SUN_DIR.y, SUN_DIR.z).normalize() },
       },
       vertexShader: `
         attribute float aSize; attribute float aAlpha; attribute vec3 aCol;
-        uniform float uScale; varying float vAlpha; varying vec3 vCol; varying float vDepth;
+        uniform float uScale; uniform vec3 uSun; varying float vAlpha; varying vec3 vCol; varying float vDepth;
         void main(){
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vec4 mv = viewMatrix * wp;
           gl_Position = projectionMatrix * mv;
           gl_PointSize = min(aSize * uScale / max(0.5, -mv.z), 900.0);
-          vAlpha = aAlpha; vCol = aCol; vDepth = -mv.z;
+          // fine dust scatters light forward: brighter when you look toward the sun through it
+          float fwd = max(0.0, dot(normalize(wp.xyz - cameraPosition), uSun));
+          float glow = pow(fwd, 5.0);
+          vAlpha = aAlpha * (1.0 + 0.9 * glow); vCol = aCol * (1.0 + 0.7 * glow); vDepth = -mv.z;
         }`,
       fragmentShader: `
         uniform sampler2D tex; uniform vec3 uFogColor; uniform float uFogDensity;
@@ -64,8 +69,9 @@ export class Dust {
     this.wind = new THREE.Vector3(0.9, 0, -0.3); // gentle drift
   }
 
-  emit(x, y, z, vx, vy, vz, size, life, color, alpha) {
+  emit(x, y, z, vx, vy, vz, size, life, color, alpha, hang = 0) {
     const i = this.next;
+    this.hang[i] = hang;
     this.next = (this.next + 1) % MAX;
     this.pos[i * 3] = x; this.pos[i * 3 + 1] = y; this.pos[i * 3 + 2] = z;
     this.vel[i * 3] = vx; this.vel[i * 3 + 1] = vy; this.vel[i * 3 + 2] = vz;
@@ -85,21 +91,108 @@ export class Dust {
       const a = (this.age[i] += dt);
       const t = a / this.life[i];
       if (t >= 1) { this.life[i] = 0; this.attrAlpha[i] = 0; continue; }
-      const drag = Math.exp(-dt * 1.6);
+      const h = this.hang[i];
+      const drag = Math.exp(-dt * (h ? 2.6 : 1.6));
       this.vel[i * 3] = this.vel[i * 3] * drag + this.wind.x * dt * 0.8;
-      this.vel[i * 3 + 1] = this.vel[i * 3 + 1] * drag + 0.25 * dt;
+      this.vel[i * 3 + 1] = this.vel[i * 3 + 1] * drag + (h ? 0.06 : 0.25) * dt;
       this.vel[i * 3 + 2] = this.vel[i * 3 + 2] * drag + this.wind.z * dt * 0.8;
       this.pos[i * 3] += this.vel[i * 3] * dt;
       this.pos[i * 3 + 1] += this.vel[i * 3 + 1] * dt;
       this.pos[i * 3 + 2] += this.vel[i * 3 + 2] * dt;
-      this.attrSize[i] = this.size0[i] * (0.5 + 2.6 * Math.sqrt(t));
-      this.attrAlpha[i] = this.alpha0[i] * Math.min(1, t * 8) * (1 - t) * (1 - t);
+      if (h) {
+        // haze: blooms slowly, holds, then thins away over several seconds
+        this.attrSize[i] = this.size0[i] * (0.6 + 2.2 * Math.sqrt(t));
+        this.attrAlpha[i] = this.alpha0[i] * Math.min(1, t * 5) * (1 - t * t);
+      } else {
+        this.attrSize[i] = this.size0[i] * (0.5 + 2.6 * Math.sqrt(t));
+        this.attrAlpha[i] = this.alpha0[i] * Math.min(1, t * 8) * (1 - t) * (1 - t);
+      }
     }
     const g = this.points.geometry;
     g.attributes.position.needsUpdate = true;
     g.attributes.aSize.needsUpdate = true;
     g.attributes.aAlpha.needsUpdate = true;
     g.attributes.aCol.needsUpdate = true;
+  }
+}
+
+// Heavy grit and small stones thrown by a sliding or spinning tyre: low, fast, dark,
+// on a ballistic arc that ends where it lands. Short-lived by design.
+const GMAX = 900;
+export class Grit {
+  constructor(scene) {
+    this.pos = new Float32Array(GMAX * 3);
+    this.vel = new Float32Array(GMAX * 3);
+    this.floor = new Float32Array(GMAX);
+    this.life = new Float32Array(GMAX);
+    this.age = new Float32Array(GMAX);
+    this.size = new Float32Array(GMAX);
+    this.alpha = new Float32Array(GMAX);
+    this.col = new Float32Array(GMAX * 3);
+    this.next = 0;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aSize', new THREE.BufferAttribute(this.size, 1).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aAlpha', new THREE.BufferAttribute(this.alpha, 1).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aCol', new THREE.BufferAttribute(this.col, 3).setUsage(THREE.DynamicDrawUsage));
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
+    this.mat = new THREE.ShaderMaterial({
+      uniforms: { uScale: { value: 600 } },
+      vertexShader: `
+        attribute float aSize; attribute float aAlpha; attribute vec3 aCol;
+        uniform float uScale; varying float vAlpha; varying vec3 vCol;
+        void main(){
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = clamp(aSize * uScale / max(0.5, -mv.z), 1.5, 14.0);
+          vAlpha = aAlpha; vCol = aCol;
+        }`,
+      fragmentShader: `
+        varying float vAlpha; varying vec3 vCol;
+        void main(){
+          vec2 c = gl_PointCoord - 0.5;
+          float r = dot(c, c);
+          if (r > 0.25 || vAlpha < 0.01) discard;
+          gl_FragColor = vec4(vCol, vAlpha * smoothstep(0.25, 0.12, r));
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+      transparent: true,
+      depthWrite: false,
+    });
+    this.points = new THREE.Points(g, this.mat);
+    this.points.frustumCulled = false;
+    this.points.renderOrder = 6;
+    scene.add(this.points);
+  }
+  emit(x, y, z, vx, vy, vz, size, floorY, color) {
+    const i = this.next;
+    this.next = (this.next + 1) % GMAX;
+    this.pos[i * 3] = x; this.pos[i * 3 + 1] = y; this.pos[i * 3 + 2] = z;
+    this.vel[i * 3] = vx; this.vel[i * 3 + 1] = vy; this.vel[i * 3 + 2] = vz;
+    this.floor[i] = floorY; this.age[i] = 0; this.life[i] = 1.6; this.size[i] = size;
+    const k = 0.45 + Math.random() * 0.3; // darker than the dust: these are stones, not powder
+    this.col[i * 3] = color.r * k; this.col[i * 3 + 1] = color.g * k; this.col[i * 3 + 2] = color.b * k;
+    this.alpha[i] = 0.95;
+  }
+  clear() { this.life.fill(0); this.alpha.fill(0); this.points.geometry.attributes.aAlpha.needsUpdate = true; }
+  update(dt) {
+    for (let i = 0; i < GMAX; i++) {
+      if (this.life[i] <= 0) { this.alpha[i] = 0; continue; }
+      this.age[i] += dt;
+      const j = i * 3;
+      const drag = Math.exp(-dt * 0.35);
+      this.vel[j] *= drag; this.vel[j + 2] *= drag;
+      this.vel[j + 1] -= 9.81 * dt;
+      this.pos[j] += this.vel[j] * dt; this.pos[j + 1] += this.vel[j + 1] * dt; this.pos[j + 2] += this.vel[j + 2] * dt;
+      if (this.pos[j + 1] < this.floor[i] || this.age[i] > this.life[i]) { this.life[i] = 0; this.alpha[i] = 0; continue; }
+      this.alpha[i] = 0.95 * Math.min(1, (this.life[i] - this.age[i]) * 6);
+    }
+    const g = this.points.geometry;
+    g.attributes.position.needsUpdate = true;
+    g.attributes.aAlpha.needsUpdate = true;
+    g.attributes.aCol.needsUpdate = true;
+    g.attributes.aSize.needsUpdate = true;
   }
 }
 

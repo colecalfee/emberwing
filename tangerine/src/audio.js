@@ -68,11 +68,11 @@ export class Audio {
   }
 
   /** Call from a user gesture. */
-  start() {
-    if (this.started) { this.ctx.resume(); return; }
+  start(offlineCtx = null) {
+    if (this.started) { if (!this.offline) this.ctx.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    const ctx = (this.ctx = new AC());
+    if (!AC && !offlineCtx) return;
+    const ctx = (this.ctx = offlineCtx || new AC());
     this.started = true;
     const now = ctx.currentTime;
 
@@ -135,12 +135,46 @@ export class Audio {
     e.fan = this.osc('sine', 600, e.out, 0.0);
     e.intake = this.loop(this.pink, 'bandpass', 300, 1.2, e.out, 0);
     e.mech = this.loop(this.white, 'bandpass', 3200, 2, e.out, 0);
+    // the flat six's uneven beat: a slow wobble at crank rate on the main voice
+    e.wob = this.osc('sine', 12, null, 1);
+    e.wobGain = ctx.createGain(); e.wobGain.gain.value = 0;
+    e.wob.o.connect(e.wobGain).connect(e.pre.gain);
+
+    // ON LOAD: the same voices driven hard into a resonant intake honk
+    e.loadIn = ctx.createGain(); e.loadIn.gain.value = 1;
+    e.o1.g.connect(e.loadIn); e.o2.g.connect(e.loadIn);
+    e.loadShaper = ctx.createWaveShaper(); e.loadShaper.curve = this.softClip(6);
+    e.honk = ctx.createBiquadFilter(); e.honk.type = 'bandpass'; e.honk.frequency.value = 400; e.honk.Q.value = 2.4;
+    e.honkLp = ctx.createBiquadFilter(); e.honkLp.type = 'lowpass'; e.honkLp.frequency.value = 2400;
+    e.loadGain = ctx.createGain(); e.loadGain.gain.value = 0;
+    e.loadIn.connect(e.loadShaper).connect(e.honk).connect(e.honkLp).connect(e.loadGain).connect(e.out);
+    // tip-in bark rides the same honk with its own envelope
+    e.barkGain = ctx.createGain(); e.barkGain.gain.value = 0;
+    e.honkLp.connect(e.barkGain).connect(e.out);
+    e.roar = this.loop(this.pink, 'bandpass', 900, 1.6, e.out, 0); // induction roar, only under load
+
+    // ON LIFT: a low, loose exhaust burble (half-order voice + breath, wobbling at crank rate)
+    e.overIn = ctx.createGain(); e.overIn.gain.value = 1;
+    e.o2.g.connect(e.overIn);
+    e.overNoise = this.loop(this.brown, 'lowpass', 500, 0.7, e.overIn, 0.9);
+    e.overLp = ctx.createBiquadFilter(); e.overLp.type = 'lowpass'; e.overLp.frequency.value = 420; e.overLp.Q.value = 3;
+    e.overGain = ctx.createGain(); e.overGain.gain.value = 0;
+    e.overAm = ctx.createGain(); e.overAm.gain.value = 1;
+    e.overIn.connect(e.overLp).connect(e.overAm).connect(e.overGain).connect(e.out);
+    e.overWob = ctx.createGain(); e.overWob.gain.value = 0;
+    e.wob.o.connect(e.overWob).connect(e.overAm.gain);
+    this.engState = { lifted: false, liftT: 9, onT: 0, peakThr: 0, crackleT: 0, thrPrevLoad: 0 };
 
     // ---- surface under the tyres ----
     this.roll = this.loop(this.brown, 'lowpass', 260, 0.7, this.carBus, 0);
     this.hiss = this.loop(this.pink, 'bandpass', 900, 0.8, this.carBus, 0);
     this.grit = this.loop(this.crunch, 'bandpass', 2400, 0.8, this.carBus, 0);
-    this.slide = this.loop(this.pink, 'bandpass', 1500, 1.3, this.carBus, 0);
+    // gravel being ploughed sideways by a sliding tyre: a broad granular wash, no tone
+    this.slide = this.loop(this.crunch, 'bandpass', 750, 0.55, this.carBus, 0);
+    this.slideLow = this.loop(this.brown, 'lowpass', 220, 0.7, this.carBus, 0);
+    this.stoneBus = ctx.createGain(); this.stoneBus.gain.value = 1;
+    this.stoneBus.connect(this.carBus);
+    this.slipEnv = 0;
 
     // ---- plane engine ----
     this.pl = {};
@@ -211,9 +245,9 @@ export class Audio {
   }
 
   // ---- one-shots -----------------------------------------------------------
-  burst({ freq = 1000, q = 1, dur = 0.08, gain = 0.3, type = 'bandpass', dest = null, rate = 1, buffer = null, attack = 0.002 }) {
+  burst({ freq = 1000, q = 1, dur = 0.08, gain = 0.3, type = 'bandpass', dest = null, rate = 1, buffer = null, attack = 0.002, when = 0, pan = null }) {
     if (!this.ctx) return;
-    const ctx = this.ctx, t = ctx.currentTime;
+    const ctx = this.ctx, t = ctx.currentTime + when;
     const src = ctx.createBufferSource();
     src.buffer = buffer || this.white;
     src.playbackRate.value = rate;
@@ -222,13 +256,15 @@ export class Audio {
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(gain, t + attack);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(f).connect(g).connect(dest || this.sfx);
-    src.start(t, Math.random());
+    let out = dest || this.sfx;
+    if (pan !== null && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan; p.connect(out); out = p; }
+    src.connect(f).connect(g).connect(out);
+    src.start(t, Math.random() * (src.buffer.duration - dur - 0.1));
     src.stop(t + dur + 0.05);
   }
-  thud(freq = 70, dur = 0.18, gain = 0.4, dest = null) {
+  thud(freq = 70, dur = 0.18, gain = 0.4, dest = null, when = 0) {
     if (!this.ctx) return;
-    const ctx = this.ctx, t = ctx.currentTime;
+    const ctx = this.ctx, t = ctx.currentTime + when;
     const o = ctx.createOscillator();
     o.type = 'sine';
     o.frequency.setValueAtTime(freq * 1.6, t);
@@ -279,12 +315,67 @@ export class Audio {
     this._cleanup = [o, lfo];
   }
 
+  // ---- engine and gravel one-shots ------------------------------------------
+  ping(freq, dur, gain, when, dest, pan) {
+    const ctx = this.ctx, t = ctx.currentTime + when;
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(freq * 0.94, t + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.001); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    let out = dest;
+    if (pan !== null && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan; p.connect(out); out = p; }
+    o.connect(g).connect(out); o.start(t); o.stop(t + dur + 0.02);
+  }
+  /** a single stone off the tyre: hard click, sometimes a ringing floorpan hit or a dull wheel-well knock */
+  stone(when, se) {
+    const r = Math.random();
+    const amp = (0.3 + 0.7 * Math.random() ** 2) * (0.35 + 0.65 * Math.min(1, se));
+    const pan = (Math.random() - 0.5) * 1.2;
+    if (r < 0.62) {
+      this.burst({ freq: 2600 + Math.random() * 4200, q: 5 + Math.random() * 9, dur: 0.012 + Math.random() * 0.022, gain: 0.32 * amp, attack: 0.0006, dest: this.stoneBus, when, pan });
+    } else if (r < 0.9) {
+      this.burst({ freq: 1800 + Math.random() * 1600, q: 3, dur: 0.018, gain: 0.26 * amp, attack: 0.0006, dest: this.stoneBus, when, pan });
+      this.ping(900 + Math.random() * 1500, 0.05 + Math.random() * 0.05, 0.07 * amp, when, this.stoneBus, pan);
+    } else {
+      this.burst({ freq: 260 + Math.random() * 180, q: 1.2, dur: 0.07, gain: 0.32 * amp, attack: 0.001, dest: this.stoneBus, when, pan, type: 'lowpass' });
+      this.burst({ freq: 1200, q: 1.5, dur: 0.02, gain: 0.12 * amp, attack: 0.0006, dest: this.stoneBus, when, pan });
+    }
+  }
+  /** overrun: one pop/crackle out of the exhaust */
+  crackle(when, rpm) {
+    const big = Math.random() < 0.25;
+    this.burst({ freq: big ? 180 + Math.random() * 120 : 500 + Math.random() * 700, q: big ? 0.9 : 1.6, dur: big ? 0.06 : 0.018 + Math.random() * 0.02,
+      gain: (big ? 0.2 : 0.09) * (0.5 + Math.random() * 0.5) * clamp(rpm / 4500, 0.4, 1.2), attack: 0.0008, type: big ? 'lowpass' : 'bandpass', dest: this.carBus, when, pan: (Math.random() - 0.5) * 0.3 });
+  }
+  /** the throttle closes: the intake exhales and the honk drops away */
+  liftBreath(rpm) {
+    const ctx = this.ctx, t = ctx.currentTime;
+    const n = clamp(rpm / 6000, 0.3, 1.1);
+    const src = ctx.createBufferSource(); src.buffer = this.pink;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
+    f.frequency.setValueAtTime(900 * n + 300, t); f.frequency.exponentialRampToValueAtTime(220, t + 0.35);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16 * n, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    src.connect(f).connect(g).connect(this.carBus); src.start(t, Math.random() * 2); src.stop(t + 0.45);
+  }
+  /** back on the gas: bark through the honk, an intake gulp and a driveline clunk */
+  tipIn(rpm, depth) {
+    const ctx = this.ctx, t = ctx.currentTime, e = this.eng;
+    const n = clamp(rpm / 6000, 0.3, 1.1);
+    const bg = e.barkGain.gain;
+    bg.cancelScheduledValues(t); bg.setValueAtTime(0, t);
+    bg.linearRampToValueAtTime((0.45 + 0.35 * n) * (0.6 + 0.4 * depth), t + 0.025);
+    bg.setTargetAtTime(0, t + 0.06, 0.09);
+    this.burst({ freq: 380 + 260 * n, q: 1.3, dur: 0.24, gain: 0.2 * (0.6 + 0.4 * depth), attack: 0.012, buffer: this.pink, dest: this.carBus });
+    this.thud(46, 0.13, 0.16 * depth, this.carBus);
+    this.burst({ freq: 160, q: 1, dur: 0.06, gain: 0.08 * depth, type: 'lowpass', dest: this.carBus });
+  }
+
   // ---- per-frame update ------------------------------------------------------
   /**
    * s: { dt, car: {on, rpm, load, speed, surf weights, slip, airborne}, wind, interior, plane: {on, rpm, speed}, ticking }
    */
   update(s) {
-    if (!this.ctx || this.ctx.state !== 'running') return;
+    if (!this.ctx || (this.ctx.state !== 'running' && !this.offline)) return;
     const dt = s.dt;
     this.t += dt;
     const set = (p, v, tc) => this.set(p, v, tc);
@@ -304,46 +395,105 @@ export class Audio {
 
     const c = s.car;
     const e = this.eng;
-    // engine
+    const es = this.engState;
+    const sp = c.speed;
+    const ground = c.grounded ? 1 : 0;
+    // ---- engine: three distinct states ----
+    // ON LOAD  - throttle held: intake honk and induction roar open up, the voice hardens.
+    // ON LIFT  - throttle released: honk collapses, a low wobbling burble and crackle on the overrun.
+    // TIP-IN   - back on the gas after a lift: a short bark through the honk and a driveline clunk.
+    const thr = c.on ? (c.thr ?? c.load) : 0;
     if (c.on) {
       const rpm = Math.max(500, c.rpm);
       const fire = (rpm / 60) * 3;
+      const n = rpm / 7000;
       set(e.o1.o.frequency, fire, 0.02);
       set(e.o2.o.frequency, fire * 0.5, 0.02);
       set(e.o3.o.frequency, fire / 3, 0.02);
       set(e.o4.o.frequency, fire * 2, 0.02);
+      set(e.wob.o.frequency, rpm / 60 / 2, 0.02);
       set(e.fan.o.frequency, (rpm / 60) * 1.8 * 11, 0.05);
-      set(e.fan.g.gain, 0.006 + 0.012 * (rpm / 7000), 0.1);
-      const load = c.load;
-      const n = rpm / 7000;
-      set(e.filter.frequency, 260 + 900 * n + 2300 * load * (0.4 + n), 0.04);
-      set(e.pre.gain, 0.35 + 0.9 * load, 0.04);
-      set(e.out.gain, (0.16 + 0.26 * load + 0.12 * n) * (c.shiftDip ? 0.6 : 1), 0.05);
-      set(e.intake.g.gain, 0.05 + 0.25 * load * n, 0.05);
+      set(e.fan.g.gain, 0.006 + 0.012 * n, 0.1);
+
+      // transitions (smoothed throttle, so a shift cut is not mistaken for a lift)
+      if (!es.lifted && thr < 0.22 && es.peakThr > 0.55) {
+        es.lifted = true; es.liftT = 0; es.crackleT = 0;
+        this.liftBreath(rpm);
+      } else if (es.lifted && thr > 0.5) {
+        es.lifted = false;
+        if (es.liftT > 0.25 && rpm > 1500) this.tipIn(rpm, Math.min(1, es.liftT / 0.8));
+        es.peakThr = thr;
+      }
+      if (es.lifted) es.liftT += dt; else es.onT += dt;
+      es.peakThr = es.lifted ? Math.max(thr, 0) : Math.max(es.peakThr, thr);
+      if (!es.lifted && thr < 0.22) es.peakThr = Math.max(0, es.peakThr - dt * 2);
+
+      const load = c.load; // throttle x shift cut
+      const dip = c.shiftDip ? 0.6 : 1;
+      // base voice
+      set(e.filter.frequency, 240 + 700 * n + 2100 * load * (0.4 + n), load > es.thrPrevLoad ? 0.03 : 0.12);
+      set(e.pre.gain, 0.32 + 0.75 * load, 0.04);
+      set(e.out.gain, (0.16 + 0.2 * load + 0.12 * n) * dip, 0.05);
+      set(e.mech.g.gain, 0.01 + 0.035 * n + 0.02 * (1 - load) * n, 0.1);
+      set(e.o2.g.gain, 0.14 + 0.08 * (1 - load), 0.1);
+      set(e.wobGain.gain, 0.05 + 0.1 * (1 - load), 0.1);
+      // load layer
+      set(e.loadGain.gain, load * (0.35 + 0.6 * n) * dip, load > 0.4 ? 0.035 : 0.09);
+      set(e.honk.frequency, 230 + fire * 1.15, 0.03);
+      set(e.honkLp.frequency, 1200 + 2600 * n, 0.05);
+      set(e.roar.g.gain, load * (0.03 + 0.16 * n * n), 0.05);
+      set(e.roar.f.frequency, 500 + fire * 2.2, 0.05);
+      set(e.intake.g.gain, 0.04 + 0.2 * load * n, 0.05);
       set(e.intake.f.frequency, fire * 2.5, 0.05);
-      set(e.mech.g.gain, 0.01 + 0.04 * n, 0.1);
-      set(e.o2.g.gain, 0.16 + 0.12 * (1 - load), 0.1); // burble on the overrun
+      // lift layer: strongest just after the lift, settling as revs fall
+      const over = (1 - load) * clamp((rpm - 1100) / 2600, 0, 1);
+      const fresh = es.lifted ? 0.55 + 0.45 * Math.exp(-es.liftT / 1.4) : 0.55;
+      set(e.overGain.gain, over * fresh * 0.6, es.lifted ? 0.05 : 0.04);
+      set(e.overLp.frequency, 160 + fire * 0.9, 0.05);
+      set(e.overWob.gain, over * 0.7, 0.08);
+      es.thrPrevLoad = load;
+
+      // overrun crackle: dense right after a lift from high revs, thinning out
+      if (es.lifted && rpm > 2400) {
+        es.crackleT += dt;
+        const rate = (16 * Math.exp(-es.liftT / 0.6) + 1.5 * clamp((rpm - 3000) / 2500, 0, 1)) * clamp((rpm - 2400) / 1800, 0, 1);
+        let k = rate * dt;
+        while (k > 0) { if (Math.random() < k) this.crackle(Math.random() * dt, rpm); k -= 1; }
+      }
     } else {
       set(e.out.gain, 0, c.stopTc ?? 0.12);
+      set(e.loadGain.gain, 0, 0.1); set(e.overGain.gain, 0, 0.1); set(e.roar.g.gain, 0, 0.1);
+      es.lifted = false; es.peakThr = 0; es.liftT = 9;
     }
-    // overrun pops
-    if (c.on && c.load < 0.05 && c.rpm > 3800 && Math.random() < dt * 3) {
-      this.burst({ freq: 260 + Math.random() * 200, q: 1.2, dur: 0.05, gain: 0.12, dest: this.carBus });
-    }
-    // tyres & surface
-    const sp = c.speed;
+
+    // ---- tyres & surface ----
     const sw = c.surf || [];
     const crunch = c.crunch ?? 0;
     const rough = sw[1] || 0, concrete = sw[5] || 0, desert = sw[4] || 0;
-    const ground = c.grounded ? 1 : 0;
     const spN = clamp(sp / 40, 0, 1.4);
+    // rear slide: m/s of sideways scrub at the rear tyres (plus wheelspin)
+    const slideV = c.slideV ?? 0;
+    const slipTarget = ground * clamp(slideV / 4.5, 0, 1.3);
+    // build quickly, let go quickly once the tyres hook up
+    this.slipEnv += (slipTarget - this.slipEnv) * (1 - Math.exp(-dt / (slipTarget > this.slipEnv ? 0.07 : 0.16)));
+    const se = this.slipEnv;
     set(this.roll.g.gain, ground * (0.25 + 0.5 * rough + 0.3 * desert) * spN * (1 - 0.6 * concrete), 0.08);
     set(this.roll.f.frequency, 160 + 300 * spN + 200 * rough, 0.1);
-    set(this.hiss.g.gain, ground * (0.03 + 0.05 * (1 - crunch)) * spN, 0.08);
+    set(this.hiss.g.gain, ground * (0.025 + 0.04 * (1 - crunch)) * spN, 0.08);
     set(this.hiss.f.frequency, concrete > 0.5 ? 650 : 1000 + 600 * spN, 0.1);
-    set(this.grit.g.gain, ground * crunch * clamp(sp / 12, 0, 1) * 0.55, 0.06);
-    set(this.grit.src.playbackRate, 0.5 + clamp(sp / 25, 0, 1.6), 0.1);
-    set(this.slide.g.gain, ground * clamp(c.slip * 1.6, 0, 1) * clamp(sp / 8, 0, 1) * (0.25 + 0.5 * crunch) * (1 - concrete * 0.5), 0.05);
+    // straight-line gravel stays a low hiss; it brightens and thickens with the slide
+    set(this.grit.g.gain, ground * crunch * clamp(sp / 12, 0, 1) * (0.2 + 0.35 * se), 0.06);
+    set(this.grit.f.frequency, 1500 + 1600 * se, 0.08);
+    set(this.grit.src.playbackRate, 0.45 + clamp(sp / 30, 0, 1.2) + 0.3 * se, 0.1);
+    const wash = se * clamp(sp / 6, 0, 1) * (0.2 + 0.8 * crunch) * (1 - concrete * 0.7);
+    set(this.slide.g.gain, wash * 0.75, 0.03);
+    set(this.slide.f.frequency, 600 + 500 * se, 0.06);
+    set(this.slide.src.playbackRate, 0.55 + 0.35 * se, 0.08);
+    set(this.slideLow.g.gain, wash * 0.5, 0.04);
+    // stones off the tyre, hitting the floorpan and wheel wells
+    const stoneRate = ground * crunch * (1.2 * clamp(sp / 18, 0, 1) + 110 * Math.pow(Math.min(se, 1.3), 1.5)) * clamp(sp / 4, 0, 1);
+    let ks = stoneRate * dt;
+    while (ks > 0) { if (Math.random() < ks) this.stone(Math.random() * dt, se); ks -= 1; }
     set(this.rush.g.gain, Math.pow(clamp(sp / 50, 0, 1.4), 2) * 0.32, 0.15);
     set(this.rush.f.frequency, 500 + sp * 22, 0.2);
 
@@ -376,11 +526,13 @@ export class Audio {
   reset() {
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
-    for (const prm of [this.eng.out.gain, this.pl.out.gain, this.roll.g.gain, this.hiss.g.gain, this.grit.g.gain, this.slide.g.gain, this.rush.g.gain]) {
+    for (const prm of [this.eng.out.gain, this.pl.out.gain, this.roll.g.gain, this.hiss.g.gain, this.grit.g.gain, this.slide.g.gain, this.slideLow.g.gain, this.rush.g.gain, this.eng.loadGain.gain, this.eng.overGain.gain, this.eng.barkGain.gain, this.eng.roar.g.gain]) {
       prm.cancelScheduledValues(now);
       prm.setValueAtTime(0, now);
     }
     if (this._cleanup) for (const n of this._cleanup) { try { n.stop(); } catch { /* already stopped */ } }
     this._cleanup = null;
+    this.slipEnv = 0;
+    Object.assign(this.engState, { lifted: false, liftT: 9, peakThr: 0 });
   }
 }

@@ -8,7 +8,7 @@ import { buildHangar } from './hangar.js';
 import { buildPlane, PLANE, PLANE_DOOR } from './plane.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
-import { Dust, Tracks, contactShade } from './fx.js';
+import { Dust, Grit, Tracks, contactShade } from './fx.js';
 import { CameraRig } from './camera.js';
 import { clamp, lerp, smoothstep, damp } from './noise.js';
 
@@ -113,11 +113,26 @@ const K = (k) => `<kbd>${k}</kbd>`;
 // ---------------------------------------------------------------------------
 // World
 const input = new Input();
-const audio = new Audio();
+// ?capture: a test-only mode that steps the game frame by frame and logs every sound call,
+// so a pass can be recorded uncut on a machine that cannot run it in real time.
+// The log is then played through the same Audio class into an OfflineAudioContext.
+const CAPTURE = params.has('capture');
+const audioLog = [];
+let capFrame = 0;
+function makeRecorder(real) {
+  return new Proxy(real, {
+    get(t, k) {
+      const v = t[k];
+      if (typeof v !== 'function' || k === 'constructor') return v;
+      return (...args) => { audioLog.push([capFrame, k, JSON.parse(JSON.stringify(args))]); if (k === 'setMuted') t.muted = args[0]; };
+    },
+  });
+}
+const audio = CAPTURE ? makeRecorder(new Audio()) : new Audio();
 const rig = new CameraRig(camera);
 rig.reduced = settings.reduced;
 
-let land, car, phys, hangar, plane, dust, tracks, shade;
+let land, car, phys, hangar, plane, dust, grit, tracks, shade;
 const colliderPlane = [];
 
 const G = {
@@ -179,6 +194,7 @@ async function init() {
   plane = buildPlane();
   hangar.root.add(plane.root);
   dust = new Dust(scene);
+  grit = new Grit(scene);
   tracks = new Tracks(scene);
   shade = contactShade();
   scene.add(shade);
@@ -224,6 +240,7 @@ function resetWorld() {
   G.camView = 'chase';
   resetPlaneState();
   dust.clear();
+  grit.clear();
   tracks.clear();
   audio.reset();
   show(hud.end, false);
@@ -456,6 +473,7 @@ function updateCarFx(dt) {
       }
       n -= 1;
     }
+    if (!w.front && pr.crunch > 0.25) throwGravel(w, pr, dt);
     // tyre tracks
     const sw = w.surf;
     const strength = clamp(0.06 * sw[0] + 0.12 * sw[1] + 0.42 * sw[2] + 0.16 * sw[3] + 0.4 * sw[4] + 0.2 * sw[6] + slip * 0.25, 0, 0.5) * (1 - sw[5]);
@@ -466,6 +484,51 @@ function updateCarFx(dt) {
   }
   if (phys.lastImpact > 1.5) { audio.impact(phys.lastImpact); }
   phys.lastImpact = 0;
+}
+
+// A rear tyre that is sliding or spinning on loose ground throws heavy grit low and fast,
+// and leaves fine dust behind that hangs in the light for several seconds.
+const _pv = new THREE.Vector3(), _rel = new THREE.Vector3(), _hz = new THREE.Color();
+function throwGravel(w, pr, dt) {
+  const scrub = phys.speed * Math.sin(Math.max(0, Math.min(1.2, w.latSlip) - pr.peak * 0.8));
+  const spin = Math.max(0, Math.min(2, w.longSlip) - 0.6) * 0.8;
+  const slideV = scrub + spin;
+  if (slideV < 0.35) return;
+  // ground velocity of the contact patch
+  _rel.subVectors(w.cp, phys.pos);
+  _pv.crossVectors(phys.angVel, _rel).add(phys.vel);
+  const lat = _pv.dot(_v); // car-right component
+  const side = Math.sign(lat) || 1;
+  const k = Math.min(1.5, slideV / 3) * Math.min(1, pr.crunch);
+  let n = Math.min(60 * k * dt, 6);
+  while (n > 0) {
+    if (Math.random() < n) {
+      const out = (1.2 + Math.random() * 3.2) * Math.min(1, scrub / 2);
+      const back = (1.5 + Math.random() * 4.5) * Math.min(1, spin / 1.5);
+      const big = Math.random() < 0.12;
+      grit.emit(
+        w.cp.x + _v.x * side * 0.14 + (Math.random() - 0.5) * 0.2, w.cp.y + 0.06, w.cp.z + _v.z * side * 0.14 + (Math.random() - 0.5) * 0.2,
+        _pv.x * 0.55 + _v.x * side * out - carFwd.x * back + (Math.random() - 0.5) * 1.4,
+        0.5 + Math.random() * (big ? 1.2 : 2.4),
+        _pv.z * 0.55 + _v.z * side * out - carFwd.z * back + (Math.random() - 0.5) * 1.4,
+        big ? 0.09 + Math.random() * 0.04 : 0.03 + Math.random() * 0.04, w.cp.y - 0.03, _dc,
+      );
+    }
+    n -= 1;
+  }
+  // fine haze: few, faint, long-lived; it is what you see hanging after the car has straightened
+  _hz.copy(_dc).multiplyScalar(1.12);
+  let h = Math.min(pr.dust * 12 * Math.min(1.2, slideV / 2.5) * dt, 2);
+  while (h > 0) {
+    if (Math.random() < h) {
+      dust.emit(
+        w.cp.x + (Math.random() - 0.5) * 0.8, w.cp.y + 0.25 + Math.random() * 0.3, w.cp.z + (Math.random() - 0.5) * 0.8,
+        _pv.x * 0.18 + _v.x * side * 0.6 + (Math.random() - 0.5) * 0.8, 0.15 + Math.random() * 0.45, _pv.z * 0.18 + _v.z * side * 0.6 + (Math.random() - 0.5) * 0.8,
+        1.1 + Math.random() * 0.9, 6 + Math.random() * 3.5, _hz, 0.05 + Math.random() * 0.035, 1,
+      );
+    }
+    h -= 1;
+  }
 }
 
 function updateWalker(dt) {
@@ -650,6 +713,7 @@ function update(dt) {
   updateCarVisual(dt);
   if (G.state === 'driving' || G.state === 'parked' || G.state === 'starting') updateCarFx(dt);
   dust.update(dt);
+  grit.update(dt);
 
   if (G.timing) G.driveTime += dt;
   if (G.ticking > 0) G.ticking += dt;
@@ -745,9 +809,11 @@ function update(dt) {
 
 function feedAudio(dt) {
   _surfAvg.fill(0);
-  let crunch = 0, slip = 0, grounded = 0;
+  let crunch = 0, slip = 0, grounded = 0, slideV = 0;
   for (const w of phys.wheels) {
     if (!w.contact) continue;
+    // sideways scrub (m/s) past the grip peak at the rear tyres, plus wheelspin
+    if (!w.front) slideV += 0.5 * (phys.speed * Math.sin(Math.max(0, Math.min(1.2, w.latSlip) - w.props.peak * 0.8)) + Math.max(0, Math.min(2, w.longSlip) - 0.6) * 0.8);
     grounded++;
     for (let k = 0; k < 7; k++) _surfAvg[k] += w.surf[k] * 0.25;
     crunch += w.props.crunch * 0.25;
@@ -759,6 +825,8 @@ function feedAudio(dt) {
     on: phys.engineOn,
     rpm: phys.rpm,
     load: phys.load,
+    thr: phys.throttle,
+    slideV: planeRolling ? 0 : slideV,
     speed: planeRolling ? P.speed : (G.state === 'airborne' || G.state === 'end' ? 0 : phys.speed),
     surf: planeRolling ? [0, 0, 0, 0, 0, 1, 0] : _surfAvg,
     crunch: planeRolling ? 0 : crunch,
@@ -838,6 +906,7 @@ function pausedInput() {
 let last = performance.now();
 let ema = 16.7, slowT = 0, fastT = 0, fpsT = 0, fpsFrames = 0, fpsText = '';
 function loop(now) {
+  if (CAPTURE) return; // frames are stepped by __tangerine.capStep
   requestAnimationFrame(loop);
   let dt = (now - last) / 1000;
   last = now;
@@ -870,6 +939,61 @@ canvas.focus();
 // Hooks used by the automated browser checks (read-only state + helpers)
 window.__tangerine = {
   G, settings,
+  // capture mode: advance n frames of 1/60 s each; optionally render and return a JPEG of the last one
+  capStep(n = 1, shot = false, w = 0, h = 0) {
+    for (let i = 0; i < n; i++) {
+      update(1 / 60);
+      input.endFrame();
+      capFrame++;
+    }
+    if (!shot) return null;
+    if (w && (canvas.width !== w || canvas.height !== h)) { renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    renderer.render(scene, camera);
+    return canvas.toDataURL('image/jpeg', 0.92);
+  },
+  capMark() { return capFrame; },
+  // render the logged sound calls from frame f0 on into a WAV (base64), 48 kHz stereo
+  async capAudio(f0, f1) {
+    const fps = 60, sr = 48000;
+    const len = Math.ceil(((f1 - f0) / fps + 0.5) * sr);
+    const ctx = new OfflineAudioContext(2, len, sr);
+    const a = new Audio();
+    a.offline = true; a.muted = false;
+    a.start(ctx);
+    // replay everything before f0 instantly (state such as engine on, tickers) is rebuilt by the per-frame updates
+    const byFrame = new Map();
+    for (const [f, k, args] of audioLog) {
+      if (k === 'start' || k === 'setPaused' || k === 'setMuted') continue;
+      if (f < f0 || f >= f1) continue;
+      if (!byFrame.has(f)) byFrame.set(f, []);
+      byFrame.get(f).push([k, args]);
+    }
+    const apply = (list) => { for (const [k, args] of list) a[k](...args); };
+    for (const [f, list] of byFrame) {
+      const t = (f - f0) / fps;
+      if (t <= 0) { apply(list); continue; }
+      ctx.suspend(t).then(() => { apply(list); ctx.resume(); });
+    }
+    const buf = await ctx.startRendering();
+    // 16-bit PCM WAV
+    const n = buf.length, ch = 2, bytes = 44 + n * ch * 2;
+    const dv = new DataView(new ArrayBuffer(bytes));
+    const wr = (o, str) => { for (let i = 0; i < str.length; i++) dv.setUint8(o + i, str.charCodeAt(i)); };
+    wr(0, 'RIFF'); dv.setUint32(4, bytes - 8, true); wr(8, 'WAVE'); wr(12, 'fmt '); dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true); dv.setUint16(22, ch, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * ch * 2, true);
+    dv.setUint16(32, ch * 2, true); dv.setUint16(34, 16, true); wr(36, 'data'); dv.setUint32(40, n * ch * 2, true);
+    const L = buf.getChannelData(0), R = buf.getChannelData(1);
+    let o = 44, peak = 0;
+    for (let i = 0; i < n; i++) {
+      const l = Math.max(-1, Math.min(1, L[i])), r = Math.max(-1, Math.min(1, R[i]));
+      peak = Math.max(peak, Math.abs(l), Math.abs(r));
+      dv.setInt16(o, l * 32767, true); dv.setInt16(o + 2, r * 32767, true); o += 4;
+    }
+    const u8 = new Uint8Array(dv.buffer);
+    let bin = '';
+    for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return { wav: btoa(bin), peak, calls: audioLog.length };
+  },
   get phys() { return phys; },
   get audio() { return audio; },
   get pixelRatio() { return pixelRatio; },
