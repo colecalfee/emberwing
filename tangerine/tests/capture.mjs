@@ -8,9 +8,13 @@
 //   node tests/capture.mjs clean  out/clean.mp4
 //   node tests/capture.mjs slide  out/slide.mp4
 //   node tests/capture.mjs slide  --probe        (no frames: prints a per-step trace)
+//   node tests/capture.mjs clean  out/engine.mp4 --engines=v001,v002
+//        one drive, one set of frames, the audio rendered once per engine with the same seed
+//        (so the gravel, wind and everything else is sample-identical), each engine's level
+//        trimmed so the clips match in integrated loudness, muxed to out/engine-<id>.mp4
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import path from 'node:path';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -19,6 +23,8 @@ const [mode = 'clean', out = 'shots/clips/clip.mp4', ...rest] = process.argv.sli
 const PROBE = out === '--probe' || rest.includes('--probe');
 const AUDIO_ONLY = rest.includes('--audio-only');           // trace + wav, no frames
 const STILLS = (rest.find((a) => a.startsWith('--stills=')) || '').slice(9).split(',').filter(Boolean).map(Number); // frames at these route metres only
+const ENGINES = (rest.find((a) => a.startsWith('--engines=')) || '').slice(10).split(',').filter(Boolean);
+const SEED = 20261208;
 const W = 1280, H = 720;
 const URL = process.env.TANGERINE_URL || 'http://localhost:4173/';
 
@@ -173,16 +179,61 @@ if (PROBE || STILLS.length || (STILLS.length === 0 && rest.some((a) => a.startsW
 
 writeFileSync(out.replace(/\.mp4$/, '.trace.txt'), trace.join('\n') + '\n');
 writeFileSync(out.replace(/\.mp4$/, '.meta.json'), JSON.stringify({ mode, startS: START_S, preroll: (clip0 - pre0) / 60, frames30: nShot, url: URL + '?capture', viewport: [W, H] }, null, 1));
+const trim = ((clip0 + 2 - pre0) / 60).toFixed(4); // frame k shows game time clip0 + 2(k+1)
+const clipSecs = String(nShot / 30);
+const ff = (args) => execFileSync('/usr/bin/ffmpeg', ['-y', '-loglevel', 'error', ...args]);
+// integrated loudness (EBU R128) of a WAV, from ffmpeg's ebur128 filter
+const lufsOf = (wav) => {
+  const r = spawnSync('/usr/bin/ffmpeg', ['-hide_banner', '-nostats', '-i', wav, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], { encoding: 'utf8' });
+  const m = /I:\s+(-?[\d.]+) LUFS/.exec(r.stderr); return m ? +m[1] : NaN;
+};
 // audio from the start of the preroll (so the ambience has settled), trimmed to the clip
+async function renderAudio(base, opts) {
+  const res = await page.evaluate(([a, b, o]) => window.__tangerine.capAudio(a, b, o), [pre0, clip1, opts]);
+  const wavPath = base + '.wav';
+  writeFileSync(wavPath, Buffer.from(res.wav, 'base64'));
+  ff(['-ss', trim, '-i', wavPath, '-t', clipSecs, base + '.clip.wav']);
+  return { ...res, wavPath, clipWav: base + '.clip.wav' };
+}
+const mux = (wavPath, mp4) => ff(['-framerate', '30', '-i', path.join(framesDir, '%05d.jpg'),
+  '-ss', trim, '-i', wavPath, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium',
+  '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4]);
+
+if (ENGINES.length) {
+  const base = out.replace(/\.mp4$/, '');
+  // 1) the same mix with each engine silenced: everything else must come out sample-identical
+  const silent = [];
+  for (const id of ENGINES) silent.push(await renderAudio(`${base}-${id}-noengine`, { engine: id, engineTrim: 0, seed: SEED }));
+  const pcm = silent.map((r) => Buffer.from(r.wav, 'base64'));
+  let diff = 0; for (let i = 44; i < Math.min(pcm[0].length, pcm[1].length); i += 2) diff = Math.max(diff, Math.abs(pcm[0].readInt16LE(i) - pcm[1].readInt16LE(i)));
+  // 2) each engine, trimmed to the first one's integrated loudness
+  const report = { seed: SEED, trimSeconds: +trim, clipSeconds: +clipSecs, gravelOnlyMaxSampleDiff: diff, engines: {} };
+  let target = null;
+  for (const id of ENGINES) {
+    let t = 1, r, L;
+    for (let it = 0; it < 6; it++) {
+      r = await renderAudio(`${base}-${id}`, { engine: id, engineTrim: t, seed: SEED });
+      L = lufsOf(r.clipWav);
+      if (target === null) { target = L; break; }
+      if (Math.abs(L - target) <= 0.2) break;
+      t *= Math.pow(10, (target - L) / 20);
+    }
+    report.engines[id] = { engineTrim: +t.toFixed(4), lufs: L, peak: +r.peak.toFixed(3), events: r.events.filter((e) => e[1] !== 'stone').map((e) => [+(e[0] - +trim).toFixed(2), e[1]]), stones: r.events.filter((e) => e[1] === 'stone').length };
+    writeFileSync(`${base}-${id}.events.json`, JSON.stringify({ trim: +trim, events: r.events, slipEnv: r.slipTrace }));
+  }
+  await browser.close();
+  for (const id of ENGINES) mux(`${base}-${id}.wav`, `${base}-${id}.mp4`);
+  writeFileSync(`${base}.compare.json`, JSON.stringify(report, null, 1));
+  console.log(JSON.stringify(report, null, 1));
+  process.exit(0);
+}
+
 const { wav, peak, calls, events, slipTrace } = await page.evaluate(([a, b]) => window.__tangerine.capAudio(a, b), [pre0, clip1]);
 const wavPath = out.replace(/\.mp4$/, '.wav');
 writeFileSync(wavPath, Buffer.from(wav, 'base64'));
 writeFileSync(out.replace(/\.mp4$/, '.events.json'), JSON.stringify({ trim: (clip0 + 2 - pre0) / 60, events, slipEnv: slipTrace }));
 console.log(`audio: peak ${peak.toFixed(3)}, ${calls} logged calls`);
 await browser.close();
-const trim = ((clip0 + 2 - pre0) / 60).toFixed(4); // frame k shows game time clip0 + 2(k+1)
-if (!AUDIO_ONLY) execFileSync('/usr/bin/ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(framesDir, '%05d.jpg'),
-  '-ss', trim, '-i', wavPath, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium',
-  '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out]);
-execFileSync('/usr/bin/ffmpeg', ['-y', '-loglevel', 'error', '-ss', trim, '-i', wavPath, '-t', String(nShot / 30), wavPath.replace(/\.wav$/, '.clip.wav')]);
+if (!AUDIO_ONLY) mux(wavPath, out);
+ff(['-ss', trim, '-i', wavPath, '-t', clipSecs, wavPath.replace(/\.wav$/, '.clip.wav')]);
 console.log('wrote', AUDIO_ONLY ? wavPath : out, nShot, 'frames');

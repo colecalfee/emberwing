@@ -964,14 +964,19 @@ window.__tangerine = {
   },
   capMark() { return capFrame; },
   // render the logged sound calls from frame f0 on into a WAV (base64), 48 kHz stereo
-  async capAudio(f0, f1) {
+  // opts: { engine: 'v001' renders the Sound & Slide 001 engine for comparison, engineTrim, seed }
+  async capAudio(f0, f1, opts = {}) {
     const fps = 60, sr = 48000;
     const len = Math.ceil(((f1 - f0) / fps + 0.5) * sr);
     const ctx = new OfflineAudioContext(2, len, sr);
     const a = new Audio();
     a.offline = true; a.muted = false;
     a.events = []; a.slipTrace = [];
+    if (opts.seed != null) a.seed = opts.seed >>> 0;
+    if (opts.engineTrim != null) a.engineTrim = opts.engineTrim;
+    if (opts.engine === 'v001') a.EngineClass = (await import('../dev/engine001.js')).Engine001;
     a.start(ctx);
+    await a.ready;
     // replay everything before f0 instantly (state such as engine on, tickers) is rebuilt by the per-frame updates
     const byFrame = new Map();
     for (const [f, k, args] of audioLog) {
