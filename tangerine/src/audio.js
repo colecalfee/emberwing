@@ -1,6 +1,6 @@
 // All sound is synthesised at runtime with WebAudio (no samples, no licences).
 // Audio starts only after the first user gesture. Mute persists across replays.
-import { clamp, lerp } from './noise.js';
+import { clamp, lerp, store } from './noise.js';
 
 const MUTE_KEY = 'tangerine.muted';
 
@@ -58,7 +58,7 @@ function impulseResponse(ctx, seconds = 2.2, decay = 2.6) {
 export class Audio {
   constructor() {
     this.ctx = null;
-    this.muted = localStorage.getItem(MUTE_KEY) === '1';
+    this.muted = store.get(MUTE_KEY) === '1';
     this.started = false;
     this.ticks = [];
     this.t = 0;
@@ -238,7 +238,7 @@ export class Audio {
 
   setMuted(m) {
     this.muted = m;
-    localStorage.setItem(MUTE_KEY, m ? '1' : '0');
+    store.set(MUTE_KEY, m ? '1' : '0');
     if (this.ctx) this.set(this.master.gain, m ? 0 : 0.75, 0.05);
   }
   setPaused(p) {

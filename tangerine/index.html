@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tangerine / The Drive In</title>
+<meta name="claude:search" content="A short driving game in a desert: start a matte-orange rally car, drive an authored dirt route over a crest to an isolated hangar, park, walk to a small propeller plane and take off. Keyboard controls, procedural engine and gravel sound, chase camera. A racing and driving game, prototype.">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
 <style>
   :root {
@@ -29,6 +30,7 @@
   #title .sub { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-dim); margin-top: 4px; }
   #title .go { margin-top: 18px; font-size: 13px; letter-spacing: 0.04em; }
   #title .go span { margin-right: 18px; }
+  #title .focus { margin-top: 10px; font-size: 13px; color: var(--ink-dim); }
   #prompt { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); font-size: 14px; letter-spacing: 0.03em; white-space: nowrap; }
   #toast { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; }
   #speedo { position: absolute; right: 40px; bottom: 38px; text-align: right; }
@@ -69,6 +71,7 @@
     <div class="brand">TANGERINE</div>
     <div class="sub">The Drive In</div>
     <div class="go"><span><kbd>Enter</kbd> Start engine</span><span><kbd>I</kbd> Look around the car</span></div>
+    <div class="focus hide" id="focusHint">Click the picture first so the game can hear your keyboard.</div>
   </div>
   <div id="inspectHelp" class="fade hide">
     <div><b>Orbit</b><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> or drag</div>

@@ -10,7 +10,7 @@ import { Input } from './input.js';
 import { Audio } from './audio.js';
 import { Dust, Grit, Tracks, contactShade } from './fx.js';
 import { CameraRig } from './camera.js';
-import { clamp, lerp, smoothstep, damp } from './noise.js';
+import { clamp, lerp, smoothstep, damp, store } from './noise.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -21,8 +21,8 @@ const TIMESCALE = params.has('timescale') ? clamp(Number(params.get('timescale')
 // ---------------------------------------------------------------------------
 // Settings (persist across replays and reloads)
 const settings = {
-  reduced: (localStorage.getItem('tangerine.reduced') ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? '1' : '0')) === '1',
-  units: localStorage.getItem('tangerine.units') || 'mph',
+  reduced: (store.get('tangerine.reduced') ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? '1' : '0')) === '1',
+  units: store.get('tangerine.units') || 'mph',
   legend: true,
 };
 
@@ -662,7 +662,7 @@ function update(dt) {
   // global toggles
   if (input.pressed('mute')) { audio.setMuted(!audio.muted); refreshStatus(); }
   if (input.pressed('motion')) toggleReduced();
-  if (input.pressed('units')) { settings.units = settings.units === 'mph' ? 'km/h' : 'mph'; localStorage.setItem('tangerine.units', settings.units); refreshStatus(); }
+  if (input.pressed('units')) { settings.units = settings.units === 'mph' ? 'km/h' : 'mph'; store.set('tangerine.units', settings.units); refreshStatus(); }
   if (input.pressed('pause')) { if (G.state === 'inspect') exitInspect(); else { setPaused(true); return; } }
 
   const st = G.state;
@@ -877,7 +877,7 @@ function exitInspect() {
 function toggleReduced() {
   settings.reduced = !settings.reduced;
   rig.reduced = settings.reduced;
-  localStorage.setItem('tangerine.reduced', settings.reduced ? '1' : '0');
+  store.set('tangerine.reduced', settings.reduced ? '1' : '0');
   refreshStatus();
 }
 
@@ -900,7 +900,7 @@ function pausedInput() {
   else {
     if (input.pressed('mute')) { audio.setMuted(!audio.muted); refreshStatus(); }
     if (input.pressed('motion')) toggleReduced();
-    if (input.pressed('units')) { settings.units = settings.units === 'mph' ? 'km/h' : 'mph'; localStorage.setItem('tangerine.units', settings.units); refreshStatus(); }
+    if (input.pressed('units')) { settings.units = settings.units === 'mph' ? 'km/h' : 'mph'; store.set('tangerine.units', settings.units); refreshStatus(); }
   }
 }
 
@@ -939,6 +939,13 @@ window.addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight, false);
 });
 canvas.focus();
+// embedded in another page, the game only hears keys once it has been clicked
+{
+  const hint = $('focusHint');
+  const sync = () => hint && hint.classList.toggle('hide', document.hasFocus());
+  window.addEventListener('focus', sync); window.addEventListener('blur', sync);
+  sync();
+}
 
 // Hooks used by the automated browser checks (read-only state + helpers)
 window.__tangerine = {

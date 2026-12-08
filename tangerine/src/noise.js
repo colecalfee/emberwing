@@ -1,5 +1,11 @@
 // Small deterministic noise + RNG helpers (no dependencies).
 
+// Settings storage that never throws: some embedded or private browser frames have no localStorage.
+export const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* not remembered */ } },
+};
+
 export function mulberry32(seed) {
   let a = seed >>> 0;
   return function () {
