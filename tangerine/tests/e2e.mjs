@@ -11,9 +11,9 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright'); // resolves a repo-level or global install
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')));
-const URL = (args.url || 'http://localhost:4173') + '/?timescale=' + (args.timescale || '0.35');
+const URL = (args.url || 'http://localhost:4173') + '/?timescale=' + (args.timescale || '0.3');
 const PHASES = args.phases || 'all';
-const SHOTS = args.shots || join(dirname(fileURLToPath(import.meta.url)), '..', 'shots');
+const SHOTS = args.shots || join(dirname(fileURLToPath(import.meta.url)), '..', 'shots', 'e2e');
 mkdirSync(SHOTS, { recursive: true });
 
 const results = [];
@@ -25,7 +25,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'],
 });
-const context = await browser.newContext({ viewport: { width: Number(args.w || 800), height: Number(args.h || 450) } });
+const context = await browser.newContext({ viewport: { width: Number(args.w || 480), height: Number(args.h || 270) } });
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));

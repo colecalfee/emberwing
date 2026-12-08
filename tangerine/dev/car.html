@@ -12,7 +12,7 @@ const envScene = new THREE.Scene(); envScene.background = new THREE.Color(0xa8c0
 const gnd = new THREE.Mesh(new THREE.PlaneGeometry(100,100), new THREE.MeshBasicMaterial({color:0xb09070})); gnd.rotation.x=-Math.PI/2; gnd.position.y=-1; envScene.add(gnd);
 scene.environment = pm.fromScene(envScene, 0.04).texture;
 scene.add(new THREE.HemisphereLight(0xbcd2ea, 0x8a6f52, 0.9));
-const sun = new THREE.DirectionalLight(0xfff1dc, 3.2); sun.position.set(-8,6,4); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); scene.add(sun);
+const sun = new THREE.DirectionalLight(0xfff1dc, 3.2); sun.position.set(-8,6,4); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-0.00035; sun.shadow.normalBias=0.035; scene.add(sun);
 const g = new THREE.Mesh(new THREE.PlaneGeometry(40,40), new THREE.MeshStandardMaterial({color:0xc2a27c, roughness:1})); g.rotation.x=-Math.PI/2; g.receiveShadow=true; scene.add(g);
 const car = buildCar(); car.group.position.y = 0.74; scene.add(car.group);
 if (q.get('door')) car.setDoor(1.0);
