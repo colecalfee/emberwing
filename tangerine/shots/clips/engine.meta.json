@@ -1,0 +1,11 @@
+{
+ "mode": "clean",
+ "startS": 2860,
+ "preroll": 2.0166666666666666,
+ "frames30": 477,
+ "url": "http://localhost:4173/?capture",
+ "viewport": [
+  1280,
+  720
+ ]
+}

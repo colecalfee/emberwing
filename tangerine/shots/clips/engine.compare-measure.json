@@ -1,0 +1,77 @@
+{
+ "stems": "engine = full mix - mix with engine silenced",
+ "moments": {
+  "v001": {
+   "pull (2nd, full throttle, ~4800-5600 rpm)": {
+    "level_dB": 53.6,
+    "centroid_Hz": 438,
+    "share_above_1kHz_dB": -11.1
+   },
+   "lifted (closed throttle, ~3300-4000 rpm)": {
+    "level_dB": 39.9,
+    "centroid_Hz": 29,
+    "share_above_1kHz_dB": -45.9
+   },
+   "part throttle through the bend (1st, ~4650 rpm)": {
+    "level_dB": 47.7,
+    "centroid_Hz": 248,
+    "share_above_1kHz_dB": -14.7
+   },
+   "exit, back on full throttle (2nd, ~2700-3800 rpm)": {
+    "level_dB": 52.3,
+    "centroid_Hz": 302,
+    "share_above_1kHz_dB": -12.9
+   },
+   "load vs lift at ~3800 rpm": {
+    "level_change_dB": 12.4,
+    "centroid_change_Hz": 282,
+    "above_1kHz_share_change_dB": 33.2
+   }
+  },
+  "v002": {
+   "pull (2nd, full throttle, ~4800-5600 rpm)": {
+    "level_dB": 52.9,
+    "centroid_Hz": 630,
+    "share_above_1kHz_dB": -7.8
+   },
+   "lifted (closed throttle, ~3300-4000 rpm)": {
+    "level_dB": 31.8,
+    "centroid_Hz": 217,
+    "share_above_1kHz_dB": -19.0
+   },
+   "part throttle through the bend (1st, ~4650 rpm)": {
+    "level_dB": 45.4,
+    "centroid_Hz": 377,
+    "share_above_1kHz_dB": -14.6
+   },
+   "exit, back on full throttle (2nd, ~2700-3800 rpm)": {
+    "level_dB": 52.4,
+    "centroid_Hz": 386,
+    "share_above_1kHz_dB": -11.9
+   },
+   "load vs lift at ~3800 rpm": {
+    "level_change_dB": 20.9,
+    "centroid_change_Hz": 172,
+    "above_1kHz_share_change_dB": 7.2
+   }
+  }
+ },
+ "windows_s": {
+  "pull (2nd, full throttle, ~4800-5600 rpm)": [
+   0.3,
+   2.0
+  ],
+  "lifted (closed throttle, ~3300-4000 rpm)": [
+   2.5,
+   3.5
+  ],
+  "part throttle through the bend (1st, ~4650 rpm)": [
+   5.6,
+   9.5
+  ],
+  "exit, back on full throttle (2nd, ~2700-3800 rpm)": [
+   10.4,
+   12.6
+  ]
+ }
+}

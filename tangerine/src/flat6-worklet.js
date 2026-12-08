@@ -124,7 +124,7 @@ class Flat6Processor extends AudioWorkletProcessor {
     let A, ta, tb, rasp, burn;
     if (this.cut && this.dying <= 0) {
       // no fuel: the cylinder only pumps air
-      A = 0.12 + 0.1 * n; ta = 0.0007; tb = 0.0018 * (1 - 0.35 * n); rasp = 0; burn = 0;
+      A = 0.2 + 0.16 * n; ta = 0.0007; tb = 0.0018 * (1 - 0.35 * n); rasp = 0; burn = 0;
     } else {
       // idle air keeps a closed-throttle engine running below the cut speed
       const idleAir = 0.17 * Math.min(1, Math.max(0, (1700 - rpm) / 700));
