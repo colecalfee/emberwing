@@ -183,11 +183,11 @@ try {
   await bot.walkTo(() => page.evaluate(() => window.__tangerine.hangarDoor()), 3);
   await gameWait(0.6);
   s = await snap();
-  check('board: interior sound/light engage inside the hangar door', true, `interior=${s.interior.toFixed(2)}`);
+  check('board: at the hangar door, interior light/sound not yet engaged', s.interior < 0.5, `interior=${s.interior.toFixed(2)}`);
   await page.screenshot({ path: join(SHOTS, 'hangar-threshold.png') });
   await bot.walkTo(() => page.evaluate(() => window.__tangerine.planeDoor()), 1.6);
   s = await snap();
-  check('board: prompt at the plane door', /Board/.test(s.prompt), `prompt="${s.prompt}" interior=${s.interior.toFixed(2)}`);
+  check('board: inside, interior light/sound engaged and prompt at the plane door', /Board/.test(s.prompt) && s.interior > 0.8, `prompt="${s.prompt}" interior=${s.interior.toFixed(2)}`);
   await page.keyboard.press('KeyE');
   await waitState('takeoff', 30000);
   check('board: E boards; camera hands off to the plane', true);
@@ -227,6 +227,7 @@ try {
     await bot.parkInBox();
     await page.keyboard.press('KeyE'); await gameWait(1.0);
     await page.keyboard.press('KeyE'); await waitState('onfoot', 20000);
+    await bot.walkTo(() => page.evaluate(() => window.__tangerine.hangarDoor()), 3);
     await bot.walkTo(() => page.evaluate(() => window.__tangerine.planeDoor()), 1.6);
     await page.keyboard.press('KeyE'); await waitState('takeoff', 30000);
     await page.keyboard.down('KeyW');

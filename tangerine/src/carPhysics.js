@@ -29,7 +29,7 @@ const MIN_LEN = 0.0;
 
 // body contact points (local) for when the car is flipped / bottoms out
 const HULL = [];
-for (const x of [-0.75, 0.75]) for (const z of [-2.0, 0.0, 1.9]) for (const y of [-0.36, 0.72]) HULL.push(new THREE.Vector3(x, y, z));
+for (const x of [-0.75, 0.75]) for (const z of [-1.85, 0.0, 1.7]) for (const y of [-0.34, 0.66]) HULL.push(new THREE.Vector3(x, y, z));
 
 function torqueCurve(rpm) {
   const x = (rpm - 4700) / 4300;
@@ -382,7 +382,7 @@ export class CarPhysics {
 
   collide(colliders, dt) {
     const q = this.quat;
-    for (const cz of [-1.45, 0.0, 1.3]) {
+    for (const cz of [-1.3, 0.0, 1.15]) {
       const c = _v.set(0, 0, cz).applyQuaternion(q).add(this.pos);
       const rad = 0.84;
       for (const col of colliders.near(c.x, c.z)) {

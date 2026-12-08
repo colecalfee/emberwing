@@ -54,17 +54,22 @@ Optional: add `?fps` to the URL to show the frame rate and render scale in the t
 
 ## The car and the photo
 
-Only one photo was supplied, `reference/ref-01-profile.jpg`: a left-side profile. It governs the following, measured at about 4.5 mm per pixel:
+Only one photo was supplied: `reference/ref-01-profile.jpg`, a clean left-side profile. The body is rebuilt from measurements taken off it at a 2.30 m wheelbase, corrected for the photo's slight rear-quarter perspective. `shots/car-review/6-overlay-on-reference.png` shows the model laid over the photo. That photo governs:
 
-- **Silhouette and proportions**: length 4.29 m, front overhang 0.81 m, wheelbase about 2.30 m, roof 1.49 m, belt line 1.08 m.
-- **Stance and ride height**: rocker 0.37 m off the ground, arch tops at about 0.80 m.
-- **Tyres and wheels**: 0.74 m all-terrain tyres, the arch gap and the tyre-to-body ratio, and the black five-spoke rims.
-- **Details visible in profile**: round lamps, upright glass with a quarter-window divider, the sloping tail, whale-tail spoiler, black bumper bellows, black rocker strip, mud flaps behind each wheel, low tube bars at both ends.
+- **Proportions**: 3.92 m long, front overhang 0.68 m, rear overhang 0.94 m, roof 1.34 m.
+- **Roof-to-tail curve**: a raked screen, a near-flat roof, then one continuous fastback curve rolling into the tail.
+- **Short ducktail**: a separate kicked lip on the engine lid, with its trailing edge at 1.0 m and a black slatted grille ahead of it.
+- **Rear fenders**: haunches carried wide and high over the rear wheels.
+- **Stance and ride height**: rocker 0.32 m off the ground, a belt line at 0.93 m, and arches cut close around the tyres.
+- **Tyres and wheels**: tall 0.69 m all-terrain tyres with black five-spoke rims. Tyre diameter is about half the roof height, as in the photo.
+- **Details visible in profile**: round lamps, upright glass with a quarter-window divider, black bumper bellows at bumper height, black rocker strip, mud flaps behind each wheel, low tube bars at both ends, mirror and fuel filler. Nothing has been added that the photo doesn't show.
 - **Colour**: the hue is sampled from the sunlit and shaded panels.
 
-**Disagreement:** the photo's paint is glossy and the brief asks for matte. The photo sets the hue; the brief sets the finish, which is matte with a soft sheen.
+**Left off on purpose:** the raised vented panel on the photo's front lid, an accessory that doesn't help the shape, and the photo's lettering and stickers.
 
-**Provisional, because no photo shows them:** the front face, the tail-light band, the rear view and the whole cabin. The photo's lettering is deliberately left off. These are period-plausible stand-ins and should be checked against further photos.
+**Disagreement:** the photo's paint is glossy and the brief asks for matte. The photo sets the hue; the brief sets the finish, which is matte with a soft satin highlight.
+
+**Provisional, because no photo shows them:** the front face, the rear panel and tail-light band, the rear view in general, the track width and the whole cabin. These are period-plausible stand-ins and should be checked against further photos.
 
 ## Asset credits
 

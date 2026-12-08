@@ -70,7 +70,7 @@ export class CameraRig {
     // presets (target expressed in car local space)
     const presets = {
       1: { local: [0, 0.0, 0], dist: 7.5 },
-      2: { local: [-0.66, -0.37, -1.38], dist: 1.9 },
+      2: { local: [-0.66, -0.34, -1.38], dist: 1.9 },
       3: { local: [-0.2, 0.2, 0.1], dist: 2.4 },
     };
     for (const n of [1, 2, 3]) if (input.pressed('view' + n)) {
@@ -111,20 +111,22 @@ export class CameraRig {
     this.focus.x = lerp(this.focus.x, c.x, 1 - Math.exp(-dt * 24));
     this.focus.z = lerp(this.focus.z, c.z, 1 - Math.exp(-dt * 24));
     this.focus.y = lerp(this.focus.y, c.y, 1 - Math.exp(-dt * 6));
-    const dist = 6.6 + 0.9 * clamp(sp / 45, 0, 1);
-    const height = 2.05;
+    // low enough that the roofline, ducktail and tyres read against the road; high enough to
+    // see the next bend over the roof
+    const dist = 6.3 + 0.8 * clamp(sp / 45, 0, 1);
+    const height = 1.62;
     p.copy(this.focus).addScaledVector(this.dir, -dist);
     p.y += height;
     const g = heightAt(p.x, p.z) + 0.9;
     if (p.y < g) p.y = g;
     _v2.copy(this.focus).addScaledVector(this.dir, 5);
-    _v2.y += 0.85;
+    _v2.y += 0.62;
     lookQuat(p, _v2, UP, q);
     return 55;
   }
 
   hood(ctx, p, q) {
-    _v.set(0, 0.47, -0.82).applyQuaternion(ctx.carQuat).add(ctx.carPos);
+    _v.set(0, 0.42, -0.74).applyQuaternion(ctx.carQuat).add(ctx.carPos);
     p.copy(_v);
     const up = _v2.set(0, 1, 0).applyQuaternion(ctx.carQuat).lerp(UP, 0.75).normalize();
     const t = new THREE.Vector3().copy(ctx.carFwd).multiplyScalar(20).add(p);

@@ -2,9 +2,9 @@
 <script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script></head><body>
 <script type="module">
 import * as THREE from 'three';
-import { buildCar } from '../src/car.js';
+import { buildCar, CAR } from '../src/car.js';
 const q = new URLSearchParams(location.search);
-const r = new THREE.WebGLRenderer({antialias:true}); r.setSize(1000,620); document.body.appendChild(r.domElement);
+const r = new THREE.WebGLRenderer({antialias:true}); r.setSize(Number(q.get('w')||1000), Number(q.get('h')||620)); document.body.appendChild(r.domElement);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc9d3da);
 const pm = new THREE.PMREMGenerator(r);
@@ -14,13 +14,18 @@ scene.environment = pm.fromScene(envScene, 0.04).texture;
 scene.add(new THREE.HemisphereLight(0xbcd2ea, 0x8a6f52, 0.9));
 const sun = new THREE.DirectionalLight(0xfff1dc, 3.2); sun.position.set(-8,6,4); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-0.00035; sun.shadow.normalBias=0.035; scene.add(sun);
 const g = new THREE.Mesh(new THREE.PlaneGeometry(40,40), new THREE.MeshStandardMaterial({color:0xc2a27c, roughness:1})); g.rotation.x=-Math.PI/2; g.receiveShadow=true; scene.add(g);
-const car = buildCar(); car.group.position.y = 0.74; scene.add(car.group);
+const car = buildCar(); car.group.position.y = CAR.cgHeight; scene.add(car.group);
 if (q.get('door')) car.setDoor(1.0);
-const cam = new THREE.PerspectiveCamera(Number(q.get('fov')||30), 1000/620, 0.1, 100);
+// clay: neutral grey paint, to judge the shape without the colour
+if (q.get('clay')) { car.mats.paint.color.set(0x9a9a96); car.mats.paint.sheen = 0; }
+const cam = new THREE.PerspectiveCamera(Number(q.get('fov')||30), Number(q.get('w')||1000)/Number(q.get('h')||620), 0.1, 100);
 const v = q.get('view')||'profile';
-const views = { profile:[-0.0,0.75,-13, 0,0.75,0], left:[-13,0.75,0,0,0.75,0], rear:[0,1.2,10,0,0.7,0], q34:[-6,2.2,-7,0,0.6,0], rq:[-6,2.0,6.5,0,0.6,0], top:[0,14,0.01,0,0,0], front:[0,1.0,-10,0,0.7,0]};
+const views = { profile:[-0.0,0.75,-13, 0,0.75,0], left:[-13,0.75,0,0,0.75,0], rear:[0,1.2,10,0,0.7,0], q34:[-6,2.2,-7,0,0.6,0], rq:[-6,2.0,6.5,0,0.6,0], rq2:[-5.2,1.55,6.8,0,0.62,0.2], side:[-15,0.95,-0.1,0,0.72,-0.1], top:[0,14,0.01,0,0,0], front:[0,1.0,-10,0,0.7,0]};
 const vv = views[v]; cam.position.set(vv[0],vv[1],vv[2]); cam.lookAt(vv[3],vv[4],vv[5]);
 // profile: car faces -Z; looking from -X side means left side
-if (v==='profile'){ cam.position.set(-13,0.75,0); cam.lookAt(0,0.75,0); }
-r.render(scene, cam); window.done = true;
+if (v==='profile' && !q.get('keep')){ cam.position.set(-13,0.75,0); cam.lookAt(0,0.75,0); }
+let rc = cam;
+// ortho side view at 200 px/m for overlaying on the reference photo (dev/compare)
+if (q.get('ortho')) { const o = new THREE.OrthographicCamera(-2.5, 2.5, 1.55, -1.55, 0.1, 100); o.position.set(-13, 1.25, CAR.length / 2 - CAR.uCoG); o.lookAt(0, 1.25, CAR.length / 2 - CAR.uCoG); rc = o; g.visible = false; }
+r.render(scene, rc); window.done = true;
 </script></body></html>
