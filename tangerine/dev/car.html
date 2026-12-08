@@ -1,31 +1,55 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#888}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script></head><body>
 <script type="module">
+// Car turntable for review renders.
+//   ?view=side|front34|rear34|front|rear|top|chase|ref|profile|q34|rq   (ref = the reference photo's camera)
+//   &clay=1  uniform grey   &wire=1  wireframe   &door=1  door open   &w=&h=  size   &fov=
+//   &cam=x,y,z,tx,ty,tz  free camera (car-local metres, origin on the ground under the CoG)
 import * as THREE from 'three';
 import { buildCar, CAR } from '../src/car.js';
 const q = new URLSearchParams(location.search);
-const r = new THREE.WebGLRenderer({antialias:true}); r.setSize(Number(q.get('w')||1000), Number(q.get('h')||620)); document.body.appendChild(r.domElement);
-r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true;
+const W = Number(q.get('w')||1200), H = Number(q.get('h')||700);
+const r = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true}); r.setSize(W, H); document.body.appendChild(r.domElement);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc9d3da);
 const pm = new THREE.PMREMGenerator(r);
 const envScene = new THREE.Scene(); envScene.background = new THREE.Color(0xa8c0d8);
 const gnd = new THREE.Mesh(new THREE.PlaneGeometry(100,100), new THREE.MeshBasicMaterial({color:0xb09070})); gnd.rotation.x=-Math.PI/2; gnd.position.y=-1; envScene.add(gnd);
 scene.environment = pm.fromScene(envScene, 0.04).texture;
 scene.add(new THREE.HemisphereLight(0xbcd2ea, 0x8a6f52, 0.9));
-const sun = new THREE.DirectionalLight(0xfff1dc, 3.2); sun.position.set(-8,6,4); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-0.00035; sun.shadow.normalBias=0.035; scene.add(sun);
-const g = new THREE.Mesh(new THREE.PlaneGeometry(40,40), new THREE.MeshStandardMaterial({color:0xc2a27c, roughness:1})); g.rotation.x=-Math.PI/2; g.receiveShadow=true; scene.add(g);
+const v = q.get('view')||'side';
+const sun = new THREE.DirectionalLight(0xfff1dc, 3.2);
+// key light from the camera's side of the car, high and a little behind the viewer
+const sunPos = { front34:[-7,7,-5], front:[-4,7,-7], rear34:[-7,7,5], rear:[-4,7,7], chase:[-5,8,4], top:[-4,9,2] }[v] || [-8,6,4];
+sun.position.set(...sunPos); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-0.00035; sun.shadow.normalBias=0.03;
+Object.assign(sun.shadow.camera, {left:-4,right:4,top:4,bottom:-4}); scene.add(sun);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(60,60), new THREE.MeshStandardMaterial({color:0xc2a27c, roughness:1})); g.rotation.x=-Math.PI/2; g.receiveShadow=true; scene.add(g);
 const car = buildCar(); car.group.position.y = CAR.cgHeight; scene.add(car.group);
 if (q.get('door')) car.setDoor(1.0);
-// clay: neutral grey paint, to judge the shape without the colour
-if (q.get('clay')) { car.mats.paint.color.set(0x9a9a96); car.mats.paint.sheen = 0; }
-const cam = new THREE.PerspectiveCamera(Number(q.get('fov')||30), Number(q.get('w')||1000)/Number(q.get('h')||620), 0.1, 100);
-const v = q.get('view')||'profile';
-const views = { profile:[-0.0,0.75,-13, 0,0.75,0], left:[-13,0.75,0,0,0.75,0], rear:[0,1.2,10,0,0.7,0], q34:[-6,2.2,-7,0,0.6,0], rq:[-6,2.0,6.5,0,0.6,0], rq2:[-5.2,1.55,6.8,0,0.62,0.2], side:[-15,0.95,-0.1,0,0.72,-0.1], top:[0,14,0.01,0,0,0], front:[0,1.0,-10,0,0.7,0]};
-const vv = views[v]; cam.position.set(vv[0],vv[1],vv[2]); cam.lookAt(vv[3],vv[4],vv[5]);
-// profile: car faces -Z; looking from -X side means left side
-if (v==='profile' && !q.get('keep')){ cam.position.set(-13,0.75,0); cam.lookAt(0,0.75,0); }
+if (q.get('bg')) { scene.background = new THREE.Color('#' + q.get('bg')); g.visible = false; }
+if (q.get('clay')) car.setClay(true);
+if (q.get('wire')) car.group.traverse((o)=>{ if (o.isMesh) { o.material = o.material.clone(); o.material.wireframe = true; } });
+const mid = (CAR.uNose + CAR.uTail) / 2 - CAR.uCoG; // z of the car's middle
+const views = {
+  side:[-16,0.95,mid, 0,0.74,mid, 10.5], profile:[-16,0.95,mid, 0,0.74,mid, 10.5],
+  front34:[-5.2,1.75,-6.6, 0,0.62,-0.1, 21], q34:[-5.2,1.75,-6.6, 0,0.62,-0.1, 21],
+  rear34:[-5.0,1.9,6.9, 0,0.62,0.0, 21], rq:[-5.0,1.9,6.9, 0,0.62,0.0, 21],
+  front:[0,1.0,-10, 0,0.7,0, 14], rear:[0,1.15,10.5, 0,0.7,0, 14],
+  top:[0,15,mid+0.01, 0,0,mid, 11], chase:[0,2.6,7.8, 0,0.9,-1.5, 50],
+  // the reference photo: phone at standing height, a little ahead of the door, ~7 m out
+  ref:[-7.4,1.42,-0.35, 0,0.72,-0.05, 25],
+};
+let vv = views[v] || views.side;
+if (q.get('cam')) vv = q.get('cam').split(',').map(Number).concat([vv[6]]);
+const cam = new THREE.PerspectiveCamera(Number(q.get('fov')||vv[6]||30), W/H, 0.1, 200);
+if (v==='top') cam.up.set(1,0,0);
+cam.position.set(vv[0],vv[1],vv[2]); cam.lookAt(vv[3],vv[4],vv[5]);
 let rc = cam;
-// ortho side view at 200 px/m for overlaying on the reference photo (dev/compare)
-if (q.get('ortho')) { const o = new THREE.OrthographicCamera(-2.5, 2.5, 1.55, -1.55, 0.1, 100); o.position.set(-13, 1.25, CAR.length / 2 - CAR.uCoG); o.lookAt(0, 1.25, CAR.length / 2 - CAR.uCoG); rc = o; g.visible = false; }
-r.render(scene, rc); window.done = true;
+// ortho side elevation at a fixed scale (px per metre), for measuring
+if (q.get('ortho')) { const s = Number(q.get('ortho')) > 1 ? Number(q.get('ortho')) : 240; const hw = W/2/s, hh = H/2/s; const o = new THREE.OrthographicCamera(-hw, hw, hh, -hh, 0.1, 100); o.position.set(-13, 0.8, mid); o.lookAt(0, 0.8, mid); window.orthoCentre = [mid + CAR.uCoG, 0.8]; rc = o; }
+// screen position of a car-local point (origin on the ground under the CoG), for aligning renders to the photo
+window.proj = (x, y, z) => { const p = new THREE.Vector3(x, y, z).project(rc); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+let tris = 0; car.group.traverse((o)=>{ if (o.isMesh) { const gg = o.geometry; tris += (gg.index ? gg.index.count : gg.attributes.position.count) / 3; } });
+window.tris = Math.round(tris);
+r.render(scene, rc); r.render(scene, rc); window.done = true;
 </script></body></html>
