@@ -17,11 +17,13 @@ const { chromium } = require('playwright');
 
 const [mode = 'clean', out = 'shots/clips/clip.mp4', ...rest] = process.argv.slice(2);
 const PROBE = out === '--probe' || rest.includes('--probe');
+const AUDIO_ONLY = rest.includes('--audio-only');           // trace + wav, no frames
+const STILLS = (rest.find((a) => a.startsWith('--stills=')) || '').slice(9).split(',').filter(Boolean).map(Number); // frames at these route metres only
 const W = 1280, H = 720;
 const URL = process.env.TANGERINE_URL || 'http://localhost:4173/';
 
 // where the pass starts and ends on the route (metres along the centreline)
-const START_S = +(process.env.START_S || 2800), PREROLL_S = 2.0, END_S = +(process.env.END_S || 3160);
+const START_S = +(process.env.START_S || 2860), START_V = +(process.env.START_V || 14), PREROLL_S = 2.0, END_S = +(process.env.END_S || 3110);
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
@@ -77,31 +79,42 @@ async function pedals(s, thr, brk, hb) {
 // SLIDE: arrive hot, lift at turn-in so the rear steps out, catch it with opposite lock,
 //        drive it through on the throttle, then straighten and hook up.
 const P = (k, d) => (process.env[k] !== undefined ? +process.env[k] : d);
-const mem = { thr: false, tap: 0 };
-// speed hold with hysteresis, so the throttle is held or released for a while, not chattered
-function hold(s, target, band = 1.2) {
-  if (mem.thr && s.speed > target + 0.3) mem.thr = false;
-  else if (!mem.thr && s.speed < target - band) mem.thr = true;
-  return mem.thr;
+const mem = { thr: false, tap: 0, acc: 0 };
+// Feathering: a keyboard player holds a speed by pulsing W. The duty cycle follows the speed
+// error and the pulses are short, so the smoothed throttle sits part-open (light load)
+// instead of swinging between full load and a lift.
+function feather(s, target) {
+  const duty = Math.max(0, Math.min(0.9, 0.35 + (target - s.speed) * 0.35));
+  mem.acc += duty;
+  if (mem.acc >= 1) { mem.acc -= 1; return true; }
+  return false;
 }
 const policy = {
+  // CLEAN: on the gas down the run-in, lift and roll off to bend speed, feather through
+  // on a tidy line, back on the gas once the exit opens.
   clean(st) {
     const { s } = st;
     const err = headingErr(s, st.a.x, st.a.z);
-    const target = s.s < 2900 ? 17 : s.s < 3045 ? P('CL_V', 11) : 15;
-    const thr = hold(s, target);
-    return { steer: pursuit(s, err, st.look), thr, brk: !thr && s.speed > target + 1.8 };
+    let thr = false, brk = false;
+    if (s.s < P('CL_LIFT', 2935)) thr = true;                     // on load down the run-in
+    else if (s.s < 2972) { brk = s.speed > P('CL_V', 11) + 1.5; thr = s.speed < P('CL_V', 11) && feather(s, P('CL_V', 11)); }
+    else if (s.s < P('CL_EXIT', 3030)) thr = feather(s, P('CL_V', 11));
+    else thr = s.speed < 15 ? true : feather(s, 15);
+    return { steer: pursuit(s, err, st.look), thr, brk };
   },
+  // SLIDE: arrive faster on the gas, lift and flick the handbrake at turn-in, catch it with
+  // opposite lock and hold the angle on the throttle, then straighten and let it hook up.
   slide(st) {
     const { s } = st;
     const err = headingErr(s, st.a.x, st.a.z);
     let steer = pursuit(s, err, st.look);
     let thr = false, brk = false, hb = false;
-    const IN = P('SL_IN', 2984), TAP = P('SL_TAP', 0.55), OUT = P('SL_OUT', 3035);
-    if (s.s < IN) { thr = hold(s, P('SL_V', 15.5), 0.8); }
+    const IN = P('SL_IN', 2980), TAP = P('SL_TAP', 0.55), OUT = P('SL_OUT', 3035);
+    const LIFT = P('SL_LIFT', 10), COMMIT = P('SL_COMMIT', 25);
+    if (s.s < IN - LIFT - COMMIT) thr = s.speed < P('SL_V', 15) - 1 ? true : feather(s, P('SL_V', 15));
+    else if (s.s < IN - LIFT) thr = true;                            // on load into the braking point
+    else if (s.s < IN) thr = false;                                  // lift: weight onto the nose, turn in
     else if (s.s < OUT) {
-      // lift and flick the handbrake at turn-in, then catch it: opposite lock against the
-      // body slip angle, and the throttle holds the angle while it stays under ~25 degrees
       if (mem.tap === 0) mem.tap = st.frame;
       const since = (st.frame - mem.tap) / 60;
       if (since < TAP) { hb = true; steer = Math.max(steer, P('SL_TURN', 1)); }
@@ -109,7 +122,7 @@ const policy = {
         steer = steer + st.beta * P('SL_K', 1.2);
         thr = Math.abs(st.beta) < P('SL_BMAX', 0.5);
       }
-    } else { thr = hold(s, 15); steer = steer + st.beta * 1.5; }
+    } else { thr = s.speed < 15 ? true : feather(s, 15); steer = steer + st.beta * 1.5; }
     return { steer: Math.max(-1, Math.min(1, steer)), thr, brk, hb };
   },
 };
@@ -117,10 +130,10 @@ const policy = {
 // ---- run ----
 await page.keyboard.press('Enter');
 for (let i = 0; i < 400; i++) { const r = await step(6, false); if (r.s.state === 'driving') break; }
-await page.evaluate((s) => window.__tangerine.place(s, 19), START_S);
+await page.evaluate(([s, v]) => window.__tangerine.place(s, v), [START_S, START_V]);
 
 const framesDir = path.join(path.dirname(out), `frames-${mode}`);
-if (!PROBE) { rmSync(framesDir, { recursive: true, force: true }); mkdirSync(framesDir, { recursive: true }); }
+if (!PROBE && !AUDIO_ONLY && !STILLS.length) { rmSync(framesDir, { recursive: true, force: true }); mkdirSync(framesDir, { recursive: true }); }
 const pre0 = await page.evaluate(() => window.__tangerine.capMark());
 let clip0 = -1, nShot = 0, maxBeta = 0, maxSlide = 0, maxD = 0;
 const trace = [];
@@ -131,9 +144,22 @@ for (let k = 0; k < 60 * 60; k++) {
   const c = policy[mode](st);
   await steerWant(st.s, c.steer);
   await pedals(st.s, c.thr, c.brk, c.hb);
-  const shot = !PROBE && clip0 >= 0;
+  const shot = (!PROBE && !AUDIO_ONLY && !STILLS.length && clip0 >= 0) || (STILLS.length && STILLS[0] <= st.s.s);
   st = await step(2, shot);
-  if (shot) { writeFileSync(path.join(framesDir, String(nShot++).padStart(5, '0') + '.jpg'), Buffer.from(st.img.split(',')[1], 'base64')); }
+  if (shot && STILLS.length && process.env.HAZE) console.log(st.s.s.toFixed(0), JSON.stringify(await page.evaluate(() => {
+    const { dust, camera } = window.__tangerine.fx; const out = { n: 0, front: 0, a: 0, size: 0, dist: 0, h: 0 };
+    const f = new camera.position.constructor(); camera.getWorldDirection(f);
+    for (let i = 0; i < dust.hang.length; i++) if (dust.hang[i] && dust.life[i] > 0) {
+      out.n++; out.a += dust.attrAlpha[i]; out.size += dust.attrSize[i];
+      const dx = dust.pos[i * 3] - camera.position.x, dy = dust.pos[i * 3 + 1] - camera.position.y, dz = dust.pos[i * 3 + 2] - camera.position.z;
+      out.dist += Math.hypot(dx, dy, dz); out.h += dust.pos[i * 3 + 1] - camera.position.y + 1.6; if (dx * f.x + dy * f.y + dz * f.z > 0.5) out.front++;
+    }
+    for (const k of ['a', 'size', 'dist', 'h']) out[k] = +(out[k] / Math.max(1, out.n)).toFixed(2);
+    return out;
+  })));
+  if (shot && STILLS.length) { writeFileSync(out.replace(/\.mp4$/, `.still-${STILLS.shift()}.jpg`), Buffer.from(st.img.split(',')[1], 'base64')); }
+  else if (shot) { writeFileSync(path.join(framesDir, String(nShot++).padStart(5, '0') + '.jpg'), Buffer.from(st.img.split(',')[1], 'base64')); }
+  if (AUDIO_ONLY && clip0 >= 0) nShot += 1;
   if (st.s.s > 2866 && st.s.s < 3120) { maxBeta = Math.max(maxBeta, Math.abs(st.beta)); maxSlide = Math.max(maxSlide, st.slideV); maxD = Math.max(maxD, Math.abs(st.s.d)); }
   const line = `t=${((st.frame - pre0) / 60).toFixed(2)} s=${st.s.s.toFixed(1)} d=${st.s.d.toFixed(2)} v=${st.s.speed.toFixed(1)} g=${st.s.gear} thr=${st.s.throttle.toFixed(2)} st=${st.s.inputSteer.toFixed(2)} beta=${(st.beta * 57.3).toFixed(0)} slide=${st.slideV.toFixed(2)} keys=${[...held].join('')}`;
   trace.push(line);
@@ -143,19 +169,20 @@ for (let k = 0; k < 60 * 60; k++) {
 await up('KeyW'); await up('KeyS'); await up('KeyA'); await up('KeyD'); await up('Space');
 const clip1 = st.frame;
 console.log(JSON.stringify({ mode, frames: clip1 - clip0, seconds: ((clip1 - clip0) / 60).toFixed(2), maxBetaDeg: +(maxBeta * 57.3).toFixed(1), maxSlide: +maxSlide.toFixed(2), maxD: +maxD.toFixed(2), upright: st.s.upright > 0.5 }));
-if (PROBE) { await browser.close(); process.exit(0); }
+if (PROBE || STILLS.length || (STILLS.length === 0 && rest.some((a) => a.startsWith('--stills=')))) { await browser.close(); process.exit(0); }
 
 writeFileSync(out.replace(/\.mp4$/, '.trace.txt'), trace.join('\n') + '\n');
 writeFileSync(out.replace(/\.mp4$/, '.meta.json'), JSON.stringify({ mode, startS: START_S, preroll: (clip0 - pre0) / 60, frames30: nShot, url: URL + '?capture', viewport: [W, H] }, null, 1));
 // audio from the start of the preroll (so the ambience has settled), trimmed to the clip
-const { wav, peak, calls } = await page.evaluate(([a, b]) => window.__tangerine.capAudio(a, b), [pre0, clip1]);
+const { wav, peak, calls, events, slipTrace } = await page.evaluate(([a, b]) => window.__tangerine.capAudio(a, b), [pre0, clip1]);
 const wavPath = out.replace(/\.mp4$/, '.wav');
 writeFileSync(wavPath, Buffer.from(wav, 'base64'));
+writeFileSync(out.replace(/\.mp4$/, '.events.json'), JSON.stringify({ trim: (clip0 + 2 - pre0) / 60, events, slipEnv: slipTrace }));
 console.log(`audio: peak ${peak.toFixed(3)}, ${calls} logged calls`);
 await browser.close();
 const trim = ((clip0 + 2 - pre0) / 60).toFixed(4); // frame k shows game time clip0 + 2(k+1)
-execFileSync('/usr/bin/ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(framesDir, '%05d.jpg'),
+if (!AUDIO_ONLY) execFileSync('/usr/bin/ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(framesDir, '%05d.jpg'),
   '-ss', trim, '-i', wavPath, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium',
   '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out]);
 execFileSync('/usr/bin/ffmpeg', ['-y', '-loglevel', 'error', '-ss', trim, '-i', wavPath, '-t', String(nShot / 30), wavPath.replace(/\.wav$/, '.clip.wav')]);
-console.log('wrote', out, nShot, 'frames', readdirSync(framesDir).length);
+console.log('wrote', AUDIO_ONLY ? wavPath : out, nShot, 'frames');

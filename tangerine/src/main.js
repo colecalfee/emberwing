@@ -511,20 +511,24 @@ function throwGravel(w, pr, dt) {
         _pv.x * 0.55 + _v.x * side * out - carFwd.x * back + (Math.random() - 0.5) * 1.4,
         0.5 + Math.random() * (big ? 1.2 : 2.4),
         _pv.z * 0.55 + _v.z * side * out - carFwd.z * back + (Math.random() - 0.5) * 1.4,
-        big ? 0.09 + Math.random() * 0.04 : 0.03 + Math.random() * 0.04, w.cp.y - 0.03, _dc,
+        big ? 0.12 + Math.random() * 0.06 : 0.045 + Math.random() * 0.045, w.cp.y - 0.03, _dc,
       );
     }
     n -= 1;
   }
   // fine haze: few, faint, long-lived; it is what you see hanging after the car has straightened
-  _hz.copy(_dc).multiplyScalar(1.12);
-  let h = Math.min(pr.dust * 12 * Math.min(1.2, slideV / 2.5) * dt, 2);
+  _hz.copy(_dc).multiplyScalar(1.22);
+  let wake = 0;
+  let h = Math.min(pr.dust * 16 * Math.min(1.2, slideV / 2.5) * dt, 2);
   while (h > 0) {
     if (Math.random() < h) {
       dust.emit(
         w.cp.x + (Math.random() - 0.5) * 0.8, w.cp.y + 0.25 + Math.random() * 0.3, w.cp.z + (Math.random() - 0.5) * 0.8,
-        _pv.x * 0.18 + _v.x * side * 0.6 + (Math.random() - 0.5) * 0.8, 0.15 + Math.random() * 0.45, _pv.z * 0.18 + _v.z * side * 0.6 + (Math.random() - 0.5) * 0.8,
-        1.1 + Math.random() * 0.9, 6 + Math.random() * 3.5, _hz, 0.05 + Math.random() * 0.035, 1,
+        // pulled along in the car's wake for a moment, thrown outward, rising slowly
+        // the car drives out of it, and it is still hanging there after the car has straightened
+        (wake = 0.55 + Math.random() * 0.4, _pv.x * wake + _v.x * side * (0.8 + Math.random() * 1.6) + (Math.random() - 0.5) * 0.8), 0.35 + Math.random() * 0.6,
+        _pv.z * wake + _v.z * side * (0.8 + Math.random() * 1.6) + (Math.random() - 0.5) * 0.8,
+        1.8 + Math.random() * 1.4, 6 + Math.random() * 3.5, _hz, 0.26 + Math.random() * 0.12, 1,
       );
     }
     h -= 1;
@@ -959,6 +963,7 @@ window.__tangerine = {
     const ctx = new OfflineAudioContext(2, len, sr);
     const a = new Audio();
     a.offline = true; a.muted = false;
+    a.events = []; a.slipTrace = [];
     a.start(ctx);
     // replay everything before f0 instantly (state such as engine on, tickers) is rebuilt by the per-frame updates
     const byFrame = new Map();
@@ -992,10 +997,11 @@ window.__tangerine = {
     const u8 = new Uint8Array(dv.buffer);
     let bin = '';
     for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
-    return { wav: btoa(bin), peak, calls: audioLog.length };
+    return { wav: btoa(bin), peak, calls: audioLog.length, events: a.events, slipTrace: a.slipTrace.filter((_, i) => i % 3 === 0) };
   },
   get phys() { return phys; },
   get audio() { return audio; },
+  get fx() { return { dust, grit, camera }; },
   get pixelRatio() { return pixelRatio; },
   snapshot() {
     const q = W.queryRoute(phys.pos.x, phys.pos.z);

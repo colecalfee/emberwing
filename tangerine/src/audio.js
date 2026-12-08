@@ -81,7 +81,7 @@ export class Audio {
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.25;
     this.master.connect(comp).connect(ctx.destination);
-    this.master.gain.setTargetAtTime(this.muted ? 0 : 0.9, now, 0.4);
+    this.master.gain.setTargetAtTime(this.muted ? 0 : 0.75, now, 0.4);
 
     // reverb (hangar)
     this.verb = ctx.createConvolver();
@@ -163,7 +163,7 @@ export class Audio {
     e.overIn.connect(e.overLp).connect(e.overAm).connect(e.overGain).connect(e.out);
     e.overWob = ctx.createGain(); e.overWob.gain.value = 0;
     e.wob.o.connect(e.overWob).connect(e.overAm.gain);
-    this.engState = { lifted: false, liftT: 9, onT: 0, peakThr: 0, crackleT: 0, thrPrevLoad: 0 };
+    this.engState = { lifted: false, liftT: 9, onT: 0, openT: 0, peakThr: 0, crackleT: 0, thrPrevLoad: 0 };
 
     // ---- surface under the tyres ----
     this.roll = this.loop(this.brown, 'lowpass', 260, 0.7, this.carBus, 0);
@@ -230,6 +230,8 @@ export class Audio {
     src.start(0, Math.random() * buffer.duration);
     return { src, f, g };
   }
+  /** capture mode keeps a list of what the mixer decided, for measurement */
+  log(kind) { if (this.events) this.events.push([+this.ctx.currentTime.toFixed(3), kind]); }
   set(param, v, tc = 0.06) {
     param.setTargetAtTime(v, this.ctx.currentTime, tc);
   }
@@ -237,7 +239,7 @@ export class Audio {
   setMuted(m) {
     this.muted = m;
     localStorage.setItem(MUTE_KEY, m ? '1' : '0');
-    if (this.ctx) this.set(this.master.gain, m ? 0 : 0.9, 0.05);
+    if (this.ctx) this.set(this.master.gain, m ? 0 : 0.75, 0.05);
   }
   setPaused(p) {
     if (!this.ctx) return;
@@ -332,10 +334,10 @@ export class Audio {
     const amp = (0.3 + 0.7 * Math.random() ** 2) * (0.35 + 0.65 * Math.min(1, se));
     const pan = (Math.random() - 0.5) * 1.2;
     if (r < 0.62) {
-      this.burst({ freq: 2600 + Math.random() * 4200, q: 5 + Math.random() * 9, dur: 0.012 + Math.random() * 0.022, gain: 0.32 * amp, attack: 0.0006, dest: this.stoneBus, when, pan });
+      this.burst({ freq: 3200 + Math.random() * 5000, q: 4 + Math.random() * 8, dur: 0.01 + Math.random() * 0.018, gain: 0.55 * amp, attack: 0.0006, dest: this.stoneBus, when, pan });
     } else if (r < 0.9) {
-      this.burst({ freq: 1800 + Math.random() * 1600, q: 3, dur: 0.018, gain: 0.26 * amp, attack: 0.0006, dest: this.stoneBus, when, pan });
-      this.ping(900 + Math.random() * 1500, 0.05 + Math.random() * 0.05, 0.07 * amp, when, this.stoneBus, pan);
+      this.burst({ freq: 2400 + Math.random() * 2400, q: 3, dur: 0.016, gain: 0.42 * amp, attack: 0.0006, dest: this.stoneBus, when, pan });
+      this.ping(900 + Math.random() * 1500, 0.05 + Math.random() * 0.05, 0.09 * amp, when, this.stoneBus, pan);
     } else {
       this.burst({ freq: 260 + Math.random() * 180, q: 1.2, dur: 0.07, gain: 0.32 * amp, attack: 0.001, dest: this.stoneBus, when, pan, type: 'lowpass' });
       this.burst({ freq: 1200, q: 1.5, dur: 0.02, gain: 0.12 * amp, attack: 0.0006, dest: this.stoneBus, when, pan });
@@ -416,22 +418,26 @@ export class Audio {
       set(e.fan.g.gain, 0.006 + 0.012 * n, 0.1);
 
       // transitions (smoothed throttle, so a shift cut is not mistaken for a lift)
+      // a lift only counts after the throttle was held open (>0.6 for 0.3 s), so feathering
+      // the key at part throttle stays a steady light load instead of a string of barks
+      if (thr > 0.6) es.openT += dt; else if (thr < 0.4) es.openT = 0;
       if (!es.lifted && thr < 0.22 && es.peakThr > 0.55) {
         es.lifted = true; es.liftT = 0; es.crackleT = 0;
         this.liftBreath(rpm);
+        this.log('lift');
       } else if (es.lifted && thr > 0.5) {
         es.lifted = false;
-        if (es.liftT > 0.25 && rpm > 1500) this.tipIn(rpm, Math.min(1, es.liftT / 0.8));
+        if (es.liftT > 0.35 && rpm > 1500) { this.tipIn(rpm, Math.min(1, es.liftT / 0.8)); this.log('tipin'); }
         es.peakThr = thr;
       }
       if (es.lifted) es.liftT += dt; else es.onT += dt;
-      es.peakThr = es.lifted ? Math.max(thr, 0) : Math.max(es.peakThr, thr);
-      if (!es.lifted && thr < 0.22) es.peakThr = Math.max(0, es.peakThr - dt * 2);
+      if (es.openT > 0.3) es.peakThr = 1;
+      else if (!es.lifted && thr < 0.22) es.peakThr = 0;
 
       const load = c.load; // throttle x shift cut
       const dip = c.shiftDip ? 0.6 : 1;
       // base voice
-      set(e.filter.frequency, 240 + 700 * n + 2100 * load * (0.4 + n), load > es.thrPrevLoad ? 0.03 : 0.12);
+      set(e.filter.frequency, 240 + 650 * n + 1300 * load * (0.4 + n), load > es.thrPrevLoad ? 0.03 : 0.12);
       set(e.pre.gain, 0.32 + 0.75 * load, 0.04);
       set(e.out.gain, (0.16 + 0.2 * load + 0.12 * n) * dip, 0.05);
       set(e.mech.g.gain, 0.01 + 0.035 * n + 0.02 * (1 - load) * n, 0.1);
@@ -440,7 +446,7 @@ export class Audio {
       // load layer
       set(e.loadGain.gain, load * (0.35 + 0.6 * n) * dip, load > 0.4 ? 0.035 : 0.09);
       set(e.honk.frequency, 230 + fire * 1.15, 0.03);
-      set(e.honkLp.frequency, 1200 + 2600 * n, 0.05);
+      set(e.honkLp.frequency, 900 + 1500 * n, 0.05);
       set(e.roar.g.gain, load * (0.03 + 0.16 * n * n), 0.05);
       set(e.roar.f.frequency, 500 + fire * 2.2, 0.05);
       set(e.intake.g.gain, 0.04 + 0.2 * load * n, 0.05);
@@ -456,9 +462,9 @@ export class Audio {
       // overrun crackle: dense right after a lift from high revs, thinning out
       if (es.lifted && rpm > 2400) {
         es.crackleT += dt;
-        const rate = (16 * Math.exp(-es.liftT / 0.6) + 1.5 * clamp((rpm - 3000) / 2500, 0, 1)) * clamp((rpm - 2400) / 1800, 0, 1);
+        const rate = (7 * Math.exp(-es.liftT / 0.5) + 0.8 * clamp((rpm - 3000) / 2500, 0, 1)) * clamp((rpm - 2400) / 1800, 0, 1);
         let k = rate * dt;
-        while (k > 0) { if (Math.random() < k) this.crackle(Math.random() * dt, rpm); k -= 1; }
+        while (k > 0) { if (Math.random() < k) { this.crackle(Math.random() * dt, rpm); this.log('crackle'); } k -= 1; }
       }
     } else {
       set(e.out.gain, 0, c.stopTc ?? 0.12);
@@ -482,8 +488,8 @@ export class Audio {
     set(this.hiss.g.gain, ground * (0.025 + 0.04 * (1 - crunch)) * spN, 0.08);
     set(this.hiss.f.frequency, concrete > 0.5 ? 650 : 1000 + 600 * spN, 0.1);
     // straight-line gravel stays a low hiss; it brightens and thickens with the slide
-    set(this.grit.g.gain, ground * crunch * clamp(sp / 12, 0, 1) * (0.2 + 0.35 * se), 0.06);
-    set(this.grit.f.frequency, 1500 + 1600 * se, 0.08);
+    set(this.grit.g.gain, ground * crunch * clamp(sp / 12, 0, 1) * (0.2 + 0.18 * se), 0.06);
+    set(this.grit.f.frequency, 1500 + 700 * se, 0.08);
     set(this.grit.src.playbackRate, 0.45 + clamp(sp / 30, 0, 1.2) + 0.3 * se, 0.1);
     const wash = se * clamp(sp / 6, 0, 1) * (0.2 + 0.8 * crunch) * (1 - concrete * 0.7);
     set(this.slide.g.gain, wash * 0.75, 0.03);
@@ -493,7 +499,8 @@ export class Audio {
     // stones off the tyre, hitting the floorpan and wheel wells
     const stoneRate = ground * crunch * (1.2 * clamp(sp / 18, 0, 1) + 110 * Math.pow(Math.min(se, 1.3), 1.5)) * clamp(sp / 4, 0, 1);
     let ks = stoneRate * dt;
-    while (ks > 0) { if (Math.random() < ks) this.stone(Math.random() * dt, se); ks -= 1; }
+    while (ks > 0) { if (Math.random() < ks) { this.stone(Math.random() * dt, se); this.log('stone'); } ks -= 1; }
+    if (this.events) this.slipTrace.push([+this.ctx.currentTime.toFixed(3), +se.toFixed(3)]);
     set(this.rush.g.gain, Math.pow(clamp(sp / 50, 0, 1.4), 2) * 0.32, 0.15);
     set(this.rush.f.frequency, 500 + sp * 22, 0.2);
 
@@ -533,6 +540,6 @@ export class Audio {
     if (this._cleanup) for (const n of this._cleanup) { try { n.stop(); } catch { /* already stopped */ } }
     this._cleanup = null;
     this.slipEnv = 0;
-    Object.assign(this.engState, { lifted: false, liftT: 9, peakThr: 0 });
+    Object.assign(this.engState, { lifted: false, liftT: 9, peakThr: 0, openT: 0 });
   }
 }

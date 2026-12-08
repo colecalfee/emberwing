@@ -48,9 +48,9 @@ Optional: add `?fps` to the URL to show the frame rate and render scale in the t
 | `src/camera.js` · `src/input.js` · `src/audio.js` · `src/fx.js` | the camera rig, keyboard input, procedural sound, dust and tyre marks |
 | `vendor/` | three.js r180, vendored so nothing loads from the network |
 | `reference/ref-01-profile.jpg` | the photo the car is measured from |
-| `tests/` | the browser end-to-end test and its keyboard-driving bot |
+| `tests/` | the browser end-to-end test and its keyboard-driving bot; `capture.mjs` records the loose-bend clips, `analyze_audio.py` measures their sound |
 | `dev/car.html` | a turntable for the car alone (`/dev/car.html?view=profile`, also `q34`, `rear`, `front`, `top`) |
-| `shots/` | screenshots written by the test |
+| `shots/` | screenshots written by the test; `shots/clips/` holds the two loose-bend clips and their measurements |
 
 ## The car and the photo
 

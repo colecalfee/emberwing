@@ -42,31 +42,15 @@ def band(lo, hi):
     return 20 * np.log10(np.sqrt((S[:, m] ** 2).mean(axis=1)) + 1e-9)
 bands = {'engine_40_400': band(40, 400), 'honk_400_1500': band(400, 1500), 'gravel_1500_5000': band(1500, 5000), 'air_5000_12000': band(5000, 12000)}
 
-# ---- stone clicks: onsets in the >2.5 kHz band ----
-spec = np.fft.rfft(x)
-f_all = np.fft.rfftfreq(len(x), 1 / sr)
-hp = np.fft.irfft(spec * (f_all > 2500), n=len(x)).astype(np.float32)
-e = hp ** 2
-k = int(sr * 0.002)
-env = np.convolve(e, np.ones(k) / k, mode='same')
-blk = int(sr * 0.002)
-envb = env[: len(env) // blk * blk].reshape(-1, blk).max(axis=1)
-loc = np.array([np.median(envb[max(0, i - 50):i + 50]) for i in range(len(envb))])
-on = (envb > 6 * loc + 1e-7) & (np.r_[0, envb[:-1]] <= 6 * np.r_[loc[0], loc[:-1]] + 1e-7)
-onset_t = np.nonzero(on)[0] * blk / sr
-
-def rate_at(t0, t1):
-    return float(((onset_t >= t0) & (onset_t < t1)).sum() / max(1e-6, t1 - t0))
-
 # ---- segments from the trace ----
 def seg(cond):
     idx = [i for i, r in enumerate(tr) if cond(r) and 0 <= r['t'] < dur]
     if not idx: return None
     return T[idx[0]], T[idx[-1]]
-summary = {'file': base + '.clip.wav', 'seconds': round(dur, 2), 'sample_rate': sr, 'peak_dbfs': round(20 * np.log10(np.abs(x).max() + 1e-9), 1)}
+summary = {'file': base + '.clip.wav', 'seconds': round(dur, 2), 'sample_rate': sr, 'peak_dbfs': round(float(20 * np.log10(np.abs(x).max() + 1e-9)), 1)}
 def stats(name, t0, t1):
     m = (times >= t0) & (times < t1)
-    summary[name] = {'t': [round(t0, 2), round(t1, 2)], **{b: round(float(v[m].mean()), 1) for b, v in bands.items()}, 'clicks_per_s': round(rate_at(t0, t1), 1)}
+    summary[name] = {'t': [round(float(t0), 2), round(float(t1), 2)], **{b: round(float(v[m].mean()), 1) for b, v in bands.items()}}
 stats('straight_run_in', 1.0, 4.0)
 sl = seg(lambda r: r['slide'] > 2.0)
 if sl: stats('rear_sliding', *sl)
@@ -74,15 +58,20 @@ bend = seg(lambda r: 2985 <= r['s'] <= 3025)
 if bend: stats('bend_2985_3025', *bend)
 after = seg(lambda r: 3035 <= r['s'] <= 3060)
 if after: stats('after_hookup_3035_3060', *after)
-# throttle transitions (smoothed throttle crossing), as the audio sees them
-lifts, tips = [], []
-up = False
-for r in tr:
-    if not up and r['thr'] > 0.55: up = True; tips.append(round(r['t'], 2))
-    elif up and r['thr'] < 0.22: up = False; lifts.append(round(r['t'], 2))
-summary['lifts_at'] = [t for t in lifts if t >= 0]
-summary['back_on_gas_at'] = [t for t in tips if t >= 0]
-summary['click_onsets_total'] = int(len(onset_t))
+# what the mixer itself decided (logged by the Audio class during the offline render)
+import os
+ev = json.load(open(base + '.events.json')) if os.path.exists(base + '.events.json') else {'trim': 0, 'events': [], 'slipEnv': []}
+EV = [(t - ev['trim'], k) for t, k in ev['events'] if 0 <= t - ev['trim'] < dur]
+summary['engine_lifts_at'] = [round(t, 2) for t, k in EV if k == 'lift']
+summary['engine_back_on_gas_at'] = [round(t, 2) for t, k in EV if k == 'tipin']
+summary['overrun_crackles'] = sum(1 for t, k in EV if k == 'crackle')
+stone_t = np.array([t for t, k in EV if k == 'stone'])
+summary['stones_total'] = int(len(stone_t))
+for name in ('straight_run_in', 'rear_sliding', 'bend_2985_3025', 'after_hookup_3035_3060'):
+    if name in summary:
+        t0, t1 = summary[name]['t']
+        summary[name]['stones_per_s'] = round(float(((stone_t >= t0) & (stone_t < t1)).sum() / max(1e-6, t1 - t0)), 1)
+        summary[name].pop('clicks_per_s', None)
 print(json.dumps(summary, indent=1))
 
 # ---- picture ----
@@ -92,7 +81,7 @@ Ht = top + H_spec + H_b + H_c + H_t + 60
 img = Image.new('RGB', (Wd, Ht), (16, 16, 18)); d = ImageDraw.Draw(img)
 L, R = 70, Wd - 20
 X = lambda t: L + (R - L) * t / dur
-d.text((L, 8), base.split('/')[-1] + '  game audio, 48 kHz  (spectrogram 0-12 kHz log; bands dB; >2.5 kHz click onsets/s; throttle, rear slide m/s, body slip deg)', fill=(220, 220, 220))
+d.text((L, 8), base.split('/')[-1] + '  game audio, 48 kHz  (spectrogram 0-12 kHz log; bands dB; stones logged by the mixer per s; red line = lift, green = back on gas; throttle, rear slide m/s, body slip deg)', fill=(220, 220, 220))
 # spectrogram (log frequency 40 Hz .. 12 kHz)
 db = 20 * np.log10(S + 1e-6); db = np.clip((db - (db.max() - 80)) / 80, 0, 1)
 fy = np.geomspace(40, 12000, H_spec)[::-1]
@@ -113,12 +102,14 @@ for i, (b, v) in enumerate(bands.items()):
     d.line(pts, fill=colors[b], width=2); d.text((L + 5 + 170 * i, y0), b, fill=colors[b])
 # click rate
 y1 = y0 + H_b + 10
-hist, edges = np.histogram(onset_t, bins=int(dur * 10), range=(0, dur))
+hist, edges = np.histogram(stone_t, bins=int(dur * 10), range=(0, dur))
 mx = max(1, hist.max())
 for hcount, e0 in zip(hist, edges[:-1]):
     hgt = H_c * hcount / mx
     d.rectangle([X(e0), y1 + H_c - hgt, X(e0 + 0.1) - 1, y1 + H_c], fill=(120, 200, 255))
-d.text((8, y1), f'clicks\n(max {mx * 10}/s)', fill=(150, 150, 150))
+d.text((8, y1), f'stones\n(max {mx * 10}/s)', fill=(150, 150, 150))
+for t, k in EV:
+    if k in ('lift', 'tipin'): d.line([(X(t), top), (X(t), y1 + H_c)], fill=(255, 90, 90) if k == 'lift' else (90, 255, 140), width=1)
 # trace
 y2 = y1 + H_c + 15
 def line(key, scale, col):

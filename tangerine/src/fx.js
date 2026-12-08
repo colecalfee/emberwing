@@ -92,9 +92,9 @@ export class Dust {
       const t = a / this.life[i];
       if (t >= 1) { this.life[i] = 0; this.attrAlpha[i] = 0; continue; }
       const h = this.hang[i];
-      const drag = Math.exp(-dt * (h ? 2.6 : 1.6));
+      const drag = Math.exp(-dt * (h ? 0.75 : 1.6));
       this.vel[i * 3] = this.vel[i * 3] * drag + this.wind.x * dt * 0.8;
-      this.vel[i * 3 + 1] = this.vel[i * 3 + 1] * drag + (h ? 0.06 : 0.25) * dt;
+      this.vel[i * 3 + 1] = this.vel[i * 3 + 1] * drag + (h ? 0.1 : 0.25) * dt;
       this.vel[i * 3 + 2] = this.vel[i * 3 + 2] * drag + this.wind.z * dt * 0.8;
       this.pos[i * 3] += this.vel[i * 3] * dt;
       this.pos[i * 3 + 1] += this.vel[i * 3 + 1] * dt;
@@ -171,7 +171,7 @@ export class Grit {
     this.pos[i * 3] = x; this.pos[i * 3 + 1] = y; this.pos[i * 3 + 2] = z;
     this.vel[i * 3] = vx; this.vel[i * 3 + 1] = vy; this.vel[i * 3 + 2] = vz;
     this.floor[i] = floorY; this.age[i] = 0; this.life[i] = 1.6; this.size[i] = size;
-    const k = 0.45 + Math.random() * 0.3; // darker than the dust: these are stones, not powder
+    const k = 0.11 + Math.random() * 0.12; // well below the dust: these are stones and clods, not powder
     this.col[i * 3] = color.r * k; this.col[i * 3 + 1] = color.g * k; this.col[i * 3 + 2] = color.b * k;
     this.alpha[i] = 0.95;
   }
