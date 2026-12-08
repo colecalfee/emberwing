@@ -20,7 +20,7 @@ export class Flat6 {
     this.out.connect(dest);
     this.node = null;
     this.mode = 'none';
-    this.level = 1.115; // calibrated: the comparison clips match in integrated loudness (EBU R128) at this level
+    this.level = 1.2; // calibrated: on the clean pass through the loose bend this voice is as loud (EBU R128) as the engine it replaced
     // its own seed, derived without drawing from the mixer's stream (which the gravel uses)
     const seed = (this.seed = ((a.seed ^ 0x9e3779b9) >>> 0) || 1);
     this.tg = { rpm: 900, load: 0, ign: 0, loadTc: 0.01, turbo: 0, boost: 0, nitro: 0 };

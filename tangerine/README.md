@@ -4,26 +4,22 @@ Playable prototype 001: a companion to Emberwing. It runs on its own and changes
 
 ## Play
 
-```
-node tangerine/serve.mjs
-```
+The game is reviewed as one self-contained page, `dist/index.html` (see *Single-file edition*). Nothing needs installing to play that page.
 
-Open **http://localhost:4173** in desktop Chrome, Safari or Firefox. You need Node 18 or newer. There are no dependencies and no network access at runtime.
-
-If you'd rather not use Node: `python3 -m http.server 4173 -d tangerine`, then open the same URL.
-
-Optional: add `?fps` to the URL to show the frame rate and render scale in the top-right corner.
+For development only: `node tangerine/serve.mjs` serves the unbundled sources at `http://localhost:4173` (Node 18 or newer, no dependencies). Add `?fps` to show the frame rate and render scale.
 
 ## Controls
 
 | | |
 |---|---|
 | Start engine | `Enter` |
+| Choose the car (title screen) | `T`: Safari · Safari Turbo · Arcade Nitrous |
 | Look around the parked car | `I` · orbit `←→↑↓` or drag · zoom `Q` `Z` or scroll · focus `1` car `2` tyres `3` cabin |
 | Throttle | `W` / `↑` |
 | Brake, then reverse when stopped | `S` / `↓` (in reverse, `W` brakes) |
 | Steer | `A` `D` / `←` `→`: tap to trim, hold to commit |
 | Handbrake | `Space` |
+| Nitrous (Arcade Nitrous car only) | hold `Shift` or `X` with the throttle |
 | Recover to the road | `R` |
 | Chase / hood view | `C` |
 | Switch off, step out, board | `E` |
@@ -43,14 +39,15 @@ Optional: add `?fps` to the URL to show the frame rate and render scale in the t
 | `src/main.js` | the state machine for the five beats, renderer, lights, HUD |
 | `src/world.js` | the authored route, the terrain height and surface functions, the hangar layout |
 | `src/terrain.js` | terrain tiles, the road ribbon, sky, rocks, scrub, poles, colliders |
-| `src/car.js` · `src/carPhysics.js` | the car model, and its 240 Hz raycast-suspension and tyre model |
+| `src/car.js` · `src/carPhysics.js` | the car model, and its 240 Hz raycast-suspension, wheel-speed and tyre model, and the three car configurations |
 | `src/hangar.js` · `src/plane.js` | the hangar room, apron and runway; the plane |
 | `src/camera.js` · `src/input.js` · `src/audio.js` · `src/fx.js` | the camera rig, keyboard input, procedural sound, dust and tyre marks |
 | `src/flat6-core.js` · `src/flat6.js` · `src/flat6-worklet.js` | the engine sound, built one cylinder firing at a time; the mixer side; the audio-thread wrapper |
 | `build-edition.mjs` · `dist/index.html` | the single-file edition and its build script |
 | `vendor/` | three.js r180, vendored so nothing loads from the network |
 | `reference/ref-01-profile.jpg` | the photo the car is measured from |
-| `tests/` | the browser end-to-end test and its keyboard-driving bot; `capture.mjs` records the loose-bend clips, `analyze_audio.py` measures their sound |
+| `tests/` | the browser end-to-end test and its keyboard-driving bot; `edition.mjs` tests the single file under its sandbox policy; `capture.mjs` records the loose-bend clips with the drivers in `drivers.mjs`; `analyze_audio.py` and `compare_engines.py` measure their sound |
+| `tests/sim/` | the same physics and engine synthesis run headless in Node, for measuring handling and sound without a browser |
 | `dev/car.html` | a turntable for the car alone (`/dev/car.html?view=profile`, also `q34`, `rear`, `front`, `top`) |
 | `shots/` | screenshots written by the test; `shots/clips/` holds the two loose-bend clips and their measurements |
 
@@ -61,13 +58,7 @@ Optional: add `?fps` to the URL to show the frame rate and render scale in the t
 - **Engine voice inside that sandbox.** A worklet module cannot be loaded there, so the same synthesis (`src/flat6-core.js`) runs on the main thread through a ScriptProcessorNode. Where a worklet can load (the dev server) it still runs on the audio thread. The trade: on the main thread the engine can crackle if a frame takes much longer than about 20 ms. That is unmeasured on real hardware.
 - **Tests.** `node tests/edition.mjs` serves `dist/index.html` under the exact policy header and checks load, start, engine voice mode and level, driving, and that nothing was fetched or refused. `node tests/serve-edition.mjs` + `node tests/e2e.mjs --url=http://127.0.0.1:4174` runs the full regression against the single file.
 
-## Automotive Refinement 002 (in progress)
-
-Work in stages on this branch; each stage rebuilds `dist/index.html`. Sound and driving are in; the car model and the comparison clips follow. Full notes replace this section when the commission is complete.
-
-- **Driving.** The tyres now have real wheel speed: a driven wheel can spin, a braked wheel can lock, and whatever a tyre spends on that it no longer has for cornering. Grip builds to a peak and then eases off gradually. Throttle and brake keys act like feet (quick to half, squeezed to full). Steering follows the slide when you let go. `tests/sim/` runs the same physics headless for measurement.
-- **Sound.** The flat-six voice has been revised (firing jitter, exhaust turbulence, pipework resonances, stronger half orders, fan and valve train) and gravel now follows wheelspin as well as sideways slip. Nobody has listened to it yet.
-- **Cars.** `T` on the title screen: Safari (standard, naturally aspirated), Safari Turbo (boost builds with revs), Arcade Nitrous (hold `Shift` or `X` with the throttle; limited burn, slow refill). The standard car has none of the other two's behaviour.
+@@AR002@@
 
 ## The car and the photo
 

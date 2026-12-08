@@ -17,6 +17,22 @@ export function makeDrivers(P = (k, d) => d) {
   const duty = (d) => { mem.acc += Math.max(0, Math.min(1, d)); if (mem.acc >= 1) { mem.acc -= 1; return true; } return false; };
   const feather = (s, target) => duty(Math.min(0.9, 0.35 + (target - s.speed) * 0.35));
   const policy = {
+    // PULL: for listening to the engine. From a roll on the firm playa: flat out through the gears,
+    // a clean lift at speed, back on the throttle, then brake.
+    pull(st) {
+      const { s } = st;
+      const err = headingErr(s, st.a.x, st.a.z);
+      if (mem.t0 < 0) mem.t0 = st.frame;
+      const t = (st.frame - mem.t0) / 60;
+      if (mem.phase === 'in' && (s.speed > P('PU_V', 30) || t > 14)) { mem.phase = 'lift'; mem.t1 = st.frame; }
+      const since = mem.phase === 'in' ? 0 : (st.frame - mem.t1) / 60;
+      let thr = false, brk = false;
+      if (mem.phase === 'in') thr = t > 0.8;
+      else if (since < 2.2) thr = false;                 // lift: the overrun
+      else if (since < 4.4) thr = true;                  // back on it
+      else { brk = s.speed > 14; thr = false; mem.done = since > 7 || s.speed <= 14; }
+      return { steer: pursuit(s, err, st.look), thr, brk, done: mem.done };
+    },
     // CLEAN: on the gas down the run-in, lift and brake to bend speed, feather through on a tidy
     // line, back on the gas once the exit opens.
     clean(st) {

@@ -85,7 +85,9 @@ export class Audio {
     this.master.gain.value = 0;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.25;
-    this.master.connect(comp).connect(ctx.destination);
+    // a little headroom after the compressor, so its overshoots stay under full scale
+    const trim = ctx.createGain(); trim.gain.value = 0.9;
+    this.master.connect(comp).connect(trim).connect(ctx.destination);
     this.master.gain.setTargetAtTime(this.muted ? 0 : 0.75, now, 0.4);
 
     // reverb (hangar)

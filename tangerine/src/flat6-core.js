@@ -97,6 +97,9 @@ export class Flat6Core {
     this.pT = new Float32Array(MAXP); this.pA = new Float32Array(MAXP); this.pTa = new Float32Array(MAXP);
     this.pTb = new Float32Array(MAXP); this.pTd = new Float32Array(MAXP); this.pR = new Float32Array(MAXP);
     this.pI = new Float32Array(MAXP); this.pBank = new Uint8Array(MAXP); this.pOn = new Uint8Array(MAXP); this.pNext = 0;
+    // running values per pulse, so the inner loop needs no exp() or sin(): two decaying exponentials and a sine recurrence
+    this.pEa = new Float64Array(MAXP); this.pEb = new Float64Array(MAXP); this.pKa = new Float64Array(MAXP); this.pKb = new Float64Array(MAXP);
+    this.pS1 = new Float64Array(MAXP); this.pS2 = new Float64Array(MAXP); this.pC = new Float64Array(MAXP);
     this.pipeA = new Pipe(sr, 2.6); this.pipeB = new Pipe(sr, 3.1);
     // the two banks reach the silencer by paths of different length
     this.bankDelay = new Float32Array(256); this.bdW = 0; this.bdN = Math.round(0.00055 * sr);
@@ -164,6 +167,16 @@ export class Flat6Core {
     this.pTd[i] = (240 / 360) / Math.max(rpm / 60, 5); // the exhaust valve is open ~240 crank degrees
     this.pR[i] = rasp; this.pBank[i] = bank; this.pOn[i] = 1;
     this.pI[i] = burn; // intake draw for the cylinder now filling
+    const dt = 1 / this.sr;
+    this.pKa[i] = Math.exp(-dt / ta); this.pKb[i] = Math.exp(-dt / tb); this.pC[i] = 2 * Math.cos(Math.PI * dt / this.pTd[i]);
+    if (late === 0) this.startPulse(i, 0);
+  }
+
+  /** Set a pulse's running values for its first sample, t0 seconds after its true start (less than one sample). */
+  startPulse(i, t0) {
+    const w = Math.PI / this.pTd[i];
+    this.pEa[i] = Math.exp(-t0 / this.pTa[i]); this.pEb[i] = Math.exp(-t0 / this.pTb[i]);
+    this.pS1[i] = Math.sin(w * t0); this.pS2[i] = Math.sin(w * (t0 - 1 / this.sr));
   }
 
   /** Render one block. rpmT, loadT and on are held for the block (128 samples in the worklet). */
@@ -218,12 +231,18 @@ export class Flat6Core {
       for (let i = 0; i < MAXP; i++) {
         if (!this.pOn[i]) continue;
         const t = this.pT[i];
-        if (t < 0) { this.pT[i] = t + dt; continue; }
+        if (t < 0) { const t1 = t + dt; this.pT[i] = t1; if (t1 >= 0) this.startPulse(i, t1); continue; }
         const A = this.pA[i];
-        const blow = A * (1 - Math.exp(-t / this.pTa[i])) * Math.exp(-t / this.pTb[i]);
+        const ea = this.pEa[i], eb = this.pEb[i];
+        const blow = A * (1 - ea) * eb;
+        this.pEa[i] = ea * this.pKa[i]; this.pEb[i] = eb * this.pKb[i];
         const td = this.pTd[i];
         let push = 0, draw = 0;
-        if (t < td) { const sn = Math.sin(Math.PI * t / td); push = 0.16 * A * sn * sn; draw = this.pI[i] * sn; }
+        if (t < td) {
+          const sn = this.pS1[i], nx = this.pC[i] * sn - this.pS2[i];
+          this.pS2[i] = sn; this.pS1[i] = nx;
+          push = 0.16 * A * sn * sn; draw = this.pI[i] * sn;
+        }
         const v = blow + push;
         if (this.pBank[i] === 0) xa += v; else xb += v;
         env += blow * this.pR[i];
@@ -267,7 +286,8 @@ export class Flat6Core {
       // cooling fan: blade tone and air rush, rising with revs
       this.fanPh += TAU * bpf * dt; if (this.fanPh > TAU) this.fanPh -= TAU;
       const fl = Math.min(1.4, fanHz / 170); const fl2 = fl * fl;
-      const fan = 0.026 * fl2 * (Math.sin(this.fanPh) + 0.4 * Math.sin(2 * this.fanPh) + 0.15 * Math.sin(3 * this.fanPh)) + fl2 * (0.07 * this.fanNoise.run(this.noise()) + 0.04 * this.fanLow.run(this.noise()));
+      const fs1 = Math.sin(this.fanPh), fc1 = Math.cos(this.fanPh); // sin 2x = 2 sin x cos x, sin 3x = sin x (3 - 4 sin² x)
+      const fan = 0.026 * fl2 * fs1 * (1 + 0.8 * fc1 + 0.15 * (3 - 4 * fs1 * fs1)) + fl2 * (0.07 * this.fanNoise.run(this.noise()) + 0.04 * this.fanLow.run(this.noise()));
 
       // the single tailpipe sits to the left of centre from behind
       let c = ink + mech + fan;

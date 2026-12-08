@@ -105,9 +105,11 @@ try {
   check('park: E on the course does nothing', s.state === 'driving' && !s.transitions.includes('parked') && !/Switch off/.test(s.prompt), `state=${s.state} prompt="${s.prompt}"`);
 
   // ---- F. off course and recover ----
+  // turn off the road, then drive straight away from it (holding full lock and full throttle for
+  // long now spins the rear wheels and the car circles instead of leaving)
   await page.keyboard.down('KeyW'); await page.keyboard.down('KeyA');
-  await gameWait(5.5);
-  await page.keyboard.up('KeyA'); await gameWait(2.5); await page.keyboard.up('KeyW');
+  await gameWait(1.8);
+  await page.keyboard.up('KeyA'); await gameWait(5.5); await page.keyboard.up('KeyW');
   s = await snap();
   const offDist = s.dist;
   await page.keyboard.press('KeyR');

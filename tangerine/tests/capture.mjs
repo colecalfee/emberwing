@@ -30,7 +30,9 @@ const W = 1280, H = 720;
 const URL = process.env.TANGERINE_URL || 'http://localhost:4173/';
 
 // where the pass starts and ends on the route (metres along the centreline)
-const START_S = +(process.env.START_S || 2860), START_V = +(process.env.START_V || 14), PREROLL_S = 2.0, END_S = +(process.env.END_S || 3110);
+// the pull is on the playa instead: a firm, straight stretch
+const PULL = mode === 'pull';
+const START_S = +(process.env.START_S || (PULL ? 520 : 2860)), START_V = +(process.env.START_V || (PULL ? 4 : 14)), PREROLL_S = 2.0, END_S = +(process.env.END_S || (PULL ? 1400 : 3110));
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
@@ -113,7 +115,7 @@ for (let k = 0; k < 60 * 60; k++) {
   const line = `t=${((st.frame - pre0) / 60).toFixed(2)} s=${st.s.s.toFixed(1)} d=${st.s.d.toFixed(2)} v=${st.s.speed.toFixed(1)} g=${st.s.gear} rpm=${Math.round(st.s.rpm)} load=${st.s.load.toFixed(2)} thr=${st.s.throttle.toFixed(2)} st=${st.s.inputSteer.toFixed(2)} beta=${(st.beta * 57.3).toFixed(0)} slide=${st.slideV.toFixed(2)} keys=${[...held].join('')}`;
   trace.push(line);
   if (PROBE && k % 6 === 0) console.log(line);
-  if (st.s.s > END_S || st.s.upright < 0.5) break;
+  if (st.s.s > END_S || st.s.upright < 0.5 || c.done) break;
 }
 await up('KeyW'); await up('KeyS'); await up('KeyA'); await up('KeyD'); await up('Space');
 const clip1 = st.frame;
