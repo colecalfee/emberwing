@@ -1,196 +1,205 @@
-[   5s] PASS launch: title shown, no page errors 
-[   5s] PASS launch: no audio before first interaction 
-[   7s] PASS inspect: opens with I 
-[   7s] PASS audio: starts on first key and only ambience (engine silent) ctx=running eng=0
-[  27s] PASS inspect: I returns to the opening 
-[  32s] PASS start: one key (Enter) to driving driving after 1.29 s of game time
-[  51s] PASS drive: throttle accelerates speed 17.2 m/s after 3 s
-[  69s] PASS drive: braking stops the car from 17.2 m/s to rest in 2.22 s
-[  69s] PASS drive: holding brake at rest engages reverse and backs up gear=-1 fwd=-1.05
-[  78s] PASS drive: W from reverse brakes then selects first gear gear=1
-[  99s] PASS park: E on the course does nothing state=driving prompt=""
-[ 161s] PASS recover: R returns the car to the road at rest was 17.2 m off; now 0.00 m, speed 0.36
-[ 171s] PASS focus: losing focus pauses and clears held input hiddenEvent=false paused=true held=
-[ 181s] PASS focus: on return, still-held keys do not accelerate or steer throttle=0.000 steer=0.000 speed 6.44 → 4.31 m/s (coasting)
-[ 183s] PASS mute: M silences the master bus gain=0
-[ 184s] PASS reduced motion: N toggles it 
-[ 184s] full drive from the start of the route (keyboard bot)…
-[ 185s] drive s=36/4053 spd=0.0 gear=1 d=-0.0 t=23s
-[ 193s] drive s=39/4053 spd=5.7 gear=1 d=-0.0 t=24s
-[ 201s] drive s=46/4053 spd=11.0 gear=1 d=-0.1 t=24s
-[ 209s] drive s=57/4053 spd=15.1 gear=2 d=-0.3 t=25s
-[ 217s] drive s=75/4053 spd=19.7 gear=3 d=-0.4 t=26s
-[ 225s] drive s=89/4053 spd=19.3 gear=3 d=-0.3 t=27s
-[ 233s] drive s=114/4053 spd=19.2 gear=3 d=0.1 t=28s
-[ 242s] drive s=144/4053 spd=19.5 gear=3 d=0.6 t=30s
-[ 250s] drive s=170/4053 spd=19.2 gear=3 d=0.6 t=31s
-[ 258s] drive s=198/4053 spd=19.3 gear=3 d=0.3 t=33s
-[ 266s] drive s=226/4053 spd=19.4 gear=3 d=0.3 t=34s
-[ 274s] drive s=252/4053 spd=19.6 gear=3 d=0.3 t=35s
-[ 283s] drive s=279/4053 spd=19.3 gear=3 d=0.3 t=37s
-[ 291s] drive s=305/4053 spd=19.4 gear=3 d=0.3 t=38s
-[ 299s] drive s=331/4053 spd=19.1 gear=3 d=0.3 t=40s
-[ 307s] drive s=358/4053 spd=19.1 gear=3 d=0.3 t=41s
-[ 315s] drive s=383/4053 spd=19.2 gear=3 d=0.3 t=42s
-[ 323s] drive s=407/4053 spd=19.3 gear=3 d=0.3 t=44s
-[ 332s] drive s=432/4053 spd=21.6 gear=3 d=0.3 t=45s
-[ 340s] drive s=461/4053 spd=25.0 gear=3 d=0.3 t=46s
-[ 348s] drive s=493/4053 spd=28.3 gear=3 d=0.4 t=47s
-[ 356s] drive s=529/4053 spd=31.4 gear=3 d=0.5 t=48s
-[ 364s] drive s=569/4053 spd=34.5 gear=3 d=0.5 t=50s
-[ 372s] drive s=612/4053 spd=36.2 gear=4 d=0.6 t=51s
-[ 381s] drive s=659/4053 spd=36.1 gear=5 d=0.6 t=52s
-[ 389s] drive s=702/4053 spd=36.2 gear=5 d=0.5 t=53s
-[ 397s] drive s=747/4053 spd=36.2 gear=5 d=0.3 t=55s
-[ 405s] drive s=791/4053 spd=36.2 gear=5 d=0.3 t=56s
-[ 413s] drive s=840/4053 spd=36.3 gear=5 d=0.6 t=57s
-[ 421s] drive s=889/4053 spd=36.2 gear=5 d=0.4 t=58s
-[ 429s] drive s=937/4053 spd=36.2 gear=5 d=0.2 t=60s
-[ 437s] drive s=988/4053 spd=36.2 gear=5 d=0.0 t=61s
-[ 446s] drive s=1038/4053 spd=36.1 gear=5 d=-0.5 t=63s
-[ 454s] drive s=1093/4053 spd=36.1 gear=5 d=-0.4 t=64s
-[ 462s] drive s=1148/4053 spd=36.1 gear=5 d=-0.5 t=66s
-[ 470s] drive s=1204/4053 spd=36.3 gear=5 d=-0.6 t=67s
-[ 478s] drive s=1258/4053 spd=36.3 gear=5 d=-0.5 t=69s
-[ 486s] drive s=1312/4053 spd=36.2 gear=5 d=-0.1 t=70s
-[ 494s] drive s=1369/4053 spd=36.1 gear=5 d=0.4 t=72s
-[ 502s] drive s=1430/4053 spd=36.2 gear=5 d=0.5 t=73s
-[ 510s] drive s=1491/4053 spd=36.1 gear=5 d=0.5 t=75s
-[ 518s] drive s=1552/4053 spd=36.2 gear=5 d=-0.1 t=77s
-[ 527s] drive s=1615/4053 spd=36.3 gear=5 d=-0.1 t=79s
-[ 535s] drive s=1675/4053 spd=30.5 gear=4 d=1.0 t=80s
-[ 543s] drive s=1715/4053 spd=17.5 gear=2 d=-0.1 t=82s
-[ 551s] drive s=1742/4053 spd=15.8 gear=2 d=-0.2 t=84s
-[ 559s] drive s=1766/4053 spd=15.4 gear=2 d=0.2 t=85s
-[ 567s] drive s=1791/4053 spd=14.9 gear=2 d=0.3 t=87s
-[ 575s] drive s=1815/4053 spd=15.5 gear=2 d=-0.4 t=88s
-[ 583s] drive s=1840/4053 spd=15.3 gear=2 d=0.3 t=90s
-[ 592s] drive s=1864/4053 spd=15.3 gear=2 d=-0.4 t=92s
-[ 600s] drive s=1888/4053 spd=15.1 gear=2 d=-0.3 t=93s
-[ 608s] drive s=1911/4053 spd=15.4 gear=2 d=0.8 t=95s
-[ 616s] drive s=1932/4053 spd=15.3 gear=2 d=1.0 t=96s
-[ 624s] drive s=1956/4053 spd=15.2 gear=2 d=1.6 t=98s
-[ 632s] drive s=1978/4053 spd=14.8 gear=2 d=1.2 t=99s
-[ 640s] drive s=1998/4053 spd=15.5 gear=2 d=0.5 t=100s
-[ 649s] drive s=2018/4053 spd=15.2 gear=2 d=1.8 t=102s
-[ 657s] drive s=2038/4053 spd=15.2 gear=2 d=0.5 t=103s
-[ 665s] drive s=2058/4053 spd=15.4 gear=2 d=-0.3 t=104s
-[ 673s] drive s=2078/4053 spd=15.1 gear=2 d=0.8 t=106s
-[ 681s] drive s=2098/4053 spd=15.5 gear=2 d=1.3 t=107s
-[ 689s] drive s=2116/4053 spd=15.4 gear=2 d=-0.1 t=108s
-[ 697s] drive s=2134/4053 spd=15.5 gear=2 d=-0.1 t=109s
-[ 705s] drive s=2153/4053 spd=15.4 gear=2 d=-0.0 t=111s
-[ 713s] drive s=2171/4053 spd=15.3 gear=2 d=-0.1 t=112s
-[ 721s] drive s=2190/4053 spd=15.5 gear=2 d=0.4 t=113s
-[ 729s] drive s=2209/4053 spd=14.8 gear=2 d=0.3 t=114s
-[ 738s] drive s=2227/4053 spd=15.0 gear=2 d=0.2 t=116s
-[ 746s] drive s=2245/4053 spd=15.2 gear=2 d=-0.0 t=117s
-[ 754s] drive s=2263/4053 spd=15.2 gear=2 d=-0.6 t=118s
-[ 763s] drive s=2280/4053 spd=15.2 gear=2 d=-0.0 t=119s
-[ 771s] drive s=2297/4053 spd=15.3 gear=2 d=0.9 t=120s
-[ 779s] drive s=2315/4053 spd=15.1 gear=2 d=1.1 t=121s
-[ 787s] drive s=2333/4053 spd=15.5 gear=2 d=0.7 t=122s
-[ 795s] drive s=2350/4053 spd=15.2 gear=2 d=-1.0 t=124s
-[ 803s] drive s=2368/4053 spd=15.3 gear=2 d=-1.3 t=125s
-[ 812s] drive s=2386/4053 spd=15.7 gear=2 d=0.5 t=126s
-[ 820s] drive s=2405/4053 spd=15.1 gear=2 d=0.2 t=127s
-[ 828s] drive s=2422/4053 spd=15.1 gear=2 d=-0.2 t=128s
-[ 836s] drive s=2440/4053 spd=15.5 gear=2 d=-0.0 t=130s
-[ 844s] drive s=2457/4053 spd=15.4 gear=2 d=0.6 t=131s
-[ 852s] drive s=2474/4053 spd=15.2 gear=2 d=1.4 t=132s
-[ 861s] drive s=2493/4053 spd=18.4 gear=2 d=1.4 t=133s
-[ 869s] drive s=2516/4053 spd=21.7 gear=3 d=1.3 t=134s
-[ 877s] drive s=2541/4053 spd=21.4 gear=3 d=1.2 t=135s
-[ 886s] drive s=2567/4053 spd=21.2 gear=3 d=0.8 t=136s
-[ 894s] drive s=2595/4053 spd=21.2 gear=3 d=1.0 t=138s
-[ 902s] drive s=2623/4053 spd=21.3 gear=3 d=1.2 t=139s
-[ 910s] drive s=2651/4053 spd=21.1 gear=3 d=1.2 t=140s
-[ 919s] drive s=2680/4053 spd=21.3 gear=3 d=0.6 t=142s
-[ 927s] drive s=2710/4053 spd=21.3 gear=3 d=0.3 t=143s
-[ 935s] drive s=2742/4053 spd=21.2 gear=3 d=0.3 t=145s
-[ 943s] drive s=2775/4053 spd=21.1 gear=3 d=0.4 t=146s
-[ 952s] drive s=2807/4053 spd=21.5 gear=3 d=0.4 t=148s
-[ 960s] drive s=2830/4053 spd=12.8 gear=2 d=0.3 t=149s
-[ 968s] drive s=2849/4053 spd=11.8 gear=2 d=0.4 t=151s
-[ 976s] drive s=2865/4053 spd=10.8 gear=2 d=0.4 t=152s
-[ 985s] drive s=2882/4053 spd=10.6 gear=2 d=0.4 t=154s
-[ 993s] drive s=2898/4053 spd=10.6 gear=2 d=0.4 t=155s
-[1001s] drive s=2914/4053 spd=10.7 gear=2 d=0.5 t=157s
-[1009s] drive s=2932/4053 spd=10.8 gear=2 d=0.5 t=158s
-[1017s] drive s=2949/4053 spd=10.7 gear=2 d=-0.0 t=160s
-[1025s] drive s=2966/4053 spd=10.5 gear=2 d=-0.8 t=162s
-[1033s] drive s=2983/4053 spd=10.6 gear=2 d=-1.0 t=163s
-[1041s] drive s=2999/4053 spd=10.7 gear=2 d=-1.2 t=165s
-[1050s] drive s=3014/4053 spd=10.6 gear=2 d=-2.8 t=166s
-[1058s] drive s=3026/4053 spd=10.7 gear=2 d=-3.3 t=168s
-[1066s] drive s=3040/4053 spd=10.6 gear=2 d=-2.1 t=169s
-[1074s] drive s=3054/4053 spd=10.6 gear=2 d=-0.4 t=170s
-[1082s] drive s=3067/4053 spd=10.5 gear=2 d=-0.4 t=171s
-[1090s] drive s=3081/4053 spd=10.6 gear=2 d=-0.4 t=173s
-[1098s] drive s=3094/4053 spd=10.9 gear=2 d=-0.2 t=174s
-[1106s] drive s=3110/4053 spd=14.3 gear=2 d=0.6 t=175s
-[1115s] drive s=3134/4053 spd=18.5 gear=3 d=0.8 t=177s
-[1123s] drive s=3161/4053 spd=18.3 gear=3 d=0.1 t=178s
-[1131s] drive s=3187/4053 spd=18.2 gear=3 d=-0.3 t=180s
-[1139s] drive s=3212/4053 spd=18.2 gear=3 d=-0.4 t=181s
-[1147s] drive s=3237/4053 spd=18.2 gear=3 d=-0.4 t=182s
-[1155s] drive s=3263/4053 spd=18.3 gear=3 d=-0.4 t=184s
-[1163s] drive s=3289/4053 spd=18.3 gear=3 d=-0.4 t=185s
-[1171s] drive s=3315/4053 spd=18.2 gear=3 d=-0.3 t=187s
-[1179s] drive s=3340/4053 spd=18.3 gear=3 d=0.1 t=188s
-[1188s] drive s=3366/4053 spd=18.2 gear=3 d=0.3 t=189s
-[1196s] drive s=3394/4053 spd=18.1 gear=3 d=0.3 t=191s
-[1204s] drive s=3421/4053 spd=18.2 gear=3 d=0.3 t=192s
-[1212s] drive s=3450/4053 spd=18.1 gear=3 d=0.4 t=194s
-[1220s] drive s=3479/4053 spd=18.2 gear=3 d=0.1 t=196s
-[1228s] drive s=3509/4053 spd=18.2 gear=3 d=-0.4 t=197s
-[1236s] drive s=3541/4053 spd=18.0 gear=3 d=-0.4 t=199s
-[1244s] drive s=3572/4053 spd=17.1 gear=3 d=-0.2 t=201s
-[1253s] drive s=3599/4053 spd=17.1 gear=3 d=0.3 t=202s
-[1261s] drive s=3628/4053 spd=17.3 gear=3 d=0.3 t=204s
-[1263s] crest screenshot at s=3633
-[1269s] drive s=3655/4053 spd=17.2 gear=3 d=0.4 t=206s
-[1277s] drive s=3681/4053 spd=17.4 gear=3 d=0.4 t=207s
-[1285s] drive s=3708/4053 spd=17.3 gear=3 d=0.4 t=209s
-[1293s] drive s=3736/4053 spd=17.3 gear=3 d=0.3 t=210s
-[1301s] drive s=3761/4053 spd=17.4 gear=3 d=0.4 t=212s
-[1309s] drive s=3787/4053 spd=18.0 gear=3 d=0.3 t=213s
-[1317s] drive s=3815/4053 spd=19.0 gear=3 d=0.3 t=215s
-[1326s] drive s=3843/4053 spd=19.7 gear=3 d=0.4 t=216s
-[1334s] drive s=3874/4053 spd=19.8 gear=3 d=0.2 t=218s
-[1342s] drive s=3905/4053 spd=19.3 gear=3 d=-0.5 t=219s
-[1350s] drive s=3935/4053 spd=12.4 gear=1 d=-0.8 t=221s
-[1358s] drive s=3952/4053 spd=9.2 gear=1 d=0.1 t=223s
-[1366s] drive s=3967/4053 spd=8.5 gear=1 d=0.5 t=225s
-[1374s] drive s=3983/4053 spd=8.8 gear=1 d=0.8 t=226s
-[1382s] drive s=3999/4053 spd=8.9 gear=1 d=0.8 t=228s
-[1390s] drive s=4015/4053 spd=8.0 gear=1 d=0.6 t=230s
-[1395s] PASS run: drove the authored route to the basin driveTime 231 s (game), max 36.4 m/s, max lateral 3.4 m
-[1395s] PASS run: hangar first counted as seen only past the crest 
-[1423s] PASS arrive: parked on the apron offers the switch-off prompt prompt="E Switch off the engine"
-[1424s] PASS arrive: E switches the engine off (once) 
-[1429s] PASS arrive: engine sound fades after switch-off 
-[1435s] PASS arrive: E steps out into first person 
-[1463s] PASS board: at the hangar door, interior light/sound not yet engaged interior=0.00
-[1490s] PASS board: inside, interior light/sound engaged and prompt at the plane door prompt="E Board the plane" interior=1.00
-[1504s] PASS board: E boards; camera hands off to the plane 
-[1551s] rotating at 45 kt
-[1613s] PASS takeoff: player rotation lifts the plane off lift at u=279 m
-[1624s] PASS end: ending card shows 
-[1624s] PASS state: each handoff happened exactly once inspect → title → starting → driving → parked → exiting → onfoot → boarding → takeoff → airborne → end
-[1624s] PASS replay 1: Enter restarts at the car with clean UI and state state=starting leftovers= plane.u=-7.2 s=36.0
-[1624s] PASS replay 1: plane and engine audio silent, mute kept plane=0 master=0
-[1628s] drive s=3983/4053 spd=10.0 gear=2 d=0.0 t=0s
-[1636s] drive s=3998/4053 spd=8.2 gear=1 d=0.3 t=2s
-[1644s] drive s=4012/4053 spd=8.3 gear=1 d=0.3 t=3s
-[1867s] PASS replay 1: full handoff sequence again, each once replays=1
-[1867s] PASS replay 2: Enter restarts at the car with clean UI and state state=starting leftovers= plane.u=-7.2 s=36.0
-[1867s] PASS replay 2: plane and engine audio silent, mute kept plane=0 master=0
-[1871s] drive s=3983/4053 spd=10.0 gear=2 d=0.0 t=0s
-[1879s] drive s=3997/4053 spd=8.4 gear=1 d=0.2 t=2s
-[1888s] drive s=4010/4053 spd=8.9 gear=1 d=0.3 t=3s
-[1896s] drive s=4022/4053 spd=8.4 gear=1 d=0.2 t=5s
-[2113s] PASS replay 2: full handoff sequence again, each once replays=2
-[2113s] PASS no page errors during the session 
-[2113s] 
-35/35 checks passed
+[   6s] PASS launch: title shown, no page errors 
+[   6s] PASS launch: no audio before first interaction 
+[   6s] PASS launch: the standard car is the default (no turbo, no nitrous) config=na
+[   9s] PASS inspect: opens with I 
+[   9s] PASS audio: starts on first key and only ambience (engine silent) ctx=running eng=0
+[  29s] PASS inspect: I returns to the opening 
+[  33s] PASS start: one key (Enter) to driving driving after 1.31 s of game time
+[  54s] PASS drive: throttle accelerates speed 15.0 m/s after 3 s
+[  73s] PASS drive: braking stops the car from 15.0 m/s to rest in 2.10 s
+[  73s] PASS drive: holding brake at rest engages reverse and backs up gear=-1 fwd=-0.97
+[  83s] PASS drive: W from reverse brakes then selects first gear gear=1
+[ 105s] PASS park: E on the course does nothing state=driving prompt=""
+[ 191s] PASS recover: R returns the car to the road at rest was 1000000000.0 m off; now 0.00 m, speed 0.16
+[ 209s] PASS focus: losing focus pauses and clears held input hiddenEvent=false paused=true held=
+[ 218s] PASS focus: on return, still-held keys do not accelerate or steer throttle=0.000 steer=0.000 speed 4.95 → 4.49 m/s (coasting)
+[ 221s] PASS mute: M silences the master bus gain=0
+[ 221s] PASS reduced motion: N toggles it 
+[ 221s] full drive from the start of the route (keyboard bot)…
+[ 222s] drive s=36/4053 spd=0.0 gear=1 d=-0.0 t=21s
+[ 230s] drive s=37/4053 spd=3.2 gear=1 d=-0.0 t=22s
+[ 238s] drive s=40/4053 spd=6.5 gear=1 d=-0.0 t=23s
+[ 247s] drive s=44/4053 spd=9.0 gear=1 d=-0.0 t=23s
+[ 255s] drive s=50/4053 spd=12.0 gear=1 d=-0.1 t=24s
+[ 263s] drive s=61/4053 spd=15.1 gear=2 d=-0.3 t=25s
+[ 271s] drive s=71/4053 spd=17.7 gear=2 d=-0.5 t=25s
+[ 279s] drive s=79/4053 spd=19.3 gear=2 d=-0.6 t=26s
+[ 287s] drive s=91/4053 spd=19.2 gear=3 d=-0.6 t=26s
+[ 296s] drive s=121/4053 spd=19.2 gear=3 d=-0.1 t=28s
+[ 304s] drive s=151/4053 spd=19.2 gear=3 d=0.8 t=30s
+[ 312s] drive s=179/4053 spd=19.3 gear=3 d=0.6 t=31s
+[ 320s] drive s=207/4053 spd=19.1 gear=3 d=0.7 t=32s
+[ 328s] drive s=234/4053 spd=19.2 gear=3 d=0.6 t=34s
+[ 336s] drive s=261/4053 spd=19.3 gear=3 d=0.6 t=35s
+[ 344s] drive s=286/4053 spd=19.2 gear=3 d=0.7 t=36s
+[ 352s] drive s=309/4053 spd=19.2 gear=3 d=0.6 t=38s
+[ 360s] drive s=332/4053 spd=19.2 gear=3 d=0.6 t=39s
+[ 368s] drive s=352/4053 spd=19.2 gear=3 d=0.6 t=40s
+[ 377s] drive s=375/4053 spd=19.3 gear=3 d=0.7 t=41s
+[ 385s] drive s=399/4053 spd=19.2 gear=3 d=0.7 t=42s
+[ 393s] drive s=422/4053 spd=20.4 gear=3 d=0.7 t=44s
+[ 401s] drive s=449/4053 spd=23.5 gear=3 d=0.8 t=45s
+[ 409s] drive s=478/4053 spd=26.4 gear=3 d=0.8 t=46s
+[ 417s] drive s=511/4053 spd=29.4 gear=3 d=0.9 t=47s
+[ 425s] drive s=547/4053 spd=32.2 gear=3 d=1.0 t=48s
+[ 433s] drive s=587/4053 spd=34.9 gear=3 d=1.2 t=50s
+[ 441s] drive s=629/4053 spd=36.3 gear=5 d=1.1 t=51s
+[ 449s] drive s=671/4053 spd=36.1 gear=5 d=0.8 t=52s
+[ 458s] drive s=716/4053 spd=36.2 gear=5 d=0.5 t=53s
+[ 466s] drive s=761/4053 spd=36.2 gear=5 d=0.0 t=54s
+[ 474s] drive s=808/4053 spd=36.2 gear=5 d=-0.1 t=56s
+[ 482s] drive s=849/4053 spd=36.2 gear=5 d=0.0 t=57s
+[ 490s] drive s=893/4053 spd=36.2 gear=5 d=0.4 t=58s
+[ 498s] drive s=937/4053 spd=36.1 gear=5 d=0.8 t=59s
+[ 506s] drive s=986/4053 spd=36.2 gear=5 d=1.1 t=61s
+[ 514s] drive s=1037/4053 spd=36.1 gear=5 d=1.2 t=62s
+[ 522s] drive s=1088/4053 spd=36.2 gear=5 d=0.9 t=63s
+[ 530s] drive s=1140/4053 spd=36.2 gear=5 d=-0.1 t=65s
+[ 538s] drive s=1196/4053 spd=36.2 gear=5 d=-1.3 t=66s
+[ 547s] drive s=1251/4053 spd=36.1 gear=5 d=-0.6 t=68s
+[ 555s] drive s=1310/4053 spd=36.2 gear=5 d=0.1 t=69s
+[ 563s] drive s=1368/4053 spd=36.3 gear=5 d=1.1 t=71s
+[ 571s] drive s=1429/4053 spd=36.1 gear=5 d=1.0 t=73s
+[ 579s] drive s=1491/4053 spd=36.2 gear=5 d=0.6 t=75s
+[ 587s] drive s=1554/4053 spd=36.2 gear=5 d=-0.3 t=76s
+[ 595s] drive s=1615/4053 spd=36.2 gear=5 d=-0.6 t=78s
+[ 603s] drive s=1671/4053 spd=31.5 gear=5 d=0.7 t=80s
+[ 611s] drive s=1708/4053 spd=18.0 gear=2 d=1.7 t=81s
+[ 619s] drive s=1734/4053 spd=15.9 gear=2 d=-1.2 t=83s
+[ 627s] drive s=1759/4053 spd=15.1 gear=2 d=-0.7 t=84s
+[ 635s] drive s=1782/4053 spd=15.2 gear=2 d=0.3 t=86s
+[ 644s] drive s=1804/4053 spd=15.8 gear=2 d=0.3 t=87s
+[ 652s] drive s=1827/4053 spd=15.4 gear=2 d=-0.6 t=89s
+[ 660s] drive s=1850/4053 spd=15.8 gear=2 d=-0.3 t=90s
+[ 668s] drive s=1873/4053 spd=15.5 gear=2 d=-0.6 t=92s
+[ 676s] drive s=1898/4053 spd=15.8 gear=2 d=0.8 t=93s
+[ 684s] drive s=1923/4053 spd=15.2 gear=2 d=0.5 t=95s
+[ 692s] drive s=1947/4053 spd=15.4 gear=2 d=0.8 t=97s
+[ 700s] drive s=1971/4053 spd=15.2 gear=2 d=1.6 t=98s
+[ 708s] drive s=1994/4053 spd=15.2 gear=2 d=0.9 t=100s
+[ 717s] drive s=2015/4053 spd=15.5 gear=2 d=0.6 t=101s
+[ 725s] drive s=2037/4053 spd=15.3 gear=2 d=0.4 t=102s
+[ 733s] drive s=2059/4053 spd=15.1 gear=2 d=1.4 t=104s
+[ 741s] drive s=2080/4053 spd=15.0 gear=2 d=0.9 t=105s
+[ 749s] drive s=2098/4053 spd=15.1 gear=2 d=-0.1 t=107s
+[ 757s] drive s=2116/4053 spd=15.2 gear=2 d=-0.6 t=108s
+[ 765s] drive s=2135/4053 spd=15.5 gear=2 d=-0.0 t=109s
+[ 773s] drive s=2152/4053 spd=15.1 gear=2 d=0.2 t=110s
+[ 781s] drive s=2170/4053 spd=15.2 gear=2 d=-0.4 t=111s
+[ 790s] drive s=2188/4053 spd=15.6 gear=2 d=-0.2 t=112s
+[ 798s] drive s=2207/4053 spd=15.0 gear=2 d=0.3 t=114s
+[ 806s] drive s=2225/4053 spd=15.1 gear=2 d=0.5 t=115s
+[ 814s] drive s=2243/4053 spd=15.1 gear=2 d=0.5 t=116s
+[ 822s] drive s=2261/4053 spd=15.1 gear=2 d=0.2 t=117s
+[ 831s] drive s=2277/4053 spd=15.1 gear=2 d=0.4 t=118s
+[ 839s] drive s=2295/4053 spd=15.2 gear=2 d=0.2 t=119s
+[ 847s] drive s=2313/4053 spd=15.5 gear=2 d=-0.5 t=121s
+[ 855s] drive s=2331/4053 spd=15.6 gear=2 d=0.5 t=122s
+[ 863s] drive s=2349/4053 spd=15.3 gear=2 d=0.3 t=123s
+[ 871s] drive s=2368/4053 spd=15.2 gear=2 d=-0.3 t=124s
+[ 879s] drive s=2386/4053 spd=15.3 gear=2 d=0.1 t=125s
+[ 887s] drive s=2405/4053 spd=15.3 gear=2 d=0.2 t=127s
+[ 896s] drive s=2423/4053 spd=15.1 gear=2 d=0.4 t=128s
+[ 904s] drive s=2439/4053 spd=15.1 gear=2 d=0.8 t=129s
+[ 912s] drive s=2457/4053 spd=15.5 gear=2 d=1.1 t=130s
+[ 920s] drive s=2475/4053 spd=15.3 gear=2 d=1.6 t=131s
+[ 928s] drive s=2494/4053 spd=19.7 gear=2 d=1.5 t=132s
+[ 936s] drive s=2518/4053 spd=21.4 gear=3 d=0.4 t=134s
+[ 944s] drive s=2542/4053 spd=21.1 gear=3 d=0.7 t=135s
+[ 952s] drive s=2566/4053 spd=21.3 gear=3 d=1.2 t=136s
+[ 960s] drive s=2592/4053 spd=21.3 gear=3 d=1.2 t=137s
+[ 968s] drive s=2617/4053 spd=21.1 gear=3 d=0.7 t=138s
+[ 976s] drive s=2644/4053 spd=21.1 gear=3 d=0.6 t=140s
+[ 984s] drive s=2674/4053 spd=21.3 gear=3 d=0.7 t=141s
+[ 992s] drive s=2702/4053 spd=21.3 gear=3 d=0.7 t=142s
+[1001s] drive s=2730/4053 spd=21.1 gear=3 d=0.8 t=144s
+[1009s] drive s=2761/4053 spd=21.3 gear=3 d=0.7 t=145s
+[1017s] drive s=2789/4053 spd=21.4 gear=3 d=0.7 t=146s
+[1025s] drive s=2818/4053 spd=17.9 gear=2 d=0.8 t=148s
+[1033s] drive s=2834/4053 spd=12.8 gear=2 d=0.6 t=149s
+[1041s] drive s=2852/4053 spd=11.9 gear=2 d=0.3 t=150s
+[1049s] drive s=2868/4053 spd=10.7 gear=2 d=-0.1 t=152s
+[1057s] drive s=2884/4053 spd=10.7 gear=2 d=0.2 t=153s
+[1065s] drive s=2900/4053 spd=10.9 gear=2 d=0.5 t=155s
+[1073s] drive s=2917/4053 spd=10.9 gear=2 d=0.5 t=156s
+[1081s] drive s=2935/4053 spd=10.7 gear=2 d=0.2 t=158s
+[1090s] drive s=2952/4053 spd=10.7 gear=2 d=-0.5 t=160s
+[1098s] drive s=2970/4053 spd=10.7 gear=2 d=-1.2 t=161s
+[1106s] drive s=2988/4053 spd=10.5 gear=2 d=-1.0 t=163s
+[1114s] drive s=3004/4053 spd=10.7 gear=2 d=-1.5 t=165s
+[1122s] drive s=3017/4053 spd=10.6 gear=2 d=-2.9 t=166s
+[1130s] drive s=3029/4053 spd=10.9 gear=2 d=-2.0 t=167s
+[1138s] drive s=3041/4053 spd=10.6 gear=2 d=1.3 t=168s
+[1146s] drive s=3055/4053 spd=10.7 gear=2 d=2.1 t=169s
+[1154s] drive s=3069/4053 spd=10.4 gear=2 d=-0.3 t=171s
+[1162s] drive s=3080/4053 spd=10.9 gear=2 d=-1.5 t=172s
+[1171s] drive s=3092/4053 spd=10.4 gear=2 d=-1.1 t=173s
+[1179s] drive s=3106/4053 spd=13.3 gear=2 d=0.3 t=174s
+[1187s] drive s=3124/4053 spd=17.5 gear=2 d=1.2 t=175s
+[1195s] drive s=3148/4053 spd=18.2 gear=3 d=-1.9 t=177s
+[1203s] drive s=3169/4053 spd=18.1 gear=3 d=-1.9 t=178s
+[1211s] drive s=3190/4053 spd=18.2 gear=3 d=0.1 t=179s
+[1219s] drive s=3215/4053 spd=18.2 gear=3 d=1.0 t=180s
+[1227s] drive s=3239/4053 spd=18.2 gear=3 d=0.3 t=182s
+[1235s] drive s=3258/4053 spd=18.3 gear=3 d=-0.4 t=183s
+[1243s] drive s=3278/4053 spd=18.2 gear=3 d=-0.6 t=184s
+[1252s] drive s=3298/4053 spd=18.2 gear=3 d=-0.4 t=185s
+[1260s] drive s=3319/4053 spd=18.2 gear=3 d=-0.1 t=186s
+[1268s] drive s=3341/4053 spd=18.3 gear=3 d=0.3 t=187s
+[1276s] drive s=3364/4053 spd=18.3 gear=3 d=0.4 t=188s
+[1284s] drive s=3386/4053 spd=18.4 gear=3 d=0.1 t=190s
+[1292s] drive s=3411/4053 spd=18.3 gear=3 d=0.5 t=191s
+[1300s] drive s=3437/4053 spd=18.2 gear=3 d=0.7 t=193s
+[1308s] drive s=3466/4053 spd=18.1 gear=3 d=0.7 t=194s
+[1317s] drive s=3497/4053 spd=18.3 gear=3 d=0.5 t=196s
+[1325s] drive s=3526/4053 spd=18.1 gear=3 d=-0.5 t=197s
+[1333s] drive s=3557/4053 spd=18.3 gear=3 d=-0.6 t=199s
+[1341s] drive s=3588/4053 spd=17.2 gear=2 d=-0.2 t=201s
+[1349s] drive s=3617/4053 spd=17.3 gear=2 d=0.6 t=203s
+[1355s] crest screenshot at s=3633
+[1357s] drive s=3644/4053 spd=17.3 gear=2 d=0.7 t=204s
+[1365s] drive s=3671/4053 spd=17.4 gear=2 d=0.7 t=206s
+[1373s] drive s=3697/4053 spd=17.2 gear=2 d=0.7 t=207s
+[1381s] drive s=3724/4053 spd=17.4 gear=2 d=0.7 t=209s
+[1389s] drive s=3750/4053 spd=17.2 gear=2 d=0.7 t=210s
+[1398s] drive s=3775/4053 spd=17.3 gear=2 d=0.7 t=212s
+[1406s] drive s=3800/4053 spd=17.4 gear=2 d=0.7 t=213s
+[1414s] drive s=3826/4053 spd=17.7 gear=2 d=0.7 t=215s
+[1422s] drive s=3853/4053 spd=17.7 gear=2 d=0.8 t=216s
+[1430s] drive s=3880/4053 spd=17.3 gear=2 d=0.6 t=218s
+[1438s] drive s=3908/4053 spd=17.3 gear=2 d=-0.4 t=219s
+[1446s] drive s=3935/4053 spd=11.7 gear=2 d=-0.7 t=221s
+[1454s] drive s=3951/4053 spd=9.7 gear=2 d=-0.1 t=223s
+[1462s] drive s=3968/4053 spd=8.4 gear=2 d=0.6 t=225s
+[1470s] drive s=3983/4053 spd=8.2 gear=2 d=0.9 t=226s
+[1478s] drive s=3998/4053 spd=8.2 gear=2 d=1.0 t=228s
+[1486s] drive s=4014/4053 spd=8.2 gear=2 d=0.8 t=230s
+[1491s] PASS run: drove the authored route to the basin driveTime 231 s (game), max 36.3 m/s, max lateral 3.0 m
+[1491s] PASS run: hangar first counted as seen only past the crest 
+[1516s] PASS arrive: parked on the apron offers the switch-off prompt prompt="E Switch off the engine"
+[1518s] PASS arrive: E switches the engine off (once) 
+[1522s] PASS arrive: engine sound fades after switch-off 
+[1527s] PASS arrive: E steps out into first person 
+[1555s] PASS board: at the hangar door, interior light/sound not yet engaged interior=0.00
+[1579s] PASS board: inside, interior light/sound engaged and prompt at the plane door prompt="E Board the plane" interior=1.00
+[1592s] PASS board: E boards; camera hands off to the plane 
+[1639s] rotating at 45 kt
+[1702s] PASS takeoff: player rotation lifts the plane off lift at u=279 m
+[1713s] PASS end: ending card shows 
+[1713s] PASS state: each handoff happened exactly once inspect → title → starting → driving → parked → exiting → onfoot → boarding → takeoff → airborne → end
+[1713s] PASS replay 1: Enter restarts at the car with clean UI and state state=starting leftovers= plane.u=-7.2 s=36.0
+[1713s] PASS replay 1: plane and engine audio silent, mute kept plane=0 master=0
+[1717s] drive s=3983/4053 spd=10.0 gear=2 d=0.0 t=0s
+[1726s] drive s=3999/4053 spd=8.7 gear=2 d=0.3 t=2s
+[1734s] drive s=4012/4053 spd=8.2 gear=2 d=0.7 t=3s
+[1949s] PASS replay 1: full handoff sequence again, each once replays=1
+[1949s] PASS replay 2: Enter restarts at the car with clean UI and state state=starting leftovers= plane.u=-7.2 s=36.0
+[1949s] PASS replay 2: plane and engine audio silent, mute kept plane=0 master=0
+[1954s] drive s=3983/4053 spd=10.0 gear=2 d=0.0 t=0s
+[1962s] drive s=3997/4053 spd=8.9 gear=2 d=0.3 t=1s
+[1970s] drive s=4009/4053 spd=8.1 gear=2 d=0.6 t=3s
+[1978s] drive s=4021/4053 spd=8.4 gear=2 d=0.8 t=4s
+[2191s] PASS replay 2: full handoff sequence again, each once replays=2
+[2191s] PASS no page errors during the session 
+[2191s] 
+36/36 checks passed
