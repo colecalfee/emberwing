@@ -1019,6 +1019,7 @@ window.__tangerine = {
     const q = W.queryRoute(phys.pos.x, phys.pos.z);
     return {
       state: G.state, paused: G.paused, speed: phys.speed, fwd: phys.fwdSpeed, gear: phys.gear, engineOn: phys.engineOn,
+      rpm: phys.rpm, load: phys.load,
       throttle: phys.throttle, steer: phys.steer, inputSteer: input.steer, heldKeys: [...input.held],
       x: phys.pos.x, y: phys.pos.y, z: phys.pos.z, fx: carFwd.x, fz: carFwd.z, s: q.s, d: q.d, dist: q.dist, hit: q.hit, upright: phys.upright,
       plane: { ...G.plane }, walker: { ...G.walker }, transitions: [...G.transitions], replays: G.replays,

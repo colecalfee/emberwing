@@ -1,537 +1,537 @@
-t=0.05 s=2860.7 d=0.00 v=14.0 g=2 thr=0.26 st=0.00 beta=-0 slide=0.31 keys=KeyW
-t=0.08 s=2861.2 d=0.00 v=14.0 g=2 thr=0.45 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=0.12 s=2861.6 d=-0.00 v=14.1 g=2 thr=0.59 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=0.15 s=2862.1 d=-0.00 v=14.1 g=2 thr=0.70 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=0.18 s=2862.6 d=-0.00 v=14.2 g=2 thr=0.78 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=0.22 s=2863.0 d=-0.00 v=14.3 g=2 thr=0.83 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=0.25 s=2863.5 d=-0.00 v=14.4 g=2 thr=0.88 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=0.28 s=2864.0 d=-0.00 v=14.5 g=2 thr=0.91 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=0.32 s=2864.5 d=-0.00 v=14.6 g=2 thr=0.93 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=0.35 s=2865.0 d=-0.00 v=14.7 g=2 thr=0.95 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=0.38 s=2865.5 d=-0.00 v=14.8 g=2 thr=0.96 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=0.42 s=2866.0 d=0.00 v=15.0 g=2 thr=0.97 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=0.45 s=2866.5 d=0.00 v=15.1 g=2 thr=0.98 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=0.48 s=2867.0 d=0.01 v=15.2 g=2 thr=0.99 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=0.52 s=2867.5 d=0.01 v=15.3 g=2 thr=0.99 st=-0.09 beta=0 slide=0.15 keys=KeyWKeyA
-t=0.55 s=2868.0 d=0.02 v=15.4 g=2 thr=0.99 st=0.00 beta=0 slide=0.02 keys=KeyW
-t=0.58 s=2868.5 d=0.03 v=15.5 g=2 thr=0.99 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
-t=0.62 s=2869.0 d=0.03 v=15.6 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=0.65 s=2869.5 d=0.04 v=15.7 g=2 thr=1.00 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
-t=0.68 s=2870.1 d=0.05 v=15.8 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=0.72 s=2870.6 d=0.06 v=15.9 g=2 thr=1.00 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
-t=0.75 s=2871.1 d=0.07 v=16.0 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=0.78 s=2871.7 d=0.09 v=16.2 g=2 thr=1.00 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
-t=0.82 s=2872.2 d=0.10 v=16.3 g=2 thr=1.00 st=0.00 beta=0 slide=0.07 keys=KeyW
-t=0.85 s=2872.8 d=0.11 v=16.3 g=2 thr=1.00 st=-0.09 beta=0 slide=0.41 keys=KeyWKeyA
-t=0.88 s=2873.3 d=0.13 v=16.4 g=2 thr=1.00 st=0.00 beta=0 slide=0.56 keys=KeyW
-t=0.92 s=2873.8 d=0.14 v=16.5 g=2 thr=1.00 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
-t=0.95 s=2874.4 d=0.16 v=16.6 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=0.98 s=2875.0 d=0.18 v=16.7 g=2 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
-t=1.02 s=2875.5 d=0.19 v=16.7 g=2 thr=1.00 st=0.00 beta=1 slide=0.04 keys=KeyW
-t=1.05 s=2876.1 d=0.21 v=16.8 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=1.08 s=2876.6 d=0.23 v=16.9 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=1.12 s=2877.2 d=0.25 v=17.0 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=1.15 s=2877.8 d=0.27 v=17.1 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=1.18 s=2878.3 d=0.29 v=17.2 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=1.22 s=2878.9 d=0.31 v=17.3 g=2 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
-t=1.25 s=2879.5 d=0.34 v=17.4 g=2 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
-t=1.28 s=2880.1 d=0.36 v=17.4 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=1.32 s=2880.6 d=0.38 v=17.5 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=1.35 s=2881.2 d=0.40 v=17.6 g=2 thr=1.00 st=0.00 beta=1 slide=0.55 keys=KeyW
-t=1.38 s=2881.8 d=0.42 v=17.7 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=1.42 s=2882.4 d=0.44 v=17.8 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=1.45 s=2883.0 d=0.46 v=17.9 g=2 thr=1.00 st=-0.09 beta=1 slide=0.19 keys=KeyWKeyA
-t=1.48 s=2883.6 d=0.49 v=17.9 g=2 thr=1.00 st=0.00 beta=1 slide=0.14 keys=KeyW
-t=1.52 s=2884.2 d=0.51 v=18.0 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=1.55 s=2884.8 d=0.53 v=18.1 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=1.58 s=2885.4 d=0.55 v=18.2 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=1.62 s=2886.0 d=0.57 v=18.3 g=2 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
-t=1.65 s=2886.6 d=0.59 v=18.3 g=2 thr=1.00 st=-0.09 beta=1 slide=0.91 keys=KeyWKeyA
-t=1.68 s=2887.2 d=0.61 v=18.3 g=2 thr=1.00 st=0.00 beta=1 slide=0.42 keys=KeyW
-t=1.72 s=2887.8 d=0.63 v=18.4 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=1.75 s=2888.5 d=0.65 v=18.5 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=1.78 s=2889.1 d=0.67 v=18.5 g=2 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
-t=1.82 s=2889.7 d=0.69 v=18.6 g=2 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
-t=1.85 s=2890.3 d=0.71 v=18.6 g=2 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
-t=1.88 s=2890.9 d=0.73 v=18.7 g=2 thr=1.00 st=0.00 beta=1 slide=0.05 keys=KeyW
-t=1.92 s=2891.6 d=0.75 v=18.7 g=2 thr=1.00 st=-0.09 beta=1 slide=0.52 keys=KeyWKeyA
-t=1.95 s=2892.2 d=0.77 v=18.8 g=2 thr=1.00 st=-0.12 beta=1 slide=0.56 keys=KeyWKeyA
-t=1.98 s=2892.8 d=0.79 v=18.9 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=2.02 s=2893.4 d=0.81 v=18.9 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=2.05 s=2894.1 d=0.83 v=19.0 g=2 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
-t=2.08 s=2894.7 d=0.84 v=19.0 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=2.12 s=2895.3 d=0.86 v=19.1 g=2 thr=1.00 st=-0.12 beta=1 slide=0.56 keys=KeyWKeyA
-t=2.15 s=2896.0 d=0.88 v=19.1 g=2 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
-t=2.18 s=2896.6 d=0.90 v=19.2 g=2 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
-t=2.22 s=2897.2 d=0.92 v=19.3 g=2 thr=1.00 st=-0.12 beta=1 slide=0.08 keys=KeyWKeyA
-t=2.25 s=2897.9 d=0.94 v=19.3 g=2 thr=1.00 st=0.00 beta=1 slide=0.11 keys=KeyW
-t=2.28 s=2898.5 d=0.95 v=19.4 g=2 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
-t=2.32 s=2899.2 d=0.97 v=19.4 g=2 thr=1.00 st=-0.12 beta=1 slide=0.00 keys=KeyWKeyA
-t=2.35 s=2899.8 d=0.99 v=19.5 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=2.38 s=2900.5 d=1.00 v=19.6 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=2.42 s=2901.1 d=1.02 v=19.7 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=2.45 s=2901.8 d=1.03 v=19.7 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=2.48 s=2902.4 d=1.04 v=19.8 g=2 thr=1.00 st=0.00 beta=1 slide=1.12 keys=KeyW
-t=2.52 s=2903.1 d=1.06 v=19.8 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=2.55 s=2903.8 d=1.07 v=19.9 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=2.58 s=2904.4 d=1.08 v=20.0 g=2 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
-t=2.62 s=2905.1 d=1.08 v=20.0 g=2 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
-t=2.65 s=2905.8 d=1.09 v=20.1 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=2.68 s=2906.4 d=1.10 v=20.1 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=2.72 s=2907.1 d=1.10 v=20.2 g=2 thr=1.00 st=-0.09 beta=1 slide=0.41 keys=KeyWKeyA
-t=2.75 s=2907.8 d=1.11 v=20.3 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=2.78 s=2908.4 d=1.11 v=20.3 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=2.82 s=2909.1 d=1.12 v=20.4 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=2.85 s=2909.8 d=1.12 v=20.5 g=2 thr=1.00 st=-0.09 beta=1 slide=0.59 keys=KeyWKeyA
-t=2.88 s=2910.5 d=1.12 v=20.5 g=2 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
-t=2.92 s=2911.2 d=1.12 v=20.5 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=2.95 s=2911.9 d=1.12 v=20.6 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=2.98 s=2912.5 d=1.12 v=20.6 g=2 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
-t=3.02 s=2913.2 d=1.12 v=20.7 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=3.05 s=2913.9 d=1.12 v=20.8 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=3.08 s=2914.6 d=1.12 v=20.8 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=3.12 s=2915.3 d=1.11 v=20.9 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=3.15 s=2916.0 d=1.11 v=21.0 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=3.18 s=2916.7 d=1.10 v=21.0 g=2 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
-t=3.22 s=2917.4 d=1.10 v=21.0 g=2 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
-t=3.25 s=2918.1 d=1.09 v=21.1 g=2 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=3.28 s=2918.8 d=1.08 v=21.1 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=3.32 s=2919.5 d=1.07 v=21.2 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=3.35 s=2920.2 d=1.05 v=21.3 g=2 thr=1.00 st=0.00 beta=0 slide=0.26 keys=KeyW
-t=3.38 s=2921.0 d=1.04 v=21.3 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=3.42 s=2921.7 d=1.03 v=21.4 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=3.45 s=2922.4 d=1.01 v=21.5 g=2 thr=1.00 st=0.00 beta=0 slide=0.56 keys=KeyW
-t=3.48 s=2923.1 d=0.99 v=21.5 g=2 thr=1.00 st=0.00 beta=1 slide=0.40 keys=KeyW
-t=3.52 s=2923.8 d=0.97 v=21.6 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=3.55 s=2924.5 d=0.96 v=21.6 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=3.58 s=2925.3 d=0.94 v=21.7 g=2 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
-t=3.62 s=2926.0 d=0.92 v=21.7 g=2 thr=1.00 st=0.00 beta=1 slide=1.12 keys=KeyW
-t=3.65 s=2926.7 d=0.89 v=21.7 g=2 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
-t=3.68 s=2927.4 d=0.87 v=21.7 g=2 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=3.72 s=2928.2 d=0.85 v=21.8 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=3.75 s=2928.9 d=0.82 v=21.8 g=2 thr=1.00 st=0.00 beta=0 slide=0.56 keys=KeyW
-t=3.78 s=2929.6 d=0.79 v=21.9 g=2 thr=1.00 st=0.00 beta=0 slide=0.56 keys=KeyW
-t=3.82 s=2930.3 d=0.77 v=21.9 g=2 thr=1.00 st=0.09 beta=0 slide=0.81 keys=KeyWKeyD
-t=3.85 s=2931.1 d=0.74 v=21.9 g=2 thr=1.00 st=0.00 beta=0 slide=0.56 keys=KeyW
-t=3.88 s=2931.8 d=0.71 v=21.9 g=2 thr=1.00 st=0.09 beta=0 slide=0.00 keys=KeyWKeyD
-t=3.92 s=2932.5 d=0.68 v=22.0 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=3.95 s=2933.3 d=0.65 v=22.0 g=2 thr=1.00 st=0.09 beta=0 slide=0.00 keys=KeyWKeyD
-t=3.98 s=2934.0 d=0.61 v=22.1 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=4.02 s=2934.7 d=0.58 v=22.2 g=2 thr=1.00 st=0.09 beta=0 slide=0.00 keys=KeyWKeyD
-t=4.05 s=2935.5 d=0.54 v=22.2 g=2 thr=1.00 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=4.08 s=2936.2 d=0.50 v=22.0 g=2 thr=0.63 st=0.09 beta=-0 slide=0.00 keys=KeyDKeyS
-t=4.12 s=2936.9 d=0.46 v=21.9 g=3 thr=0.39 st=0.00 beta=-0 slide=0.05 keys=KeyS
-t=4.15 s=2937.7 d=0.42 v=21.7 g=3 thr=0.25 st=0.09 beta=-0 slide=0.00 keys=KeySKeyD
-t=4.18 s=2938.4 d=0.37 v=21.4 g=3 thr=0.15 st=0.00 beta=-0 slide=0.39 keys=KeyS
-t=4.22 s=2939.1 d=0.33 v=21.2 g=3 thr=0.10 st=0.09 beta=-0 slide=0.68 keys=KeySKeyD
-t=4.25 s=2939.8 d=0.29 v=21.1 g=3 thr=0.06 st=0.12 beta=-0 slide=0.78 keys=KeySKeyD
-t=4.28 s=2940.5 d=0.24 v=20.9 g=3 thr=0.04 st=0.00 beta=-0 slide=0.00 keys=KeyS
-t=4.32 s=2941.2 d=0.20 v=20.7 g=3 thr=0.02 st=0.09 beta=-0 slide=0.57 keys=KeySKeyD
-t=4.35 s=2941.9 d=0.15 v=20.5 g=3 thr=0.01 st=0.12 beta=-0 slide=0.56 keys=KeySKeyD
-t=4.38 s=2942.6 d=0.11 v=20.3 g=3 thr=0.01 st=0.16 beta=-0 slide=0.36 keys=KeySKeyD
-t=4.42 s=2943.2 d=0.06 v=20.1 g=3 thr=0.01 st=0.00 beta=-0 slide=1.12 keys=KeyS
-t=4.45 s=2943.9 d=0.01 v=19.9 g=3 thr=0.00 st=0.09 beta=-1 slide=0.00 keys=KeySKeyD
-t=4.48 s=2944.5 d=-0.04 v=19.6 g=3 thr=0.00 st=0.12 beta=-1 slide=0.14 keys=KeySKeyD
-t=4.52 s=2945.2 d=-0.08 v=19.3 g=3 thr=0.00 st=0.16 beta=-1 slide=0.00 keys=KeySKeyD
-t=4.55 s=2945.8 d=-0.13 v=19.1 g=3 thr=0.00 st=0.21 beta=-1 slide=0.22 keys=KeySKeyD
-t=4.58 s=2946.4 d=-0.18 v=18.9 g=2 thr=0.00 st=0.02 beta=-1 slide=0.01 keys=KeyS
-t=4.62 s=2947.1 d=-0.23 v=18.7 g=2 thr=0.00 st=0.09 beta=-1 slide=0.00 keys=KeySKeyD
-t=4.65 s=2947.7 d=-0.28 v=18.4 g=2 thr=0.00 st=0.12 beta=-1 slide=0.56 keys=KeySKeyD
-t=4.68 s=2948.3 d=-0.33 v=18.3 g=2 thr=0.00 st=0.16 beta=-1 slide=1.12 keys=KeySKeyD
-t=4.72 s=2948.9 d=-0.39 v=18.1 g=2 thr=0.00 st=0.21 beta=-1 slide=0.56 keys=KeySKeyD
-t=4.75 s=2949.5 d=-0.44 v=17.9 g=2 thr=0.00 st=0.26 beta=-1 slide=0.13 keys=KeySKeyD
-t=4.78 s=2950.1 d=-0.49 v=17.6 g=2 thr=0.00 st=0.08 beta=-1 slide=0.72 keys=KeyS
-t=4.82 s=2950.7 d=-0.55 v=17.4 g=2 thr=0.00 st=0.09 beta=-1 slide=0.56 keys=KeySKeyD
-t=4.85 s=2951.2 d=-0.60 v=17.2 g=2 thr=0.00 st=0.12 beta=-1 slide=0.09 keys=KeySKeyD
-t=4.88 s=2951.8 d=-0.65 v=17.0 g=2 thr=0.00 st=0.16 beta=-1 slide=0.02 keys=KeySKeyD
-t=4.92 s=2952.3 d=-0.70 v=16.8 g=2 thr=0.00 st=0.21 beta=-1 slide=0.32 keys=KeySKeyD
-t=4.95 s=2952.9 d=-0.76 v=16.5 g=2 thr=0.00 st=0.26 beta=-1 slide=0.00 keys=KeySKeyD
-t=4.98 s=2953.4 d=-0.81 v=16.3 g=2 thr=0.00 st=0.08 beta=-1 slide=0.65 keys=KeyS
-t=5.02 s=2954.0 d=-0.86 v=16.2 g=2 thr=0.00 st=0.09 beta=-1 slide=1.12 keys=KeySKeyD
-t=5.05 s=2954.5 d=-0.91 v=16.1 g=2 thr=0.00 st=0.12 beta=-1 slide=0.56 keys=KeySKeyD
-t=5.08 s=2955.0 d=-0.97 v=15.9 g=2 thr=0.00 st=0.16 beta=-1 slide=0.56 keys=KeySKeyD
-t=5.12 s=2955.6 d=-1.02 v=15.7 g=2 thr=0.00 st=0.21 beta=-1 slide=0.66 keys=KeySKeyD
-t=5.15 s=2956.1 d=-1.08 v=15.6 g=2 thr=0.00 st=0.26 beta=-1 slide=1.11 keys=KeySKeyD
-t=5.18 s=2956.6 d=-1.14 v=15.4 g=2 thr=0.00 st=0.32 beta=-1 slide=0.39 keys=KeySKeyD
-t=5.22 s=2957.1 d=-1.19 v=15.2 g=2 thr=0.00 st=0.14 beta=-1 slide=0.56 keys=KeyS
-t=5.25 s=2957.6 d=-1.25 v=15.0 g=2 thr=0.00 st=0.09 beta=-1 slide=0.69 keys=KeySKeyD
-t=5.28 s=2958.1 d=-1.30 v=14.8 g=2 thr=0.00 st=0.12 beta=-1 slide=0.49 keys=KeySKeyD
-t=5.32 s=2958.5 d=-1.35 v=14.6 g=2 thr=0.00 st=0.16 beta=-1 slide=0.08 keys=KeySKeyD
-t=5.35 s=2959.0 d=-1.40 v=14.3 g=2 thr=0.00 st=0.21 beta=-1 slide=0.02 keys=KeySKeyD
-t=5.38 s=2959.5 d=-1.45 v=14.1 g=2 thr=0.00 st=0.26 beta=-1 slide=0.43 keys=KeySKeyD
-t=5.42 s=2959.9 d=-1.50 v=13.9 g=2 thr=0.00 st=0.32 beta=-1 slide=0.25 keys=KeySKeyD
-t=5.45 s=2960.4 d=-1.55 v=13.7 g=2 thr=0.00 st=0.14 beta=-1 slide=0.00 keys=KeyS
-t=5.48 s=2960.8 d=-1.60 v=13.4 g=2 thr=0.00 st=0.09 beta=-2 slide=0.00 keys=KeySKeyD
-t=5.52 s=2961.3 d=-1.65 v=13.1 g=2 thr=0.00 st=0.12 beta=-2 slide=0.56 keys=KeySKeyD
-t=5.55 s=2961.7 d=-1.70 v=12.9 g=2 thr=0.00 st=0.16 beta=-2 slide=1.12 keys=KeySKeyD
-t=5.58 s=2962.1 d=-1.76 v=12.8 g=2 thr=0.00 st=0.21 beta=-2 slide=0.94 keys=KeySKeyD
-t=5.62 s=2962.5 d=-1.81 v=12.7 g=1 thr=0.00 st=0.26 beta=-3 slide=0.07 keys=KeySKeyD
-t=5.65 s=2962.9 d=-1.86 v=12.4 g=1 thr=0.00 st=0.32 beta=-3 slide=0.03 keys=KeySKeyD
-t=5.68 s=2963.3 d=-1.91 v=12.3 g=1 thr=0.00 st=0.14 beta=-2 slide=0.00 keys=
-t=5.72 s=2963.7 d=-1.96 v=12.2 g=1 thr=0.00 st=0.09 beta=-2 slide=0.00 keys=KeyD
-t=5.75 s=2964.1 d=-2.01 v=12.1 g=1 thr=0.00 st=0.12 beta=-2 slide=0.02 keys=KeyD
-t=5.78 s=2964.5 d=-2.06 v=12.0 g=1 thr=0.00 st=0.16 beta=-2 slide=0.56 keys=KeyD
-t=5.82 s=2964.9 d=-2.11 v=12.0 g=1 thr=0.00 st=0.21 beta=-2 slide=0.00 keys=KeyD
-t=5.85 s=2965.3 d=-2.15 v=11.8 g=1 thr=0.00 st=0.26 beta=-2 slide=0.00 keys=KeyD
-t=5.88 s=2965.7 d=-2.20 v=11.7 g=1 thr=0.00 st=0.32 beta=-2 slide=0.13 keys=KeyD
-t=5.92 s=2966.0 d=-2.24 v=11.6 g=1 thr=0.00 st=0.14 beta=-2 slide=0.56 keys=
-t=5.95 s=2966.4 d=-2.28 v=11.6 g=1 thr=0.00 st=0.09 beta=-2 slide=0.00 keys=KeyD
-t=5.98 s=2966.8 d=-2.31 v=11.5 g=1 thr=0.00 st=0.12 beta=-2 slide=0.25 keys=KeyD
-t=6.02 s=2967.2 d=-2.35 v=11.4 g=1 thr=0.00 st=0.16 beta=-2 slide=0.00 keys=KeyD
-t=6.05 s=2967.6 d=-2.38 v=11.3 g=1 thr=0.00 st=0.21 beta=-2 slide=0.00 keys=KeyD
-t=6.08 s=2967.9 d=-2.41 v=11.1 g=1 thr=0.00 st=0.26 beta=-2 slide=0.00 keys=KeyD
-t=6.12 s=2968.3 d=-2.43 v=11.0 g=1 thr=0.00 st=0.08 beta=-2 slide=0.24 keys=
-t=6.15 s=2968.7 d=-2.45 v=10.9 g=1 thr=0.00 st=0.09 beta=-3 slide=0.56 keys=KeyD
-t=6.18 s=2969.0 d=-2.47 v=10.9 g=1 thr=0.00 st=0.12 beta=-3 slide=0.00 keys=KeyD
-t=6.22 s=2969.4 d=-2.49 v=10.7 g=1 thr=0.00 st=0.16 beta=-2 slide=0.00 keys=KeyD
-t=6.25 s=2969.7 d=-2.50 v=10.7 g=1 thr=0.26 st=0.21 beta=-2 slide=0.00 keys=KeyDKeyW
-t=6.28 s=2970.1 d=-2.51 v=10.6 g=1 thr=0.16 st=0.02 beta=-2 slide=0.00 keys=
-t=6.32 s=2970.4 d=-2.51 v=10.6 g=1 thr=0.38 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
-t=6.35 s=2970.8 d=-2.52 v=10.6 g=1 thr=0.24 st=0.12 beta=-2 slide=0.00 keys=KeyD
-t=6.38 s=2971.1 d=-2.52 v=10.6 g=1 thr=0.44 st=0.16 beta=-2 slide=0.08 keys=KeyDKeyW
-t=6.42 s=2971.5 d=-2.52 v=10.6 g=1 thr=0.27 st=0.21 beta=-1 slide=0.00 keys=KeyD
-t=6.45 s=2971.8 d=-2.51 v=10.6 g=1 thr=0.46 st=0.02 beta=-1 slide=0.00 keys=KeyW
-t=6.48 s=2972.2 d=-2.51 v=10.6 g=1 thr=0.29 st=0.09 beta=-1 slide=0.00 keys=KeyD
-t=6.52 s=2972.5 d=-2.50 v=10.6 g=1 thr=0.47 st=0.12 beta=-1 slide=0.00 keys=KeyDKeyW
-t=6.55 s=2972.9 d=-2.49 v=10.7 g=1 thr=0.30 st=0.16 beta=-1 slide=0.00 keys=KeyD
-t=6.58 s=2973.2 d=-2.48 v=10.7 g=1 thr=0.48 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=6.62 s=2973.6 d=-2.47 v=10.7 g=1 thr=0.30 st=0.09 beta=-1 slide=0.00 keys=KeyD
-t=6.65 s=2974.0 d=-2.45 v=10.7 g=1 thr=0.19 st=0.12 beta=-2 slide=0.00 keys=KeyD
-t=6.68 s=2974.3 d=-2.44 v=10.7 g=1 thr=0.40 st=0.16 beta=-2 slide=0.00 keys=KeyDKeyW
-t=6.72 s=2974.7 d=-2.43 v=10.7 g=1 thr=0.25 st=0.00 beta=-2 slide=0.00 keys=
-t=6.75 s=2975.0 d=-2.41 v=10.7 g=1 thr=0.44 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
-t=6.78 s=2975.4 d=-2.39 v=10.7 g=1 thr=0.28 st=0.12 beta=-2 slide=0.00 keys=KeyD
-t=6.82 s=2975.7 d=-2.37 v=10.7 g=1 thr=0.47 st=0.16 beta=-2 slide=0.00 keys=KeyDKeyW
-t=6.85 s=2976.1 d=-2.36 v=10.7 g=1 thr=0.29 st=0.00 beta=-1 slide=0.00 keys=
-t=6.88 s=2976.4 d=-2.33 v=10.7 g=1 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
-t=6.92 s=2976.8 d=-2.31 v=10.7 g=1 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
-t=6.95 s=2977.1 d=-2.29 v=10.7 g=1 thr=0.48 st=0.00 beta=-1 slide=0.56 keys=KeyW
-t=6.98 s=2977.5 d=-2.26 v=10.7 g=1 thr=0.30 st=0.09 beta=-1 slide=0.56 keys=KeyD
-t=7.02 s=2977.8 d=-2.24 v=10.7 g=1 thr=0.48 st=0.12 beta=-1 slide=0.84 keys=KeyDKeyW
-t=7.05 s=2978.2 d=-2.21 v=10.7 g=1 thr=0.30 st=0.00 beta=-1 slide=0.00 keys=
-t=7.08 s=2978.5 d=-2.19 v=10.7 g=1 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
-t=7.12 s=2978.9 d=-2.16 v=10.7 g=1 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
-t=7.15 s=2979.2 d=-2.13 v=10.6 g=1 thr=0.19 st=0.00 beta=-1 slide=0.00 keys=
-t=7.18 s=2979.6 d=-2.10 v=10.6 g=1 thr=0.40 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
-t=7.22 s=2979.9 d=-2.07 v=10.6 g=1 thr=0.25 st=0.12 beta=-1 slide=0.00 keys=KeyD
-t=7.25 s=2980.3 d=-2.03 v=10.6 g=1 thr=0.44 st=0.00 beta=-1 slide=0.17 keys=KeyW
-t=7.28 s=2980.6 d=-2.00 v=10.6 g=1 thr=0.28 st=0.09 beta=-1 slide=0.56 keys=KeyD
-t=7.32 s=2981.0 d=-1.97 v=10.6 g=1 thr=0.47 st=0.12 beta=-1 slide=0.56 keys=KeyDKeyW
-t=7.35 s=2981.3 d=-1.94 v=10.5 g=1 thr=0.29 st=0.00 beta=-1 slide=0.00 keys=
-t=7.38 s=2981.6 d=-1.91 v=10.6 g=1 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
-t=7.42 s=2982.0 d=-1.88 v=10.6 g=1 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
-t=7.45 s=2982.3 d=-1.84 v=10.6 g=1 thr=0.48 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=7.48 s=2982.7 d=-1.81 v=10.6 g=1 thr=0.30 st=0.09 beta=-1 slide=0.00 keys=KeyD
-t=7.52 s=2983.0 d=-1.78 v=10.6 g=1 thr=0.48 st=0.12 beta=-1 slide=0.00 keys=KeyDKeyW
-t=7.55 s=2983.4 d=-1.75 v=10.6 g=1 thr=0.30 st=0.00 beta=-1 slide=0.00 keys=
-t=7.58 s=2983.7 d=-1.71 v=10.7 g=1 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
-t=7.62 s=2984.1 d=-1.68 v=10.7 g=1 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
-t=7.65 s=2984.4 d=-1.65 v=10.7 g=1 thr=0.48 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=7.68 s=2984.8 d=-1.61 v=10.7 g=1 thr=0.30 st=0.09 beta=-0 slide=0.00 keys=KeyD
-t=7.72 s=2985.1 d=-1.57 v=10.7 g=1 thr=0.48 st=0.12 beta=-0 slide=0.00 keys=KeyDKeyW
-t=7.75 s=2985.5 d=-1.54 v=10.8 g=1 thr=0.30 st=0.00 beta=-0 slide=0.00 keys=
-t=7.78 s=2985.8 d=-1.50 v=10.8 g=1 thr=0.48 st=0.09 beta=0 slide=0.00 keys=KeyDKeyW
-t=7.82 s=2986.2 d=-1.46 v=10.8 g=1 thr=0.30 st=0.12 beta=0 slide=0.00 keys=KeyD
-t=7.85 s=2986.5 d=-1.42 v=10.7 g=1 thr=0.19 st=0.00 beta=0 slide=0.00 keys=
-t=7.88 s=2986.9 d=-1.39 v=10.7 g=1 thr=0.40 st=0.09 beta=0 slide=0.00 keys=KeyDKeyW
-t=7.92 s=2987.2 d=-1.35 v=10.7 g=1 thr=0.25 st=0.12 beta=0 slide=0.56 keys=KeyD
-t=7.95 s=2987.6 d=-1.31 v=10.7 g=1 thr=0.45 st=0.00 beta=0 slide=0.05 keys=KeyW
-t=7.98 s=2987.9 d=-1.28 v=10.7 g=1 thr=0.28 st=0.09 beta=-0 slide=0.00 keys=KeyD
-t=8.02 s=2988.2 d=-1.25 v=10.7 g=1 thr=0.47 st=0.12 beta=-0 slide=0.00 keys=KeyDKeyW
-t=8.05 s=2988.6 d=-1.22 v=10.7 g=1 thr=0.29 st=0.00 beta=-0 slide=0.00 keys=
-t=8.08 s=2989.0 d=-1.19 v=10.7 g=1 thr=0.48 st=0.09 beta=-0 slide=0.00 keys=KeyDKeyW
-t=8.12 s=2989.3 d=-1.16 v=10.7 g=1 thr=0.30 st=0.12 beta=-0 slide=0.00 keys=KeyD
-t=8.15 s=2989.7 d=-1.13 v=10.7 g=1 thr=0.19 st=0.16 beta=-0 slide=0.00 keys=KeyD
-t=8.18 s=2990.0 d=-1.11 v=10.7 g=1 thr=0.40 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=8.22 s=2990.3 d=-1.08 v=10.7 g=1 thr=0.25 st=0.09 beta=-0 slide=0.00 keys=KeyD
-t=8.25 s=2990.7 d=-1.06 v=10.7 g=1 thr=0.44 st=0.12 beta=-0 slide=0.00 keys=KeyDKeyW
-t=8.28 s=2991.0 d=-1.03 v=10.7 g=1 thr=0.28 st=0.16 beta=-0 slide=0.00 keys=KeyD
-t=8.32 s=2991.4 d=-1.01 v=10.7 g=1 thr=0.47 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=8.35 s=2991.7 d=-0.99 v=10.7 g=1 thr=0.29 st=0.09 beta=-1 slide=0.00 keys=KeyD
-t=8.38 s=2992.1 d=-0.97 v=10.7 g=1 thr=0.48 st=0.12 beta=-1 slide=0.56 keys=KeyDKeyW
-t=8.42 s=2992.4 d=-0.96 v=10.7 g=1 thr=0.30 st=0.16 beta=-1 slide=0.00 keys=KeyD
-t=8.45 s=2992.8 d=-0.95 v=10.7 g=1 thr=0.48 st=0.21 beta=-1 slide=0.00 keys=KeyDKeyW
-t=8.48 s=2993.1 d=-0.93 v=10.7 g=1 thr=0.30 st=0.02 beta=-1 slide=0.00 keys=
-t=8.52 s=2993.5 d=-0.92 v=10.7 g=1 thr=0.19 st=0.09 beta=-1 slide=0.00 keys=KeyD
-t=8.55 s=2993.8 d=-0.90 v=10.6 g=1 thr=0.40 st=0.12 beta=-1 slide=0.56 keys=KeyDKeyW
-t=8.58 s=2994.2 d=-0.89 v=10.6 g=1 thr=0.25 st=0.16 beta=-1 slide=0.51 keys=KeyD
-t=8.62 s=2994.5 d=-0.89 v=10.6 g=1 thr=0.44 st=0.21 beta=-1 slide=0.00 keys=KeyDKeyW
-t=8.65 s=2994.9 d=-0.88 v=10.7 g=1 thr=0.28 st=0.02 beta=-1 slide=0.00 keys=
-t=8.68 s=2995.2 d=-0.87 v=10.7 g=1 thr=0.47 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
-t=8.72 s=2995.6 d=-0.87 v=10.6 g=1 thr=0.29 st=0.12 beta=-1 slide=0.00 keys=KeyD
-t=8.75 s=2995.9 d=-0.86 v=10.6 g=1 thr=0.48 st=0.16 beta=-0 slide=0.00 keys=KeyDKeyW
-t=8.78 s=2996.3 d=-0.86 v=10.6 g=1 thr=0.30 st=0.21 beta=-0 slide=0.00 keys=KeyD
-t=8.82 s=2996.6 d=-0.86 v=10.7 g=1 thr=0.48 st=0.26 beta=-0 slide=0.00 keys=KeyDKeyW
-t=8.85 s=2997.0 d=-0.85 v=10.7 g=1 thr=0.30 st=0.08 beta=-1 slide=0.00 keys=
-t=8.88 s=2997.3 d=-0.86 v=10.7 g=1 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
-t=8.92 s=2997.7 d=-0.86 v=10.7 g=1 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
-t=8.95 s=2998.0 d=-0.87 v=10.7 g=1 thr=0.48 st=0.16 beta=-1 slide=0.00 keys=KeyDKeyW
-t=8.98 s=2998.4 d=-0.88 v=10.7 g=1 thr=0.30 st=0.21 beta=-1 slide=0.00 keys=KeyD
-t=9.02 s=2998.7 d=-0.89 v=10.7 g=1 thr=0.19 st=0.26 beta=-1 slide=0.00 keys=KeyD
-t=9.05 s=2999.0 d=-0.89 v=10.7 g=1 thr=0.40 st=0.32 beta=-1 slide=0.00 keys=KeyDKeyW
-t=9.08 s=2999.4 d=-0.91 v=10.7 g=1 thr=0.25 st=0.14 beta=-1 slide=0.00 keys=
-t=9.12 s=2999.8 d=-0.92 v=10.7 g=1 thr=0.44 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
-t=9.15 s=3000.1 d=-0.94 v=10.7 g=1 thr=0.28 st=0.12 beta=-1 slide=0.00 keys=KeyD
-t=9.18 s=3000.4 d=-0.96 v=10.7 g=1 thr=0.47 st=0.16 beta=-1 slide=0.00 keys=KeyDKeyW
-t=9.22 s=3000.8 d=-0.97 v=10.7 g=1 thr=0.29 st=0.21 beta=-1 slide=0.00 keys=KeyD
-t=9.25 s=3001.1 d=-0.99 v=10.7 g=1 thr=0.48 st=0.26 beta=-1 slide=0.00 keys=KeyDKeyW
-t=9.28 s=3001.5 d=-1.01 v=10.7 g=1 thr=0.30 st=0.32 beta=-1 slide=0.00 keys=KeyD
-t=9.32 s=3001.8 d=-1.03 v=10.7 g=1 thr=0.48 st=0.14 beta=-1 slide=0.00 keys=KeyW
-t=9.35 s=3002.2 d=-1.05 v=10.8 g=1 thr=0.30 st=0.09 beta=-1 slide=0.00 keys=KeyD
-t=9.38 s=3002.5 d=-1.08 v=10.8 g=1 thr=0.19 st=0.12 beta=-1 slide=0.00 keys=KeyD
-t=9.42 s=3002.9 d=-1.10 v=10.7 g=1 thr=0.40 st=0.16 beta=-1 slide=0.00 keys=KeyDKeyW
-t=9.45 s=3003.2 d=-1.13 v=10.7 g=1 thr=0.25 st=0.21 beta=-1 slide=0.00 keys=KeyD
-t=9.48 s=3003.6 d=-1.16 v=10.7 g=1 thr=0.44 st=0.26 beta=-0 slide=0.00 keys=KeyDKeyW
-t=9.52 s=3003.9 d=-1.18 v=10.7 g=1 thr=0.28 st=0.32 beta=-0 slide=0.10 keys=KeyD
-t=9.55 s=3004.2 d=-1.21 v=10.7 g=1 thr=0.47 st=0.39 beta=-1 slide=0.86 keys=KeyDKeyW
-t=9.58 s=3004.6 d=-1.25 v=10.7 g=1 thr=0.29 st=0.21 beta=-1 slide=0.56 keys=
-t=9.62 s=3004.9 d=-1.28 v=10.7 g=1 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
-t=9.65 s=3005.2 d=-1.31 v=10.7 g=1 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
-t=9.68 s=3005.6 d=-1.35 v=10.6 g=1 thr=0.19 st=0.16 beta=-1 slide=0.00 keys=KeyD
-t=9.72 s=3006.0 d=-1.38 v=10.6 g=1 thr=0.40 st=0.21 beta=-1 slide=0.00 keys=KeyDKeyW
-t=9.75 s=3006.3 d=-1.42 v=10.6 g=1 thr=0.25 st=0.26 beta=-1 slide=0.00 keys=KeyD
-t=9.78 s=3006.6 d=-1.45 v=10.6 g=1 thr=0.44 st=0.32 beta=-1 slide=0.00 keys=KeyDKeyW
-t=9.82 s=3007.0 d=-1.49 v=10.6 g=1 thr=0.28 st=0.39 beta=-1 slide=0.11 keys=KeyD
-t=9.85 s=3007.3 d=-1.53 v=10.6 g=1 thr=0.47 st=0.21 beta=-1 slide=0.00 keys=KeyW
-t=9.88 s=3007.6 d=-1.56 v=10.6 g=1 thr=0.29 st=0.09 beta=-1 slide=0.00 keys=KeyD
-t=9.92 s=3008.0 d=-1.60 v=10.6 g=1 thr=0.48 st=0.12 beta=-1 slide=0.00 keys=KeyDKeyW
-t=9.95 s=3008.3 d=-1.65 v=10.6 g=1 thr=0.30 st=0.16 beta=-2 slide=0.00 keys=KeyD
-t=9.98 s=3008.6 d=-1.69 v=10.6 g=1 thr=0.48 st=0.21 beta=-2 slide=0.00 keys=KeyDKeyW
-t=10.02 s=3009.0 d=-1.74 v=10.6 g=1 thr=0.30 st=0.26 beta=-2 slide=0.00 keys=KeyD
-t=10.05 s=3009.3 d=-1.78 v=10.6 g=1 thr=0.48 st=0.32 beta=-2 slide=0.00 keys=KeyDKeyW
-t=10.08 s=3009.6 d=-1.83 v=10.6 g=1 thr=0.30 st=0.39 beta=-2 slide=0.00 keys=KeyD
-t=10.12 s=3010.0 d=-1.88 v=10.6 g=1 thr=0.48 st=0.21 beta=-2 slide=0.00 keys=KeyW
-t=10.15 s=3010.3 d=-1.92 v=10.6 g=1 thr=0.30 st=0.09 beta=-2 slide=0.00 keys=KeyD
-t=10.18 s=3010.6 d=-1.97 v=10.6 g=1 thr=0.48 st=0.12 beta=-2 slide=0.00 keys=KeyDKeyW
-t=10.22 s=3011.0 d=-2.02 v=10.6 g=1 thr=0.30 st=0.16 beta=-2 slide=0.00 keys=KeyD
-t=10.25 s=3011.3 d=-2.07 v=10.7 g=1 thr=0.48 st=0.21 beta=-2 slide=0.24 keys=KeyDKeyW
-t=10.28 s=3011.6 d=-2.12 v=10.7 g=1 thr=0.30 st=0.26 beta=-2 slide=0.00 keys=KeyD
-t=10.32 s=3012.0 d=-2.17 v=10.7 g=1 thr=0.48 st=0.32 beta=-2 slide=0.00 keys=KeyDKeyW
-t=10.35 s=3012.3 d=-2.22 v=10.7 g=1 thr=0.30 st=0.39 beta=-2 slide=0.00 keys=KeyD
-t=10.38 s=3012.6 d=-2.27 v=10.7 g=1 thr=0.48 st=0.46 beta=-2 slide=0.00 keys=KeyDKeyW
-t=10.42 s=3013.0 d=-2.31 v=10.7 g=1 thr=0.30 st=0.28 beta=-2 slide=0.00 keys=
-t=10.45 s=3013.3 d=-2.36 v=10.7 g=1 thr=0.48 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
-t=10.48 s=3013.6 d=-2.41 v=10.7 g=1 thr=0.30 st=0.12 beta=-2 slide=0.00 keys=KeyD
-t=10.52 s=3014.0 d=-2.46 v=10.7 g=1 thr=0.19 st=0.16 beta=-2 slide=0.00 keys=KeyD
-t=10.55 s=3014.3 d=-2.51 v=10.7 g=1 thr=0.40 st=0.21 beta=-2 slide=0.00 keys=KeyDKeyW
-t=10.58 s=3014.6 d=-2.55 v=10.7 g=1 thr=0.25 st=0.26 beta=-2 slide=0.00 keys=KeyD
-t=10.62 s=3015.0 d=-2.60 v=10.7 g=1 thr=0.45 st=0.32 beta=-2 slide=0.00 keys=KeyDKeyW
-t=10.65 s=3015.3 d=-2.64 v=10.7 g=1 thr=0.28 st=0.39 beta=-2 slide=0.00 keys=KeyD
-t=10.68 s=3015.6 d=-2.69 v=10.7 g=1 thr=0.47 st=0.46 beta=-1 slide=0.00 keys=KeyDKeyW
-t=10.72 s=3016.0 d=-2.73 v=10.7 g=1 thr=0.29 st=0.28 beta=-1 slide=0.00 keys=
-t=10.75 s=3016.3 d=-2.77 v=10.7 g=1 thr=0.48 st=0.09 beta=-2 slide=0.23 keys=KeyDKeyW
-t=10.78 s=3016.6 d=-2.81 v=10.7 g=1 thr=0.30 st=0.12 beta=-2 slide=0.00 keys=KeyD
-t=10.82 s=3017.0 d=-2.85 v=10.7 g=1 thr=0.48 st=0.16 beta=-2 slide=0.00 keys=KeyDKeyW
-t=10.85 s=3017.3 d=-2.89 v=10.7 g=1 thr=0.30 st=0.21 beta=-2 slide=0.00 keys=KeyD
-t=10.88 s=3017.6 d=-2.93 v=10.8 g=1 thr=0.48 st=0.26 beta=-2 slide=0.00 keys=KeyDKeyW
-t=10.92 s=3018.0 d=-2.97 v=10.8 g=1 thr=0.30 st=0.32 beta=-2 slide=0.00 keys=KeyD
-t=10.95 s=3018.3 d=-3.01 v=10.7 g=1 thr=0.19 st=0.39 beta=-2 slide=0.00 keys=KeyD
-t=10.98 s=3018.7 d=-3.05 v=10.7 g=1 thr=0.40 st=0.21 beta=-2 slide=0.00 keys=KeyW
-t=11.02 s=3019.0 d=-3.09 v=10.7 g=1 thr=0.25 st=0.09 beta=-2 slide=0.00 keys=KeyD
-t=11.05 s=3019.3 d=-3.13 v=10.7 g=1 thr=0.44 st=0.12 beta=-2 slide=0.00 keys=KeyDKeyW
-t=11.08 s=3019.7 d=-3.16 v=10.7 g=1 thr=0.28 st=0.16 beta=-2 slide=0.00 keys=KeyD
-t=11.12 s=3020.0 d=-3.19 v=10.7 g=1 thr=0.47 st=0.21 beta=-2 slide=0.00 keys=KeyDKeyW
-t=11.15 s=3020.3 d=-3.23 v=10.8 g=1 thr=0.29 st=0.26 beta=-2 slide=0.00 keys=KeyD
-t=11.18 s=3020.7 d=-3.26 v=10.7 g=1 thr=0.18 st=0.32 beta=-2 slide=0.00 keys=KeyD
-t=11.22 s=3021.0 d=-3.29 v=10.7 g=1 thr=0.39 st=0.39 beta=-2 slide=0.00 keys=KeyDKeyW
-t=11.25 s=3021.3 d=-3.32 v=10.7 g=1 thr=0.25 st=0.21 beta=-2 slide=0.00 keys=
-t=11.28 s=3021.7 d=-3.35 v=10.6 g=1 thr=0.44 st=0.09 beta=-2 slide=0.29 keys=KeyDKeyW
-t=11.32 s=3022.0 d=-3.37 v=10.7 g=1 thr=0.28 st=0.12 beta=-2 slide=0.00 keys=KeyD
-t=11.35 s=3022.4 d=-3.40 v=10.7 g=1 thr=0.46 st=0.16 beta=-2 slide=0.24 keys=KeyDKeyW
-t=11.38 s=3022.7 d=-3.42 v=10.7 g=1 thr=0.29 st=0.21 beta=-2 slide=0.00 keys=KeyD
-t=11.42 s=3023.0 d=-3.44 v=10.7 g=1 thr=0.48 st=0.26 beta=-2 slide=0.00 keys=KeyDKeyW
-t=11.45 s=3023.4 d=-3.47 v=10.7 g=1 thr=0.30 st=0.32 beta=-2 slide=0.00 keys=KeyD
-t=11.48 s=3023.7 d=-3.49 v=10.7 g=1 thr=0.48 st=0.39 beta=-2 slide=0.00 keys=KeyDKeyW
-t=11.52 s=3024.0 d=-3.50 v=10.7 g=1 thr=0.30 st=0.21 beta=-2 slide=0.00 keys=
-t=11.55 s=3024.4 d=-3.52 v=10.7 g=1 thr=0.48 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
-t=11.58 s=3024.8 d=-3.53 v=10.7 g=1 thr=0.30 st=0.12 beta=-2 slide=0.00 keys=KeyD
-t=11.62 s=3025.1 d=-3.55 v=10.7 g=1 thr=0.19 st=0.16 beta=-2 slide=0.00 keys=KeyD
-t=11.65 s=3025.4 d=-3.56 v=10.7 g=1 thr=0.40 st=0.21 beta=-3 slide=0.00 keys=KeyDKeyW
-t=11.68 s=3025.8 d=-3.57 v=10.7 g=1 thr=0.25 st=0.26 beta=-2 slide=0.00 keys=KeyD
-t=11.72 s=3026.1 d=-3.58 v=10.7 g=1 thr=0.44 st=0.32 beta=-2 slide=0.00 keys=KeyDKeyW
-t=11.75 s=3026.5 d=-3.59 v=10.7 g=1 thr=0.28 st=0.14 beta=-2 slide=0.00 keys=
-t=11.78 s=3026.8 d=-3.59 v=10.7 g=1 thr=0.47 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
-t=11.82 s=3027.1 d=-3.60 v=10.7 g=1 thr=0.29 st=0.12 beta=-2 slide=0.00 keys=KeyD
-t=11.85 s=3027.5 d=-3.60 v=10.7 g=1 thr=0.48 st=0.16 beta=-2 slide=0.00 keys=KeyDKeyW
-t=11.88 s=3027.8 d=-3.60 v=10.8 g=1 thr=0.30 st=0.21 beta=-2 slide=0.00 keys=KeyD
-t=11.92 s=3028.2 d=-3.59 v=10.8 g=1 thr=0.48 st=0.26 beta=-2 slide=0.00 keys=KeyDKeyW
-t=11.95 s=3028.5 d=-3.59 v=10.8 g=1 thr=0.30 st=0.32 beta=-2 slide=0.00 keys=KeyD
-t=11.98 s=3028.9 d=-3.58 v=10.8 g=2 thr=0.19 st=0.14 beta=-2 slide=0.00 keys=
-t=12.02 s=3029.2 d=-3.58 v=10.7 g=2 thr=0.40 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
-t=12.05 s=3029.6 d=-3.57 v=10.6 g=2 thr=0.25 st=0.12 beta=-2 slide=0.00 keys=KeyD
-t=12.08 s=3029.9 d=-3.56 v=10.6 g=2 thr=0.44 st=0.16 beta=-2 slide=0.00 keys=KeyDKeyW
-t=12.12 s=3030.2 d=-3.55 v=10.5 g=2 thr=0.28 st=0.21 beta=-2 slide=0.00 keys=KeyD
-t=12.15 s=3030.6 d=-3.54 v=10.5 g=2 thr=0.47 st=0.26 beta=-2 slide=0.00 keys=KeyDKeyW
-t=12.18 s=3030.9 d=-3.52 v=10.4 g=2 thr=0.60 st=0.08 beta=-2 slide=0.00 keys=KeyW
-t=12.22 s=3031.3 d=-3.51 v=10.3 g=2 thr=0.71 st=0.09 beta=-2 slide=0.00 keys=KeyWKeyD
-t=12.25 s=3031.6 d=-3.50 v=10.3 g=2 thr=0.78 st=0.12 beta=-3 slide=0.56 keys=KeyWKeyD
-t=12.28 s=3031.9 d=-3.48 v=10.4 g=2 thr=0.84 st=0.16 beta=-3 slide=0.05 keys=KeyWKeyD
-t=12.32 s=3032.3 d=-3.46 v=10.4 g=2 thr=0.88 st=0.21 beta=-3 slide=0.00 keys=KeyWKeyD
-t=12.35 s=3032.6 d=-3.44 v=10.5 g=2 thr=0.91 st=0.02 beta=-3 slide=0.00 keys=KeyW
-t=12.38 s=3033.0 d=-3.42 v=10.6 g=2 thr=0.93 st=0.09 beta=-3 slide=0.00 keys=KeyWKeyD
-t=12.42 s=3033.3 d=-3.39 v=10.6 g=2 thr=0.95 st=0.12 beta=-2 slide=0.00 keys=KeyWKeyD
-t=12.45 s=3033.6 d=-3.37 v=10.7 g=2 thr=0.96 st=0.16 beta=-2 slide=0.00 keys=KeyWKeyD
-t=12.48 s=3034.0 d=-3.33 v=10.7 g=2 thr=0.97 st=0.00 beta=-2 slide=0.00 keys=KeyW
-t=12.52 s=3034.3 d=-3.30 v=10.8 g=2 thr=0.98 st=0.09 beta=-2 slide=0.56 keys=KeyWKeyD
-t=12.55 s=3034.7 d=-3.27 v=10.8 g=2 thr=0.99 st=0.12 beta=-2 slide=0.56 keys=KeyWKeyD
-t=12.58 s=3035.0 d=-3.23 v=10.8 g=2 thr=0.99 st=0.16 beta=-2 slide=0.56 keys=KeyWKeyD
-t=12.62 s=3035.4 d=-3.20 v=10.9 g=2 thr=0.99 st=0.00 beta=-2 slide=0.10 keys=KeyW
-t=12.65 s=3035.8 d=-3.16 v=11.0 g=2 thr=0.99 st=0.09 beta=-2 slide=0.11 keys=KeyWKeyD
-t=12.68 s=3036.1 d=-3.12 v=11.0 g=2 thr=1.00 st=0.12 beta=-2 slide=0.00 keys=KeyWKeyD
-t=12.72 s=3036.5 d=-3.08 v=11.1 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=12.75 s=3036.8 d=-3.04 v=11.2 g=2 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
-t=12.78 s=3037.2 d=-2.99 v=11.3 g=2 thr=1.00 st=0.12 beta=-1 slide=0.00 keys=KeyWKeyD
-t=12.82 s=3037.6 d=-2.94 v=11.3 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=12.85 s=3038.0 d=-2.90 v=11.4 g=2 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
-t=12.88 s=3038.3 d=-2.85 v=11.5 g=2 thr=1.00 st=0.12 beta=-1 slide=0.00 keys=KeyWKeyD
-t=12.92 s=3038.7 d=-2.80 v=11.6 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=12.95 s=3039.1 d=-2.75 v=11.7 g=2 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
-t=12.98 s=3039.5 d=-2.69 v=11.7 g=2 thr=1.00 st=0.00 beta=-1 slide=0.47 keys=KeyW
-t=13.02 s=3039.8 d=-2.64 v=11.8 g=2 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
-t=13.05 s=3040.2 d=-2.59 v=11.9 g=2 thr=1.00 st=0.00 beta=-1 slide=0.42 keys=KeyW
-t=13.08 s=3040.6 d=-2.53 v=11.9 g=2 thr=1.00 st=0.09 beta=-1 slide=0.56 keys=KeyWKeyD
-t=13.12 s=3041.0 d=-2.48 v=11.9 g=2 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
-t=13.15 s=3041.4 d=-2.42 v=12.0 g=2 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
-t=13.18 s=3041.8 d=-2.36 v=12.1 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=13.22 s=3042.2 d=-2.30 v=12.2 g=2 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
-t=13.25 s=3042.6 d=-2.24 v=12.2 g=2 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
-t=13.28 s=3043.0 d=-2.18 v=12.3 g=2 thr=1.00 st=0.09 beta=-1 slide=0.47 keys=KeyWKeyD
-t=13.32 s=3043.4 d=-2.12 v=12.4 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=13.35 s=3043.8 d=-2.05 v=12.5 g=2 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
-t=13.38 s=3044.2 d=-1.99 v=12.5 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=13.42 s=3044.6 d=-1.93 v=12.6 g=2 thr=1.00 st=0.09 beta=-1 slide=0.56 keys=KeyWKeyD
-t=13.45 s=3045.0 d=-1.87 v=12.6 g=2 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
-t=13.48 s=3045.4 d=-1.82 v=12.7 g=2 thr=1.00 st=0.09 beta=-1 slide=0.04 keys=KeyWKeyD
-t=13.52 s=3045.8 d=-1.76 v=12.7 g=2 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
-t=13.55 s=3046.2 d=-1.71 v=12.8 g=2 thr=1.00 st=0.09 beta=-0 slide=0.56 keys=KeyWKeyD
-t=13.58 s=3046.6 d=-1.65 v=12.8 g=2 thr=1.00 st=0.00 beta=-0 slide=0.56 keys=KeyW
-t=13.62 s=3047.0 d=-1.60 v=12.9 g=2 thr=1.00 st=0.09 beta=-0 slide=0.00 keys=KeyWKeyD
-t=13.65 s=3047.5 d=-1.54 v=12.9 g=2 thr=1.00 st=0.00 beta=-0 slide=0.56 keys=KeyW
-t=13.68 s=3047.9 d=-1.49 v=13.0 g=2 thr=1.00 st=0.09 beta=-0 slide=0.23 keys=KeyWKeyD
-t=13.72 s=3048.3 d=-1.44 v=13.1 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=13.75 s=3048.8 d=-1.39 v=13.2 g=2 thr=1.00 st=0.09 beta=0 slide=0.00 keys=KeyWKeyD
-t=13.78 s=3049.2 d=-1.34 v=13.3 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=13.82 s=3049.6 d=-1.29 v=13.3 g=2 thr=1.00 st=0.09 beta=0 slide=0.00 keys=KeyWKeyD
-t=13.85 s=3050.0 d=-1.24 v=13.4 g=2 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=13.88 s=3050.5 d=-1.20 v=13.5 g=2 thr=1.00 st=0.09 beta=-0 slide=0.00 keys=KeyWKeyD
-t=13.92 s=3050.9 d=-1.15 v=13.6 g=2 thr=1.00 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=13.95 s=3051.4 d=-1.11 v=13.7 g=2 thr=1.00 st=0.09 beta=-0 slide=0.00 keys=KeyWKeyD
-t=13.98 s=3051.8 d=-1.07 v=13.8 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=14.02 s=3052.3 d=-1.04 v=13.8 g=2 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
-t=14.05 s=3052.7 d=-1.01 v=13.9 g=2 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
-t=14.08 s=3053.2 d=-0.98 v=13.9 g=2 thr=1.00 st=0.09 beta=-1 slide=0.49 keys=KeyWKeyD
-t=14.12 s=3053.7 d=-0.95 v=14.0 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=14.15 s=3054.1 d=-0.92 v=14.1 g=2 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
-t=14.18 s=3054.6 d=-0.89 v=14.2 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=14.22 s=3055.1 d=-0.86 v=14.3 g=2 thr=1.00 st=0.09 beta=-1 slide=0.56 keys=KeyWKeyD
-t=14.25 s=3055.5 d=-0.84 v=14.3 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=14.28 s=3056.0 d=-0.81 v=14.4 g=2 thr=1.00 st=0.09 beta=-1 slide=0.49 keys=KeyWKeyD
-t=14.32 s=3056.5 d=-0.79 v=14.4 g=2 thr=1.00 st=0.00 beta=-1 slide=0.04 keys=KeyW
-t=14.35 s=3057.0 d=-0.77 v=14.5 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=14.38 s=3057.4 d=-0.74 v=14.6 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=14.42 s=3057.9 d=-0.72 v=14.7 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=14.45 s=3058.4 d=-0.70 v=14.8 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=14.48 s=3058.9 d=-0.67 v=14.9 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=14.52 s=3059.4 d=-0.65 v=15.0 g=2 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=14.55 s=3059.9 d=-0.63 v=15.0 g=2 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
-t=14.58 s=3060.4 d=-0.61 v=15.1 g=2 thr=1.00 st=0.00 beta=-1 slide=0.46 keys=KeyW
-t=14.62 s=3060.9 d=-0.59 v=15.1 g=2 thr=0.63 st=0.00 beta=-1 slide=0.00 keys=
-t=14.65 s=3061.4 d=-0.57 v=15.2 g=2 thr=0.39 st=0.00 beta=-1 slide=0.01 keys=
-t=14.68 s=3061.9 d=-0.56 v=15.1 g=2 thr=0.25 st=0.00 beta=-1 slide=0.00 keys=
-t=14.72 s=3062.4 d=-0.54 v=15.1 g=2 thr=0.44 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=14.75 s=3062.9 d=-0.52 v=15.1 g=2 thr=0.28 st=0.00 beta=-0 slide=0.00 keys=
-t=14.78 s=3063.4 d=-0.51 v=15.0 g=2 thr=0.17 st=0.00 beta=-0 slide=0.00 keys=
-t=14.82 s=3063.9 d=-0.50 v=15.0 g=2 thr=0.39 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=14.85 s=3064.4 d=-0.48 v=15.0 g=2 thr=0.24 st=0.00 beta=-0 slide=0.00 keys=
-t=14.88 s=3064.9 d=-0.47 v=14.9 g=2 thr=0.44 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=14.92 s=3065.4 d=-0.46 v=15.0 g=2 thr=0.58 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=14.95 s=3065.9 d=-0.45 v=15.0 g=2 thr=0.69 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=14.98 s=3066.4 d=-0.44 v=15.0 g=2 thr=0.77 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=15.02 s=3066.9 d=-0.43 v=15.1 g=2 thr=0.48 st=0.00 beta=-0 slide=0.00 keys=
-t=15.05 s=3067.4 d=-0.42 v=15.1 g=2 thr=0.62 st=0.00 beta=0 slide=0.56 keys=KeyW
-t=15.08 s=3067.9 d=-0.41 v=15.1 g=2 thr=0.39 st=0.00 beta=0 slide=0.00 keys=
-t=15.12 s=3068.4 d=-0.40 v=15.1 g=2 thr=0.24 st=0.00 beta=0 slide=0.00 keys=
-t=15.15 s=3068.9 d=-0.40 v=15.0 g=2 thr=0.44 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=15.18 s=3069.4 d=-0.39 v=15.0 g=2 thr=0.28 st=0.00 beta=0 slide=0.00 keys=
-t=15.22 s=3069.9 d=-0.38 v=15.0 g=2 thr=0.17 st=0.00 beta=0 slide=0.00 keys=
-t=15.25 s=3070.4 d=-0.38 v=15.0 g=2 thr=0.39 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=15.28 s=3070.9 d=-0.38 v=15.0 g=2 thr=0.55 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=15.32 s=3071.4 d=-0.38 v=15.0 g=2 thr=0.66 st=0.00 beta=-0 slide=0.56 keys=KeyW
-t=15.35 s=3071.9 d=-0.37 v=15.0 g=2 thr=0.75 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=15.38 s=3072.4 d=-0.37 v=15.1 g=2 thr=0.47 st=0.00 beta=-0 slide=0.00 keys=
-t=15.42 s=3072.9 d=-0.38 v=15.0 g=2 thr=0.30 st=0.00 beta=-0 slide=0.19 keys=
-t=15.45 s=3073.4 d=-0.38 v=15.0 g=2 thr=0.48 st=0.00 beta=-0 slide=0.56 keys=KeyW
-t=15.48 s=3073.9 d=-0.38 v=15.0 g=2 thr=0.61 st=0.00 beta=-0 slide=0.07 keys=KeyW
-t=15.52 s=3074.4 d=-0.38 v=15.0 g=2 thr=0.71 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=15.55 s=3074.9 d=-0.39 v=15.0 g=2 thr=0.45 st=0.00 beta=-0 slide=0.00 keys=
-t=15.58 s=3075.4 d=-0.39 v=15.0 g=2 thr=0.28 st=0.00 beta=-0 slide=0.00 keys=
-t=15.62 s=3075.9 d=-0.39 v=15.0 g=2 thr=0.47 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=15.65 s=3076.4 d=-0.39 v=15.0 g=2 thr=0.61 st=0.00 beta=0 slide=0.08 keys=KeyW
-t=15.68 s=3076.9 d=-0.39 v=15.0 g=2 thr=0.71 st=0.00 beta=0 slide=0.56 keys=KeyW
-t=15.72 s=3077.4 d=-0.39 v=15.0 g=2 thr=0.78 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=15.75 s=3077.9 d=-0.39 v=15.1 g=2 thr=0.49 st=0.00 beta=0 slide=0.00 keys=
-t=15.78 s=3078.4 d=-0.39 v=15.1 g=2 thr=0.31 st=0.00 beta=0 slide=0.00 keys=
-t=15.82 s=3078.9 d=-0.39 v=15.1 g=2 thr=0.49 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=15.85 s=3079.4 d=-0.39 v=15.0 g=2 thr=0.31 st=0.00 beta=-0 slide=0.00 keys=
-t=15.88 s=3079.9 d=-0.39 v=15.0 g=2 thr=0.19 st=0.00 beta=-0 slide=0.00 keys=
-t=15.92 s=3080.4 d=-0.39 v=15.0 g=2 thr=0.40 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=15.95 s=3080.9 d=-0.39 v=15.0 g=2 thr=0.56 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=15.98 s=3081.4 d=-0.39 v=15.0 g=2 thr=0.67 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=16.02 s=3081.9 d=-0.40 v=15.0 g=2 thr=0.42 st=0.00 beta=-1 slide=0.56 keys=
-t=16.05 s=3082.4 d=-0.40 v=15.0 g=2 thr=0.26 st=0.00 beta=-1 slide=0.56 keys=
-t=16.08 s=3082.9 d=-0.40 v=15.0 g=2 thr=0.45 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=16.12 s=3083.4 d=-0.40 v=15.0 g=2 thr=0.60 st=0.00 beta=-1 slide=0.00 keys=KeyW
-t=16.15 s=3083.9 d=-0.40 v=15.0 g=2 thr=0.37 st=0.00 beta=-0 slide=0.00 keys=
-t=16.18 s=3084.4 d=-0.39 v=15.0 g=2 thr=0.54 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=16.22 s=3084.9 d=-0.39 v=15.0 g=2 thr=0.66 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=16.25 s=3085.4 d=-0.38 v=15.0 g=2 thr=0.41 st=0.00 beta=-0 slide=0.00 keys=
-t=16.28 s=3085.9 d=-0.38 v=15.0 g=2 thr=0.56 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=16.32 s=3086.4 d=-0.37 v=15.0 g=2 thr=0.35 st=0.00 beta=-0 slide=0.00 keys=
-t=16.35 s=3086.9 d=-0.36 v=15.0 g=2 thr=0.52 st=0.00 beta=-0 slide=0.56 keys=KeyW
-t=16.38 s=3087.4 d=-0.35 v=15.0 g=2 thr=0.33 st=0.00 beta=-0 slide=0.00 keys=
-t=16.42 s=3087.9 d=-0.35 v=15.0 g=2 thr=0.50 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=16.45 s=3088.4 d=-0.34 v=15.0 g=2 thr=0.63 st=0.00 beta=-0 slide=0.56 keys=KeyW
-t=16.48 s=3088.9 d=-0.32 v=15.0 g=2 thr=0.40 st=-0.09 beta=-0 slide=0.00 keys=KeyA
-t=16.52 s=3089.4 d=-0.31 v=15.0 g=2 thr=0.55 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=16.55 s=3089.9 d=-0.30 v=15.0 g=2 thr=0.35 st=-0.09 beta=-0 slide=0.00 keys=KeyA
-t=16.58 s=3090.4 d=-0.28 v=15.0 g=2 thr=0.22 st=0.00 beta=-0 slide=0.00 keys=
-t=16.62 s=3090.9 d=-0.27 v=15.0 g=2 thr=0.42 st=-0.09 beta=-0 slide=0.56 keys=KeyAKeyW
-t=16.65 s=3091.4 d=-0.25 v=15.0 g=2 thr=0.57 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=16.68 s=3091.9 d=-0.24 v=15.0 g=2 thr=0.68 st=-0.09 beta=-0 slide=0.00 keys=KeyWKeyA
-t=16.72 s=3092.4 d=-0.22 v=15.0 g=2 thr=0.43 st=0.00 beta=-0 slide=0.00 keys=
-t=16.75 s=3092.9 d=-0.20 v=15.0 g=2 thr=0.27 st=-0.09 beta=-0 slide=0.00 keys=KeyA
-t=16.78 s=3093.4 d=-0.19 v=15.0 g=2 thr=0.46 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=16.82 s=3093.9 d=-0.17 v=15.0 g=2 thr=0.29 st=-0.09 beta=-0 slide=0.00 keys=KeyA
-t=16.85 s=3094.4 d=-0.15 v=15.0 g=2 thr=0.47 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=16.88 s=3094.9 d=-0.13 v=15.0 g=2 thr=0.61 st=-0.09 beta=-0 slide=0.05 keys=KeyWKeyA
-t=16.92 s=3095.4 d=-0.11 v=15.0 g=2 thr=0.71 st=0.00 beta=-0 slide=0.90 keys=KeyW
-t=16.95 s=3095.9 d=-0.09 v=15.0 g=2 thr=0.79 st=-0.09 beta=-0 slide=0.56 keys=KeyWKeyA
-t=16.98 s=3096.4 d=-0.07 v=15.1 g=2 thr=0.84 st=0.00 beta=-0 slide=0.00 keys=KeyW
-t=17.02 s=3096.9 d=-0.04 v=15.1 g=2 thr=0.53 st=-0.09 beta=0 slide=0.00 keys=KeyA
-t=17.05 s=3097.4 d=-0.01 v=15.1 g=2 thr=0.65 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=17.08 s=3097.9 d=0.01 v=15.1 g=2 thr=0.41 st=-0.09 beta=0 slide=0.00 keys=KeyA
-t=17.12 s=3098.4 d=0.04 v=15.1 g=2 thr=0.26 st=0.00 beta=0 slide=0.00 keys=
-t=17.15 s=3099.0 d=0.07 v=15.1 g=2 thr=0.45 st=-0.09 beta=0 slide=0.00 keys=KeyAKeyW
-t=17.18 s=3099.5 d=0.10 v=15.1 g=2 thr=0.28 st=-0.12 beta=0 slide=0.00 keys=KeyA
-t=17.22 s=3100.0 d=0.13 v=15.1 g=2 thr=0.18 st=0.00 beta=0 slide=0.00 keys=
-t=17.25 s=3100.5 d=0.16 v=15.0 g=2 thr=0.11 st=-0.09 beta=0 slide=0.00 keys=KeyA
-t=17.28 s=3101.0 d=0.20 v=15.0 g=2 thr=0.34 st=-0.12 beta=0 slide=0.00 keys=KeyAKeyW
-t=17.32 s=3101.5 d=0.23 v=15.0 g=2 thr=0.51 st=0.00 beta=0 slide=0.00 keys=KeyW
-t=17.35 s=3102.0 d=0.26 v=15.0 g=2 thr=0.64 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
-t=17.38 s=3102.4 d=0.29 v=15.0 g=2 thr=0.40 st=-0.12 beta=0 slide=0.00 keys=KeyA
-t=17.42 s=3102.9 d=0.33 v=15.0 g=2 thr=0.25 st=0.00 beta=0 slide=0.00 keys=
-t=17.45 s=3103.4 d=0.36 v=15.0 g=2 thr=0.45 st=-0.09 beta=0 slide=0.00 keys=KeyAKeyW
-t=17.48 s=3103.9 d=0.39 v=15.0 g=2 thr=0.28 st=-0.12 beta=0 slide=0.00 keys=KeyA
-t=17.52 s=3104.4 d=0.43 v=15.0 g=2 thr=0.47 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=17.55 s=3104.9 d=0.46 v=15.0 g=2 thr=0.29 st=-0.09 beta=0 slide=0.00 keys=KeyA
-t=17.58 s=3105.4 d=0.50 v=15.0 g=2 thr=0.18 st=-0.12 beta=0 slide=0.00 keys=KeyA
-t=17.62 s=3105.9 d=0.53 v=15.0 g=2 thr=0.39 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=17.65 s=3106.4 d=0.57 v=15.0 g=2 thr=0.55 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
-t=17.68 s=3106.9 d=0.60 v=15.0 g=2 thr=0.67 st=-0.12 beta=1 slide=0.00 keys=KeyWKeyA
-t=17.72 s=3107.4 d=0.64 v=15.1 g=2 thr=0.75 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=17.75 s=3107.9 d=0.67 v=15.1 g=2 thr=0.47 st=-0.09 beta=1 slide=0.00 keys=KeyA
-t=17.78 s=3108.4 d=0.70 v=15.2 g=2 thr=0.30 st=-0.12 beta=1 slide=0.00 keys=KeyA
-t=17.82 s=3108.9 d=0.73 v=15.1 g=2 thr=0.19 st=-0.16 beta=1 slide=0.00 keys=KeyA
-t=17.85 s=3109.4 d=0.76 v=15.1 g=2 thr=0.40 st=0.00 beta=1 slide=0.00 keys=KeyW
-t=17.88 s=3109.9 d=0.79 v=15.1 g=2 thr=0.25 st=-0.09 beta=1 slide=0.00 keys=KeyA
-t=17.92 s=3110.5 d=0.82 v=15.1 g=2 thr=0.16 st=-0.12 beta=1 slide=0.00 keys=KeyA
+t=0.05 s=2860.7 d=0.00 v=14.0 g=2 rpm=2310 load=0.26 thr=0.26 st=0.00 beta=-0 slide=0.31 keys=KeyW
+t=0.08 s=2861.2 d=0.00 v=14.0 g=2 rpm=2858 load=0.45 thr=0.45 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=0.12 s=2861.6 d=-0.00 v=14.1 g=2 rpm=3156 load=0.59 thr=0.59 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=0.15 s=2862.1 d=-0.00 v=14.1 g=2 rpm=3320 load=0.70 thr=0.70 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=0.18 s=2862.6 d=-0.00 v=14.2 g=2 rpm=3415 load=0.78 thr=0.78 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=0.22 s=2863.0 d=-0.00 v=14.3 g=2 rpm=3474 load=0.83 thr=0.83 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=0.25 s=2863.5 d=-0.00 v=14.4 g=2 rpm=3516 load=0.88 thr=0.88 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=0.28 s=2864.0 d=-0.00 v=14.5 g=2 rpm=3551 load=0.91 thr=0.91 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=0.32 s=2864.5 d=-0.00 v=14.6 g=2 rpm=3583 load=0.93 thr=0.93 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=0.35 s=2865.0 d=-0.00 v=14.7 g=2 rpm=3614 load=0.95 thr=0.95 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=0.38 s=2865.5 d=-0.00 v=14.8 g=2 rpm=3646 load=0.96 thr=0.96 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=0.42 s=2866.0 d=0.00 v=15.0 g=2 rpm=3680 load=0.97 thr=0.97 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=0.45 s=2866.5 d=0.00 v=15.1 g=2 rpm=3712 load=0.98 thr=0.98 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=0.48 s=2867.0 d=0.01 v=15.2 g=2 rpm=3908 load=0.99 thr=0.99 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=0.52 s=2867.5 d=0.01 v=15.3 g=2 rpm=4029 load=0.99 thr=0.99 st=-0.09 beta=0 slide=0.15 keys=KeyWKeyA
+t=0.55 s=2868.0 d=0.02 v=15.4 g=2 rpm=4178 load=0.99 thr=0.99 st=0.00 beta=0 slide=0.02 keys=KeyW
+t=0.58 s=2868.5 d=0.03 v=15.5 g=2 rpm=4248 load=0.99 thr=0.99 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
+t=0.62 s=2869.0 d=0.03 v=15.6 g=2 rpm=4194 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=0.65 s=2869.5 d=0.04 v=15.7 g=2 rpm=4111 load=1.00 thr=1.00 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
+t=0.68 s=2870.1 d=0.05 v=15.8 g=2 rpm=4085 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=0.72 s=2870.6 d=0.06 v=15.9 g=2 rpm=4094 load=1.00 thr=1.00 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
+t=0.75 s=2871.1 d=0.07 v=16.0 g=2 rpm=4098 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=0.78 s=2871.7 d=0.09 v=16.2 g=2 rpm=4083 load=1.00 thr=1.00 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
+t=0.82 s=2872.2 d=0.10 v=16.3 g=2 rpm=4098 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.07 keys=KeyW
+t=0.85 s=2872.8 d=0.11 v=16.3 g=2 rpm=4373 load=1.00 thr=1.00 st=-0.09 beta=0 slide=0.41 keys=KeyWKeyA
+t=0.88 s=2873.3 d=0.13 v=16.4 g=2 rpm=4859 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.56 keys=KeyW
+t=0.92 s=2873.8 d=0.14 v=16.5 g=2 rpm=5270 load=1.00 thr=1.00 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
+t=0.95 s=2874.4 d=0.16 v=16.6 g=2 rpm=5103 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=0.98 s=2875.0 d=0.18 v=16.7 g=2 rpm=4860 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
+t=1.02 s=2875.5 d=0.19 v=16.7 g=2 rpm=4995 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.04 keys=KeyW
+t=1.05 s=2876.1 d=0.21 v=16.8 g=2 rpm=4990 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=1.08 s=2876.6 d=0.23 v=16.9 g=2 rpm=4830 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=1.12 s=2877.2 d=0.25 v=17.0 g=2 rpm=4703 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=1.15 s=2877.8 d=0.27 v=17.1 g=2 rpm=4603 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=1.18 s=2878.3 d=0.29 v=17.2 g=2 rpm=4498 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=1.22 s=2878.9 d=0.31 v=17.3 g=2 rpm=4657 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
+t=1.25 s=2879.5 d=0.34 v=17.4 g=2 rpm=5258 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
+t=1.28 s=2880.1 d=0.36 v=17.4 g=2 rpm=5528 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=1.32 s=2880.6 d=0.38 v=17.5 g=2 rpm=5273 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=1.35 s=2881.2 d=0.40 v=17.6 g=2 rpm=5215 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.55 keys=KeyW
+t=1.38 s=2881.8 d=0.42 v=17.7 g=2 rpm=5284 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=1.42 s=2882.4 d=0.44 v=17.8 g=2 rpm=5076 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=1.45 s=2883.0 d=0.46 v=17.9 g=2 rpm=4998 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.19 keys=KeyWKeyA
+t=1.48 s=2883.6 d=0.49 v=17.9 g=2 rpm=5132 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.14 keys=KeyW
+t=1.52 s=2884.2 d=0.51 v=18.0 g=2 rpm=5176 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=1.55 s=2884.8 d=0.53 v=18.1 g=2 rpm=5033 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=1.58 s=2885.4 d=0.55 v=18.2 g=2 rpm=4872 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=1.62 s=2886.0 d=0.57 v=18.3 g=2 rpm=4932 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
+t=1.65 s=2886.6 d=0.59 v=18.3 g=2 rpm=5580 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.91 keys=KeyWKeyA
+t=1.68 s=2887.2 d=0.61 v=18.3 g=2 rpm=6243 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.42 keys=KeyW
+t=1.72 s=2887.8 d=0.63 v=18.4 g=2 rpm=6212 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=1.75 s=2888.5 d=0.65 v=18.5 g=2 rpm=5760 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=1.78 s=2889.1 d=0.67 v=18.5 g=2 rpm=5604 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
+t=1.82 s=2889.7 d=0.69 v=18.6 g=2 rpm=5789 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
+t=1.85 s=2890.3 d=0.71 v=18.6 g=2 rpm=6040 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
+t=1.88 s=2890.9 d=0.73 v=18.7 g=2 rpm=6157 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.05 keys=KeyW
+t=1.92 s=2891.6 d=0.75 v=18.7 g=2 rpm=6051 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.52 keys=KeyWKeyA
+t=1.95 s=2892.2 d=0.77 v=18.8 g=2 rpm=6157 load=1.00 thr=1.00 st=-0.12 beta=1 slide=0.56 keys=KeyWKeyA
+t=1.98 s=2892.8 d=0.79 v=18.9 g=2 rpm=6215 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=2.02 s=2893.4 d=0.81 v=18.9 g=2 rpm=5837 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=2.05 s=2894.1 d=0.83 v=19.0 g=2 rpm=5843 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
+t=2.08 s=2894.7 d=0.84 v=19.0 g=2 rpm=6075 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=2.12 s=2895.3 d=0.86 v=19.1 g=2 rpm=5871 load=1.00 thr=1.00 st=-0.12 beta=1 slide=0.56 keys=KeyWKeyA
+t=2.15 s=2896.0 d=0.88 v=19.1 g=2 rpm=6064 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
+t=2.18 s=2896.6 d=0.90 v=19.2 g=2 rpm=6145 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
+t=2.22 s=2897.2 d=0.92 v=19.3 g=2 rpm=6277 load=1.00 thr=1.00 st=-0.12 beta=1 slide=0.08 keys=KeyWKeyA
+t=2.25 s=2897.9 d=0.94 v=19.3 g=2 rpm=6086 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.11 keys=KeyW
+t=2.28 s=2898.5 d=0.95 v=19.4 g=2 rpm=6054 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
+t=2.32 s=2899.2 d=0.97 v=19.4 g=2 rpm=6307 load=1.00 thr=1.00 st=-0.12 beta=1 slide=0.00 keys=KeyWKeyA
+t=2.35 s=2899.8 d=0.99 v=19.5 g=2 rpm=6065 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=2.38 s=2900.5 d=1.00 v=19.6 g=2 rpm=5707 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=2.42 s=2901.1 d=1.02 v=19.7 g=2 rpm=5454 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=2.45 s=2901.8 d=1.03 v=19.7 g=2 rpm=5260 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=2.48 s=2902.4 d=1.04 v=19.8 g=2 rpm=5476 load=1.00 thr=1.00 st=0.00 beta=1 slide=1.12 keys=KeyW
+t=2.52 s=2903.1 d=1.06 v=19.8 g=2 rpm=6168 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=2.55 s=2903.8 d=1.07 v=19.9 g=2 rpm=6231 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=2.58 s=2904.4 d=1.08 v=20.0 g=2 rpm=5941 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
+t=2.62 s=2905.1 d=1.08 v=20.0 g=2 rpm=6170 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
+t=2.65 s=2905.8 d=1.09 v=20.1 g=2 rpm=6234 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=2.68 s=2906.4 d=1.10 v=20.1 g=2 rpm=5917 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=2.72 s=2907.1 d=1.10 v=20.2 g=2 rpm=5856 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.41 keys=KeyWKeyA
+t=2.75 s=2907.8 d=1.11 v=20.3 g=2 rpm=5939 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=2.78 s=2908.4 d=1.11 v=20.3 g=2 rpm=5747 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=2.82 s=2909.1 d=1.12 v=20.4 g=2 rpm=5527 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=2.85 s=2909.8 d=1.12 v=20.5 g=2 rpm=5506 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.59 keys=KeyWKeyA
+t=2.88 s=2910.5 d=1.12 v=20.5 g=2 rpm=6132 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
+t=2.92 s=2911.2 d=1.12 v=20.5 g=2 rpm=6489 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=2.95 s=2911.9 d=1.12 v=20.6 g=2 rpm=6254 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=2.98 s=2912.5 d=1.12 v=20.6 g=2 rpm=5976 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
+t=3.02 s=2913.2 d=1.12 v=20.7 g=2 rpm=6180 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=3.05 s=2913.9 d=1.12 v=20.8 g=2 rpm=6031 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=3.08 s=2914.6 d=1.12 v=20.8 g=2 rpm=5785 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=3.12 s=2915.3 d=1.11 v=20.9 g=2 rpm=5587 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=3.15 s=2916.0 d=1.11 v=21.0 g=2 rpm=5473 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=3.18 s=2916.7 d=1.10 v=21.0 g=2 rpm=5587 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.56 keys=KeyWKeyA
+t=3.22 s=2917.4 d=1.10 v=21.0 g=2 rpm=6197 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
+t=3.25 s=2918.1 d=1.09 v=21.1 g=2 rpm=6582 load=1.00 thr=1.00 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=3.28 s=2918.8 d=1.08 v=21.1 g=2 rpm=6485 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=3.32 s=2919.5 d=1.07 v=21.2 g=2 rpm=6133 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=3.35 s=2920.2 d=1.05 v=21.3 g=2 rpm=5955 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.26 keys=KeyW
+t=3.38 s=2921.0 d=1.04 v=21.3 g=2 rpm=5934 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=3.42 s=2921.7 d=1.03 v=21.4 g=2 rpm=5812 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=3.45 s=2922.4 d=1.01 v=21.5 g=2 rpm=5700 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.56 keys=KeyW
+t=3.48 s=2923.1 d=0.99 v=21.5 g=2 rpm=6069 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.40 keys=KeyW
+t=3.52 s=2923.8 d=0.97 v=21.6 g=2 rpm=6280 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=3.55 s=2924.5 d=0.96 v=21.6 g=2 rpm=6115 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=3.58 s=2925.3 d=0.94 v=21.7 g=2 rpm=5906 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
+t=3.62 s=2926.0 d=0.92 v=21.7 g=2 rpm=6244 load=1.00 thr=1.00 st=0.00 beta=1 slide=1.12 keys=KeyW
+t=3.65 s=2926.7 d=0.89 v=21.7 g=2 rpm=6607 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.56 keys=KeyW
+t=3.68 s=2927.4 d=0.87 v=21.7 g=2 rpm=6711 load=1.00 thr=1.00 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=3.72 s=2928.2 d=0.85 v=21.8 g=2 rpm=6411 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=3.75 s=2928.9 d=0.82 v=21.8 g=2 rpm=6109 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.56 keys=KeyW
+t=3.78 s=2929.6 d=0.79 v=21.9 g=2 rpm=6236 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.56 keys=KeyW
+t=3.82 s=2930.3 d=0.77 v=21.9 g=2 rpm=6572 load=1.00 thr=1.00 st=0.09 beta=0 slide=0.81 keys=KeyWKeyD
+t=3.85 s=2931.1 d=0.74 v=21.9 g=2 rpm=6788 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.56 keys=KeyW
+t=3.88 s=2931.8 d=0.71 v=21.9 g=2 rpm=6840 load=1.00 thr=1.00 st=0.09 beta=0 slide=0.00 keys=KeyWKeyD
+t=3.92 s=2932.5 d=0.68 v=22.0 g=2 rpm=6518 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=3.95 s=2933.3 d=0.65 v=22.0 g=2 rpm=6335 load=1.00 thr=1.00 st=0.09 beta=0 slide=0.00 keys=KeyWKeyD
+t=3.98 s=2934.0 d=0.61 v=22.1 g=2 rpm=6150 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=4.02 s=2934.7 d=0.58 v=22.2 g=2 rpm=5993 load=1.00 thr=1.00 st=0.09 beta=0 slide=0.00 keys=KeyWKeyD
+t=4.05 s=2935.5 d=0.54 v=22.2 g=2 rpm=5921 load=1.00 thr=1.00 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=4.08 s=2936.2 d=0.50 v=22.0 g=2 rpm=4958 load=0.63 thr=0.63 st=0.09 beta=-0 slide=0.00 keys=KeyDKeyS
+t=4.12 s=2936.9 d=0.46 v=21.9 g=3 rpm=3249 load=0.06 thr=0.39 st=0.00 beta=-0 slide=0.05 keys=KeyS
+t=4.15 s=2937.7 d=0.42 v=21.7 g=3 rpm=2189 load=0.04 thr=0.25 st=0.09 beta=-0 slide=0.00 keys=KeySKeyD
+t=4.18 s=2938.4 d=0.37 v=21.4 g=3 rpm=1608 load=0.02 thr=0.15 st=0.00 beta=-0 slide=0.39 keys=KeyS
+t=4.22 s=2939.1 d=0.33 v=21.2 g=3 rpm=1288 load=0.01 thr=0.10 st=0.09 beta=-0 slide=0.68 keys=KeySKeyD
+t=4.25 s=2939.8 d=0.29 v=21.1 g=3 rpm=1113 load=0.01 thr=0.06 st=0.12 beta=-0 slide=0.78 keys=KeySKeyD
+t=4.28 s=2940.5 d=0.24 v=20.9 g=3 rpm=1017 load=0.01 thr=0.04 st=0.00 beta=-0 slide=0.00 keys=KeyS
+t=4.32 s=2941.2 d=0.20 v=20.7 g=3 rpm=964 load=0.00 thr=0.02 st=0.09 beta=-0 slide=0.57 keys=KeySKeyD
+t=4.35 s=2941.9 d=0.15 v=20.5 g=3 rpm=935 load=0.01 thr=0.01 st=0.12 beta=-0 slide=0.56 keys=KeySKeyD
+t=4.38 s=2942.6 d=0.11 v=20.3 g=3 rpm=919 load=0.01 thr=0.01 st=0.16 beta=-0 slide=0.36 keys=KeySKeyD
+t=4.42 s=2943.2 d=0.06 v=20.1 g=3 rpm=911 load=0.01 thr=0.01 st=0.00 beta=-0 slide=1.12 keys=KeyS
+t=4.45 s=2943.9 d=0.01 v=19.9 g=3 rpm=906 load=0.00 thr=0.00 st=0.09 beta=-1 slide=0.00 keys=KeySKeyD
+t=4.48 s=2944.5 d=-0.04 v=19.6 g=3 rpm=903 load=0.00 thr=0.00 st=0.12 beta=-1 slide=0.14 keys=KeySKeyD
+t=4.52 s=2945.2 d=-0.08 v=19.3 g=3 rpm=902 load=0.00 thr=0.00 st=0.16 beta=-1 slide=0.00 keys=KeySKeyD
+t=4.55 s=2945.8 d=-0.13 v=19.1 g=3 rpm=901 load=0.00 thr=0.00 st=0.21 beta=-1 slide=0.22 keys=KeySKeyD
+t=4.58 s=2946.4 d=-0.18 v=18.9 g=2 rpm=901 load=0.00 thr=0.00 st=0.02 beta=-1 slide=0.01 keys=KeyS
+t=4.62 s=2947.1 d=-0.23 v=18.7 g=2 rpm=900 load=0.00 thr=0.00 st=0.09 beta=-1 slide=0.00 keys=KeySKeyD
+t=4.65 s=2947.7 d=-0.28 v=18.4 g=2 rpm=900 load=0.00 thr=0.00 st=0.12 beta=-1 slide=0.56 keys=KeySKeyD
+t=4.68 s=2948.3 d=-0.33 v=18.3 g=2 rpm=900 load=0.00 thr=0.00 st=0.16 beta=-1 slide=1.12 keys=KeySKeyD
+t=4.72 s=2948.9 d=-0.39 v=18.1 g=2 rpm=900 load=0.00 thr=0.00 st=0.21 beta=-1 slide=0.56 keys=KeySKeyD
+t=4.75 s=2949.5 d=-0.44 v=17.9 g=2 rpm=900 load=0.00 thr=0.00 st=0.26 beta=-1 slide=0.13 keys=KeySKeyD
+t=4.78 s=2950.1 d=-0.49 v=17.6 g=2 rpm=900 load=0.00 thr=0.00 st=0.08 beta=-1 slide=0.72 keys=KeyS
+t=4.82 s=2950.7 d=-0.55 v=17.4 g=2 rpm=900 load=0.00 thr=0.00 st=0.09 beta=-1 slide=0.56 keys=KeySKeyD
+t=4.85 s=2951.2 d=-0.60 v=17.2 g=2 rpm=900 load=0.00 thr=0.00 st=0.12 beta=-1 slide=0.09 keys=KeySKeyD
+t=4.88 s=2951.8 d=-0.65 v=17.0 g=2 rpm=900 load=0.00 thr=0.00 st=0.16 beta=-1 slide=0.02 keys=KeySKeyD
+t=4.92 s=2952.3 d=-0.70 v=16.8 g=2 rpm=900 load=0.00 thr=0.00 st=0.21 beta=-1 slide=0.32 keys=KeySKeyD
+t=4.95 s=2952.9 d=-0.76 v=16.5 g=2 rpm=900 load=0.00 thr=0.00 st=0.26 beta=-1 slide=0.00 keys=KeySKeyD
+t=4.98 s=2953.4 d=-0.81 v=16.3 g=2 rpm=900 load=0.00 thr=0.00 st=0.08 beta=-1 slide=0.65 keys=KeyS
+t=5.02 s=2954.0 d=-0.86 v=16.2 g=2 rpm=900 load=0.00 thr=0.00 st=0.09 beta=-1 slide=1.12 keys=KeySKeyD
+t=5.05 s=2954.5 d=-0.91 v=16.1 g=2 rpm=900 load=0.00 thr=0.00 st=0.12 beta=-1 slide=0.56 keys=KeySKeyD
+t=5.08 s=2955.0 d=-0.97 v=15.9 g=2 rpm=900 load=0.00 thr=0.00 st=0.16 beta=-1 slide=0.56 keys=KeySKeyD
+t=5.12 s=2955.6 d=-1.02 v=15.7 g=2 rpm=900 load=0.00 thr=0.00 st=0.21 beta=-1 slide=0.66 keys=KeySKeyD
+t=5.15 s=2956.1 d=-1.08 v=15.6 g=2 rpm=900 load=0.00 thr=0.00 st=0.26 beta=-1 slide=1.11 keys=KeySKeyD
+t=5.18 s=2956.6 d=-1.14 v=15.4 g=2 rpm=900 load=0.00 thr=0.00 st=0.32 beta=-1 slide=0.39 keys=KeySKeyD
+t=5.22 s=2957.1 d=-1.19 v=15.2 g=2 rpm=900 load=0.00 thr=0.00 st=0.14 beta=-1 slide=0.56 keys=KeyS
+t=5.25 s=2957.6 d=-1.25 v=15.0 g=2 rpm=900 load=0.00 thr=0.00 st=0.09 beta=-1 slide=0.69 keys=KeySKeyD
+t=5.28 s=2958.1 d=-1.30 v=14.8 g=2 rpm=900 load=0.00 thr=0.00 st=0.12 beta=-1 slide=0.49 keys=KeySKeyD
+t=5.32 s=2958.5 d=-1.35 v=14.6 g=2 rpm=900 load=0.00 thr=0.00 st=0.16 beta=-1 slide=0.08 keys=KeySKeyD
+t=5.35 s=2959.0 d=-1.40 v=14.3 g=2 rpm=900 load=0.00 thr=0.00 st=0.21 beta=-1 slide=0.02 keys=KeySKeyD
+t=5.38 s=2959.5 d=-1.45 v=14.1 g=2 rpm=900 load=0.00 thr=0.00 st=0.26 beta=-1 slide=0.43 keys=KeySKeyD
+t=5.42 s=2959.9 d=-1.50 v=13.9 g=2 rpm=900 load=0.00 thr=0.00 st=0.32 beta=-1 slide=0.25 keys=KeySKeyD
+t=5.45 s=2960.4 d=-1.55 v=13.7 g=2 rpm=900 load=0.00 thr=0.00 st=0.14 beta=-1 slide=0.00 keys=KeyS
+t=5.48 s=2960.8 d=-1.60 v=13.4 g=2 rpm=900 load=0.00 thr=0.00 st=0.09 beta=-2 slide=0.00 keys=KeySKeyD
+t=5.52 s=2961.3 d=-1.65 v=13.1 g=2 rpm=900 load=0.00 thr=0.00 st=0.12 beta=-2 slide=0.56 keys=KeySKeyD
+t=5.55 s=2961.7 d=-1.70 v=12.9 g=2 rpm=900 load=0.00 thr=0.00 st=0.16 beta=-2 slide=1.12 keys=KeySKeyD
+t=5.58 s=2962.1 d=-1.76 v=12.8 g=2 rpm=900 load=0.00 thr=0.00 st=0.21 beta=-2 slide=0.94 keys=KeySKeyD
+t=5.62 s=2962.5 d=-1.81 v=12.7 g=1 rpm=900 load=0.00 thr=0.00 st=0.26 beta=-3 slide=0.07 keys=KeySKeyD
+t=5.65 s=2962.9 d=-1.86 v=12.4 g=1 rpm=900 load=0.00 thr=0.00 st=0.32 beta=-3 slide=0.03 keys=KeySKeyD
+t=5.68 s=2963.3 d=-1.91 v=12.3 g=1 rpm=1418 load=0.00 thr=0.00 st=0.14 beta=-2 slide=0.00 keys=
+t=5.72 s=2963.7 d=-1.96 v=12.2 g=1 rpm=2608 load=0.00 thr=0.00 st=0.09 beta=-2 slide=0.00 keys=KeyD
+t=5.75 s=2964.1 d=-2.01 v=12.1 g=1 rpm=3486 load=0.00 thr=0.00 st=0.12 beta=-2 slide=0.02 keys=KeyD
+t=5.78 s=2964.5 d=-2.06 v=12.0 g=1 rpm=3558 load=0.00 thr=0.00 st=0.16 beta=-2 slide=0.56 keys=KeyD
+t=5.82 s=2964.9 d=-2.11 v=12.0 g=1 rpm=3087 load=0.00 thr=0.00 st=0.21 beta=-2 slide=0.00 keys=KeyD
+t=5.85 s=2965.3 d=-2.15 v=11.8 g=1 rpm=3440 load=0.00 thr=0.00 st=0.26 beta=-2 slide=0.00 keys=KeyD
+t=5.88 s=2965.7 d=-2.20 v=11.7 g=1 rpm=3992 load=0.00 thr=0.00 st=0.32 beta=-2 slide=0.13 keys=KeyD
+t=5.92 s=2966.0 d=-2.24 v=11.6 g=1 rpm=3757 load=0.00 thr=0.00 st=0.14 beta=-2 slide=0.56 keys=
+t=5.95 s=2966.4 d=-2.28 v=11.6 g=1 rpm=3006 load=0.00 thr=0.00 st=0.09 beta=-2 slide=0.00 keys=KeyD
+t=5.98 s=2966.8 d=-2.31 v=11.5 g=1 rpm=3068 load=0.00 thr=0.00 st=0.12 beta=-2 slide=0.25 keys=KeyD
+t=6.02 s=2967.2 d=-2.35 v=11.4 g=1 rpm=3351 load=0.00 thr=0.00 st=0.16 beta=-2 slide=0.00 keys=KeyD
+t=6.05 s=2967.6 d=-2.38 v=11.3 g=1 rpm=3838 load=0.00 thr=0.00 st=0.21 beta=-2 slide=0.00 keys=KeyD
+t=6.08 s=2967.9 d=-2.41 v=11.1 g=1 rpm=4252 load=0.00 thr=0.00 st=0.26 beta=-2 slide=0.00 keys=KeyD
+t=6.12 s=2968.3 d=-2.43 v=11.0 g=1 rpm=4492 load=0.00 thr=0.00 st=0.08 beta=-2 slide=0.24 keys=
+t=6.15 s=2968.7 d=-2.45 v=10.9 g=1 rpm=3934 load=0.00 thr=0.00 st=0.09 beta=-3 slide=0.56 keys=KeyD
+t=6.18 s=2969.0 d=-2.47 v=10.9 g=1 rpm=3273 load=0.00 thr=0.00 st=0.12 beta=-3 slide=0.00 keys=KeyD
+t=6.22 s=2969.4 d=-2.49 v=10.7 g=1 rpm=3480 load=0.00 thr=0.00 st=0.16 beta=-2 slide=0.00 keys=KeyD
+t=6.25 s=2969.7 d=-2.50 v=10.7 g=1 rpm=3869 load=0.26 thr=0.26 st=0.21 beta=-2 slide=0.00 keys=KeyDKeyW
+t=6.28 s=2970.1 d=-2.51 v=10.6 g=1 rpm=4170 load=0.16 thr=0.16 st=0.02 beta=-2 slide=0.00 keys=
+t=6.32 s=2970.4 d=-2.51 v=10.6 g=1 rpm=4359 load=0.38 thr=0.38 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
+t=6.35 s=2970.8 d=-2.52 v=10.6 g=1 rpm=4467 load=0.24 thr=0.24 st=0.12 beta=-2 slide=0.00 keys=KeyD
+t=6.38 s=2971.1 d=-2.52 v=10.6 g=1 rpm=4558 load=0.44 thr=0.44 st=0.16 beta=-2 slide=0.08 keys=KeyDKeyW
+t=6.42 s=2971.5 d=-2.52 v=10.6 g=1 rpm=4727 load=0.27 thr=0.27 st=0.21 beta=-1 slide=0.00 keys=KeyD
+t=6.45 s=2971.8 d=-2.51 v=10.6 g=1 rpm=4736 load=0.46 thr=0.46 st=0.02 beta=-1 slide=0.00 keys=KeyW
+t=6.48 s=2972.2 d=-2.51 v=10.6 g=1 rpm=4704 load=0.29 thr=0.29 st=0.09 beta=-1 slide=0.00 keys=KeyD
+t=6.52 s=2972.5 d=-2.50 v=10.6 g=1 rpm=4673 load=0.47 thr=0.47 st=0.12 beta=-1 slide=0.00 keys=KeyDKeyW
+t=6.55 s=2972.9 d=-2.49 v=10.7 g=1 rpm=4660 load=0.30 thr=0.30 st=0.16 beta=-1 slide=0.00 keys=KeyD
+t=6.58 s=2973.2 d=-2.48 v=10.7 g=1 rpm=4659 load=0.48 thr=0.48 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=6.62 s=2973.6 d=-2.47 v=10.7 g=1 rpm=4670 load=0.30 thr=0.30 st=0.09 beta=-1 slide=0.00 keys=KeyD
+t=6.65 s=2974.0 d=-2.45 v=10.7 g=1 rpm=4687 load=0.19 thr=0.19 st=0.12 beta=-2 slide=0.00 keys=KeyD
+t=6.68 s=2974.3 d=-2.44 v=10.7 g=1 rpm=4701 load=0.40 thr=0.40 st=0.16 beta=-2 slide=0.00 keys=KeyDKeyW
+t=6.72 s=2974.7 d=-2.43 v=10.7 g=1 rpm=4712 load=0.25 thr=0.25 st=0.00 beta=-2 slide=0.00 keys=
+t=6.75 s=2975.0 d=-2.41 v=10.7 g=1 rpm=4718 load=0.44 thr=0.44 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
+t=6.78 s=2975.4 d=-2.39 v=10.7 g=1 rpm=4714 load=0.28 thr=0.28 st=0.12 beta=-2 slide=0.00 keys=KeyD
+t=6.82 s=2975.7 d=-2.37 v=10.7 g=1 rpm=4699 load=0.47 thr=0.47 st=0.16 beta=-2 slide=0.00 keys=KeyDKeyW
+t=6.85 s=2976.1 d=-2.36 v=10.7 g=1 rpm=4677 load=0.29 thr=0.29 st=0.00 beta=-1 slide=0.00 keys=
+t=6.88 s=2976.4 d=-2.33 v=10.7 g=1 rpm=4654 load=0.48 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
+t=6.92 s=2976.8 d=-2.31 v=10.7 g=1 rpm=4635 load=0.30 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
+t=6.95 s=2977.1 d=-2.29 v=10.7 g=1 rpm=4695 load=0.48 thr=0.48 st=0.00 beta=-1 slide=0.56 keys=KeyW
+t=6.98 s=2977.5 d=-2.26 v=10.7 g=1 rpm=5562 load=0.30 thr=0.30 st=0.09 beta=-1 slide=0.56 keys=KeyD
+t=7.02 s=2977.8 d=-2.24 v=10.7 g=1 rpm=6233 load=0.48 thr=0.48 st=0.12 beta=-1 slide=0.84 keys=KeyDKeyW
+t=7.05 s=2978.2 d=-2.21 v=10.7 g=1 rpm=6575 load=0.30 thr=0.30 st=0.00 beta=-1 slide=0.00 keys=
+t=7.08 s=2978.5 d=-2.19 v=10.7 g=1 rpm=6251 load=0.48 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
+t=7.12 s=2978.9 d=-2.16 v=10.7 g=1 rpm=5750 load=0.30 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
+t=7.15 s=2979.2 d=-2.13 v=10.6 g=1 rpm=5353 load=0.19 thr=0.19 st=0.00 beta=-1 slide=0.00 keys=
+t=7.18 s=2979.6 d=-2.10 v=10.6 g=1 rpm=5080 load=0.40 thr=0.40 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
+t=7.22 s=2979.9 d=-2.07 v=10.6 g=1 rpm=4904 load=0.25 thr=0.25 st=0.12 beta=-1 slide=0.00 keys=KeyD
+t=7.25 s=2980.3 d=-2.03 v=10.6 g=1 rpm=4793 load=0.44 thr=0.44 st=0.00 beta=-1 slide=0.17 keys=KeyW
+t=7.28 s=2980.6 d=-2.00 v=10.6 g=1 rpm=5380 load=0.28 thr=0.28 st=0.09 beta=-1 slide=0.56 keys=KeyD
+t=7.32 s=2981.0 d=-1.97 v=10.6 g=1 rpm=6133 load=0.47 thr=0.47 st=0.12 beta=-1 slide=0.56 keys=KeyDKeyW
+t=7.35 s=2981.3 d=-1.94 v=10.5 g=1 rpm=6430 load=0.29 thr=0.29 st=0.00 beta=-1 slide=0.00 keys=
+t=7.38 s=2981.6 d=-1.91 v=10.6 g=1 rpm=6030 load=0.48 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
+t=7.42 s=2982.0 d=-1.88 v=10.6 g=1 rpm=5542 load=0.30 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
+t=7.45 s=2982.3 d=-1.84 v=10.6 g=1 rpm=5236 load=0.48 thr=0.48 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=7.48 s=2982.7 d=-1.81 v=10.6 g=1 rpm=5094 load=0.30 thr=0.30 st=0.09 beta=-1 slide=0.00 keys=KeyD
+t=7.52 s=2983.0 d=-1.78 v=10.6 g=1 rpm=4929 load=0.48 thr=0.48 st=0.12 beta=-1 slide=0.00 keys=KeyDKeyW
+t=7.55 s=2983.4 d=-1.75 v=10.6 g=1 rpm=4807 load=0.30 thr=0.30 st=0.00 beta=-1 slide=0.00 keys=
+t=7.58 s=2983.7 d=-1.71 v=10.7 g=1 rpm=4730 load=0.48 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
+t=7.62 s=2984.1 d=-1.68 v=10.7 g=1 rpm=4743 load=0.30 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
+t=7.65 s=2984.4 d=-1.65 v=10.7 g=1 rpm=4752 load=0.48 thr=0.48 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=7.68 s=2984.8 d=-1.61 v=10.7 g=1 rpm=4767 load=0.30 thr=0.30 st=0.09 beta=-0 slide=0.00 keys=KeyD
+t=7.72 s=2985.1 d=-1.57 v=10.7 g=1 rpm=4761 load=0.48 thr=0.48 st=0.12 beta=-0 slide=0.00 keys=KeyDKeyW
+t=7.75 s=2985.5 d=-1.54 v=10.8 g=1 rpm=4753 load=0.30 thr=0.30 st=0.00 beta=-0 slide=0.00 keys=
+t=7.78 s=2985.8 d=-1.50 v=10.8 g=1 rpm=4747 load=0.48 thr=0.48 st=0.09 beta=0 slide=0.00 keys=KeyDKeyW
+t=7.82 s=2986.2 d=-1.46 v=10.8 g=1 rpm=4745 load=0.30 thr=0.30 st=0.12 beta=0 slide=0.00 keys=KeyD
+t=7.85 s=2986.5 d=-1.42 v=10.7 g=1 rpm=4742 load=0.19 thr=0.19 st=0.00 beta=0 slide=0.00 keys=
+t=7.88 s=2986.9 d=-1.39 v=10.7 g=1 rpm=4733 load=0.40 thr=0.40 st=0.09 beta=0 slide=0.00 keys=KeyDKeyW
+t=7.92 s=2987.2 d=-1.35 v=10.7 g=1 rpm=4807 load=0.25 thr=0.25 st=0.12 beta=0 slide=0.56 keys=KeyD
+t=7.95 s=2987.6 d=-1.31 v=10.7 g=1 rpm=5604 load=0.45 thr=0.45 st=0.00 beta=0 slide=0.05 keys=KeyW
+t=7.98 s=2987.9 d=-1.28 v=10.7 g=1 rpm=5784 load=0.28 thr=0.28 st=0.09 beta=-0 slide=0.00 keys=KeyD
+t=8.02 s=2988.2 d=-1.25 v=10.7 g=1 rpm=5512 load=0.47 thr=0.47 st=0.12 beta=-0 slide=0.00 keys=KeyDKeyW
+t=8.05 s=2988.6 d=-1.22 v=10.7 g=1 rpm=5222 load=0.29 thr=0.29 st=0.00 beta=-0 slide=0.00 keys=
+t=8.08 s=2989.0 d=-1.19 v=10.7 g=1 rpm=5007 load=0.48 thr=0.48 st=0.09 beta=-0 slide=0.00 keys=KeyDKeyW
+t=8.12 s=2989.3 d=-1.16 v=10.7 g=1 rpm=4866 load=0.30 thr=0.30 st=0.12 beta=-0 slide=0.00 keys=KeyD
+t=8.15 s=2989.7 d=-1.13 v=10.7 g=1 rpm=4777 load=0.19 thr=0.19 st=0.16 beta=-0 slide=0.00 keys=KeyD
+t=8.18 s=2990.0 d=-1.11 v=10.7 g=1 rpm=4718 load=0.40 thr=0.40 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=8.22 s=2990.3 d=-1.08 v=10.7 g=1 rpm=4702 load=0.25 thr=0.25 st=0.09 beta=-0 slide=0.00 keys=KeyD
+t=8.25 s=2990.7 d=-1.06 v=10.7 g=1 rpm=4688 load=0.44 thr=0.44 st=0.12 beta=-0 slide=0.00 keys=KeyDKeyW
+t=8.28 s=2991.0 d=-1.03 v=10.7 g=1 rpm=4684 load=0.28 thr=0.28 st=0.16 beta=-0 slide=0.00 keys=KeyD
+t=8.32 s=2991.4 d=-1.01 v=10.7 g=1 rpm=4688 load=0.47 thr=0.47 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=8.35 s=2991.7 d=-0.99 v=10.7 g=1 rpm=4695 load=0.29 thr=0.29 st=0.09 beta=-1 slide=0.00 keys=KeyD
+t=8.38 s=2992.1 d=-0.97 v=10.7 g=1 rpm=4818 load=0.48 thr=0.48 st=0.12 beta=-1 slide=0.56 keys=KeyDKeyW
+t=8.42 s=2992.4 d=-0.96 v=10.7 g=1 rpm=5205 load=0.30 thr=0.30 st=0.16 beta=-1 slide=0.00 keys=KeyD
+t=8.45 s=2992.8 d=-0.95 v=10.7 g=1 rpm=5158 load=0.48 thr=0.48 st=0.21 beta=-1 slide=0.00 keys=KeyDKeyW
+t=8.48 s=2993.1 d=-0.93 v=10.7 g=1 rpm=5011 load=0.30 thr=0.30 st=0.02 beta=-1 slide=0.00 keys=
+t=8.52 s=2993.5 d=-0.92 v=10.7 g=1 rpm=4880 load=0.19 thr=0.19 st=0.09 beta=-1 slide=0.00 keys=KeyD
+t=8.55 s=2993.8 d=-0.90 v=10.6 g=1 rpm=5140 load=0.40 thr=0.40 st=0.12 beta=-1 slide=0.56 keys=KeyDKeyW
+t=8.58 s=2994.2 d=-0.89 v=10.6 g=1 rpm=5958 load=0.25 thr=0.25 st=0.16 beta=-1 slide=0.51 keys=KeyD
+t=8.62 s=2994.5 d=-0.89 v=10.6 g=1 rpm=6232 load=0.44 thr=0.44 st=0.21 beta=-1 slide=0.00 keys=KeyDKeyW
+t=8.65 s=2994.9 d=-0.88 v=10.7 g=1 rpm=5929 load=0.28 thr=0.28 st=0.02 beta=-1 slide=0.00 keys=
+t=8.68 s=2995.2 d=-0.87 v=10.7 g=1 rpm=5510 load=0.47 thr=0.47 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
+t=8.72 s=2995.6 d=-0.87 v=10.6 g=1 rpm=5185 load=0.29 thr=0.29 st=0.12 beta=-1 slide=0.00 keys=KeyD
+t=8.75 s=2995.9 d=-0.86 v=10.6 g=1 rpm=4971 load=0.48 thr=0.48 st=0.16 beta=-0 slide=0.00 keys=KeyDKeyW
+t=8.78 s=2996.3 d=-0.86 v=10.6 g=1 rpm=4842 load=0.30 thr=0.30 st=0.21 beta=-0 slide=0.00 keys=KeyD
+t=8.82 s=2996.6 d=-0.86 v=10.7 g=1 rpm=4778 load=0.48 thr=0.48 st=0.26 beta=-0 slide=0.00 keys=KeyDKeyW
+t=8.85 s=2997.0 d=-0.85 v=10.7 g=1 rpm=4781 load=0.30 thr=0.30 st=0.08 beta=-1 slide=0.00 keys=
+t=8.88 s=2997.3 d=-0.86 v=10.7 g=1 rpm=4763 load=0.48 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
+t=8.92 s=2997.7 d=-0.86 v=10.7 g=1 rpm=4744 load=0.30 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
+t=8.95 s=2998.0 d=-0.87 v=10.7 g=1 rpm=4724 load=0.48 thr=0.48 st=0.16 beta=-1 slide=0.00 keys=KeyDKeyW
+t=8.98 s=2998.4 d=-0.88 v=10.7 g=1 rpm=4703 load=0.30 thr=0.30 st=0.21 beta=-1 slide=0.00 keys=KeyD
+t=9.02 s=2998.7 d=-0.89 v=10.7 g=1 rpm=4682 load=0.19 thr=0.19 st=0.26 beta=-1 slide=0.00 keys=KeyD
+t=9.05 s=2999.0 d=-0.89 v=10.7 g=1 rpm=4662 load=0.40 thr=0.40 st=0.32 beta=-1 slide=0.00 keys=KeyDKeyW
+t=9.08 s=2999.4 d=-0.91 v=10.7 g=1 rpm=4706 load=0.25 thr=0.25 st=0.14 beta=-1 slide=0.00 keys=
+t=9.12 s=2999.8 d=-0.92 v=10.7 g=1 rpm=4771 load=0.44 thr=0.44 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
+t=9.15 s=3000.1 d=-0.94 v=10.7 g=1 rpm=4860 load=0.28 thr=0.28 st=0.12 beta=-1 slide=0.00 keys=KeyD
+t=9.18 s=3000.4 d=-0.96 v=10.7 g=1 rpm=4829 load=0.47 thr=0.47 st=0.16 beta=-1 slide=0.00 keys=KeyDKeyW
+t=9.22 s=3000.8 d=-0.97 v=10.7 g=1 rpm=4784 load=0.29 thr=0.29 st=0.21 beta=-1 slide=0.00 keys=KeyD
+t=9.25 s=3001.1 d=-0.99 v=10.7 g=1 rpm=4751 load=0.48 thr=0.48 st=0.26 beta=-1 slide=0.00 keys=KeyDKeyW
+t=9.28 s=3001.5 d=-1.01 v=10.7 g=1 rpm=4734 load=0.30 thr=0.30 st=0.32 beta=-1 slide=0.00 keys=KeyD
+t=9.32 s=3001.8 d=-1.03 v=10.7 g=1 rpm=4726 load=0.48 thr=0.48 st=0.14 beta=-1 slide=0.00 keys=KeyW
+t=9.35 s=3002.2 d=-1.05 v=10.8 g=1 rpm=4721 load=0.30 thr=0.30 st=0.09 beta=-1 slide=0.00 keys=KeyD
+t=9.38 s=3002.5 d=-1.08 v=10.8 g=1 rpm=4715 load=0.19 thr=0.19 st=0.12 beta=-1 slide=0.00 keys=KeyD
+t=9.42 s=3002.9 d=-1.10 v=10.7 g=1 rpm=4703 load=0.40 thr=0.40 st=0.16 beta=-1 slide=0.00 keys=KeyDKeyW
+t=9.45 s=3003.2 d=-1.13 v=10.7 g=1 rpm=4687 load=0.25 thr=0.25 st=0.21 beta=-1 slide=0.00 keys=KeyD
+t=9.48 s=3003.6 d=-1.16 v=10.7 g=1 rpm=4671 load=0.44 thr=0.44 st=0.26 beta=-0 slide=0.00 keys=KeyDKeyW
+t=9.52 s=3003.9 d=-1.18 v=10.7 g=1 rpm=4834 load=0.28 thr=0.28 st=0.32 beta=-0 slide=0.10 keys=KeyD
+t=9.55 s=3004.2 d=-1.21 v=10.7 g=1 rpm=5303 load=0.47 thr=0.47 st=0.39 beta=-1 slide=0.86 keys=KeyDKeyW
+t=9.58 s=3004.6 d=-1.25 v=10.7 g=1 rpm=6091 load=0.29 thr=0.29 st=0.21 beta=-1 slide=0.56 keys=
+t=9.62 s=3004.9 d=-1.28 v=10.7 g=1 rpm=6524 load=0.48 thr=0.48 st=0.09 beta=-1 slide=0.00 keys=KeyDKeyW
+t=9.65 s=3005.2 d=-1.31 v=10.7 g=1 rpm=6395 load=0.30 thr=0.30 st=0.12 beta=-1 slide=0.00 keys=KeyD
+t=9.68 s=3005.6 d=-1.35 v=10.6 g=1 rpm=5887 load=0.19 thr=0.19 st=0.16 beta=-1 slide=0.00 keys=KeyD
+t=9.72 s=3006.0 d=-1.38 v=10.6 g=1 rpm=5433 load=0.40 thr=0.40 st=0.21 beta=-1 slide=0.00 keys=KeyDKeyW
+t=9.75 s=3006.3 d=-1.42 v=10.6 g=1 rpm=5112 load=0.25 thr=0.25 st=0.26 beta=-1 slide=0.00 keys=KeyD
+t=9.78 s=3006.6 d=-1.45 v=10.6 g=1 rpm=4901 load=0.44 thr=0.44 st=0.32 beta=-1 slide=0.00 keys=KeyDKeyW
+t=9.82 s=3007.0 d=-1.49 v=10.6 g=1 rpm=4887 load=0.28 thr=0.28 st=0.39 beta=-1 slide=0.11 keys=KeyD
+t=9.85 s=3007.3 d=-1.53 v=10.6 g=1 rpm=5076 load=0.47 thr=0.47 st=0.21 beta=-1 slide=0.00 keys=KeyW
+t=9.88 s=3007.6 d=-1.56 v=10.6 g=1 rpm=5111 load=0.29 thr=0.29 st=0.09 beta=-1 slide=0.00 keys=KeyD
+t=9.92 s=3008.0 d=-1.60 v=10.6 g=1 rpm=4984 load=0.48 thr=0.48 st=0.12 beta=-1 slide=0.00 keys=KeyDKeyW
+t=9.95 s=3008.3 d=-1.65 v=10.6 g=1 rpm=4866 load=0.30 thr=0.30 st=0.16 beta=-2 slide=0.00 keys=KeyD
+t=9.98 s=3008.6 d=-1.69 v=10.6 g=1 rpm=4785 load=0.48 thr=0.48 st=0.21 beta=-2 slide=0.00 keys=KeyDKeyW
+t=10.02 s=3009.0 d=-1.74 v=10.6 g=1 rpm=4789 load=0.30 thr=0.30 st=0.26 beta=-2 slide=0.00 keys=KeyD
+t=10.05 s=3009.3 d=-1.78 v=10.6 g=1 rpm=4763 load=0.48 thr=0.48 st=0.32 beta=-2 slide=0.00 keys=KeyDKeyW
+t=10.08 s=3009.6 d=-1.83 v=10.6 g=1 rpm=4730 load=0.30 thr=0.30 st=0.39 beta=-2 slide=0.00 keys=KeyD
+t=10.12 s=3010.0 d=-1.88 v=10.6 g=1 rpm=4701 load=0.48 thr=0.48 st=0.21 beta=-2 slide=0.00 keys=KeyW
+t=10.15 s=3010.3 d=-1.92 v=10.6 g=1 rpm=4678 load=0.30 thr=0.30 st=0.09 beta=-2 slide=0.00 keys=KeyD
+t=10.18 s=3010.6 d=-1.97 v=10.6 g=1 rpm=4661 load=0.48 thr=0.48 st=0.12 beta=-2 slide=0.00 keys=KeyDKeyW
+t=10.22 s=3011.0 d=-2.02 v=10.6 g=1 rpm=4651 load=0.30 thr=0.30 st=0.16 beta=-2 slide=0.00 keys=KeyD
+t=10.25 s=3011.3 d=-2.07 v=10.7 g=1 rpm=4710 load=0.48 thr=0.48 st=0.21 beta=-2 slide=0.24 keys=KeyDKeyW
+t=10.28 s=3011.6 d=-2.12 v=10.7 g=1 rpm=4936 load=0.30 thr=0.30 st=0.26 beta=-2 slide=0.00 keys=KeyD
+t=10.32 s=3012.0 d=-2.17 v=10.7 g=1 rpm=4916 load=0.48 thr=0.48 st=0.32 beta=-2 slide=0.00 keys=KeyDKeyW
+t=10.35 s=3012.3 d=-2.22 v=10.7 g=1 rpm=4836 load=0.30 thr=0.30 st=0.39 beta=-2 slide=0.00 keys=KeyD
+t=10.38 s=3012.6 d=-2.27 v=10.7 g=1 rpm=4771 load=0.48 thr=0.48 st=0.46 beta=-2 slide=0.00 keys=KeyDKeyW
+t=10.42 s=3013.0 d=-2.31 v=10.7 g=1 rpm=4744 load=0.30 thr=0.30 st=0.28 beta=-2 slide=0.00 keys=
+t=10.45 s=3013.3 d=-2.36 v=10.7 g=1 rpm=4716 load=0.48 thr=0.48 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
+t=10.48 s=3013.6 d=-2.41 v=10.7 g=1 rpm=4697 load=0.30 thr=0.30 st=0.12 beta=-2 slide=0.00 keys=KeyD
+t=10.52 s=3014.0 d=-2.46 v=10.7 g=1 rpm=4687 load=0.19 thr=0.19 st=0.16 beta=-2 slide=0.00 keys=KeyD
+t=10.55 s=3014.3 d=-2.51 v=10.7 g=1 rpm=4678 load=0.40 thr=0.40 st=0.21 beta=-2 slide=0.00 keys=KeyDKeyW
+t=10.58 s=3014.6 d=-2.55 v=10.7 g=1 rpm=4671 load=0.25 thr=0.25 st=0.26 beta=-2 slide=0.00 keys=KeyD
+t=10.62 s=3015.0 d=-2.60 v=10.7 g=1 rpm=4666 load=0.45 thr=0.45 st=0.32 beta=-2 slide=0.00 keys=KeyDKeyW
+t=10.65 s=3015.3 d=-2.64 v=10.7 g=1 rpm=4662 load=0.28 thr=0.28 st=0.39 beta=-2 slide=0.00 keys=KeyD
+t=10.68 s=3015.6 d=-2.69 v=10.7 g=1 rpm=4656 load=0.47 thr=0.47 st=0.46 beta=-1 slide=0.00 keys=KeyDKeyW
+t=10.72 s=3016.0 d=-2.73 v=10.7 g=1 rpm=4653 load=0.29 thr=0.29 st=0.28 beta=-1 slide=0.00 keys=
+t=10.75 s=3016.3 d=-2.77 v=10.7 g=1 rpm=4699 load=0.48 thr=0.48 st=0.09 beta=-2 slide=0.23 keys=KeyDKeyW
+t=10.78 s=3016.6 d=-2.81 v=10.7 g=1 rpm=4914 load=0.30 thr=0.30 st=0.12 beta=-2 slide=0.00 keys=KeyD
+t=10.82 s=3017.0 d=-2.85 v=10.7 g=1 rpm=4907 load=0.48 thr=0.48 st=0.16 beta=-2 slide=0.00 keys=KeyDKeyW
+t=10.85 s=3017.3 d=-2.89 v=10.7 g=1 rpm=4846 load=0.30 thr=0.30 st=0.21 beta=-2 slide=0.00 keys=KeyD
+t=10.88 s=3017.6 d=-2.93 v=10.8 g=1 rpm=4794 load=0.48 thr=0.48 st=0.26 beta=-2 slide=0.00 keys=KeyDKeyW
+t=10.92 s=3018.0 d=-2.97 v=10.8 g=1 rpm=4764 load=0.30 thr=0.30 st=0.32 beta=-2 slide=0.00 keys=KeyD
+t=10.95 s=3018.3 d=-3.01 v=10.7 g=1 rpm=4749 load=0.19 thr=0.19 st=0.39 beta=-2 slide=0.00 keys=KeyD
+t=10.98 s=3018.7 d=-3.05 v=10.7 g=1 rpm=4737 load=0.40 thr=0.40 st=0.21 beta=-2 slide=0.00 keys=KeyW
+t=11.02 s=3019.0 d=-3.09 v=10.7 g=1 rpm=4725 load=0.25 thr=0.25 st=0.09 beta=-2 slide=0.00 keys=KeyD
+t=11.05 s=3019.3 d=-3.13 v=10.7 g=1 rpm=4714 load=0.44 thr=0.44 st=0.12 beta=-2 slide=0.00 keys=KeyDKeyW
+t=11.08 s=3019.7 d=-3.16 v=10.7 g=1 rpm=4704 load=0.28 thr=0.28 st=0.16 beta=-2 slide=0.00 keys=KeyD
+t=11.12 s=3020.0 d=-3.19 v=10.7 g=1 rpm=4695 load=0.47 thr=0.47 st=0.21 beta=-2 slide=0.00 keys=KeyDKeyW
+t=11.15 s=3020.3 d=-3.23 v=10.8 g=1 rpm=4686 load=0.29 thr=0.29 st=0.26 beta=-2 slide=0.00 keys=KeyD
+t=11.18 s=3020.7 d=-3.26 v=10.7 g=1 rpm=4674 load=0.18 thr=0.18 st=0.32 beta=-2 slide=0.00 keys=KeyD
+t=11.22 s=3021.0 d=-3.29 v=10.7 g=1 rpm=4656 load=0.39 thr=0.39 st=0.39 beta=-2 slide=0.00 keys=KeyDKeyW
+t=11.25 s=3021.3 d=-3.32 v=10.7 g=1 rpm=4637 load=0.25 thr=0.25 st=0.21 beta=-2 slide=0.00 keys=
+t=11.28 s=3021.7 d=-3.35 v=10.6 g=1 rpm=4839 load=0.44 thr=0.44 st=0.09 beta=-2 slide=0.29 keys=KeyDKeyW
+t=11.32 s=3022.0 d=-3.37 v=10.7 g=1 rpm=5156 load=0.28 thr=0.28 st=0.12 beta=-2 slide=0.00 keys=KeyD
+t=11.35 s=3022.4 d=-3.40 v=10.7 g=1 rpm=5403 load=0.46 thr=0.46 st=0.16 beta=-2 slide=0.24 keys=KeyDKeyW
+t=11.38 s=3022.7 d=-3.42 v=10.7 g=1 rpm=5534 load=0.29 thr=0.29 st=0.21 beta=-2 slide=0.00 keys=KeyD
+t=11.42 s=3023.0 d=-3.44 v=10.7 g=1 rpm=5335 load=0.48 thr=0.48 st=0.26 beta=-2 slide=0.00 keys=KeyDKeyW
+t=11.45 s=3023.4 d=-3.47 v=10.7 g=1 rpm=5121 load=0.30 thr=0.30 st=0.32 beta=-2 slide=0.00 keys=KeyD
+t=11.48 s=3023.7 d=-3.49 v=10.7 g=1 rpm=4961 load=0.48 thr=0.48 st=0.39 beta=-2 slide=0.00 keys=KeyDKeyW
+t=11.52 s=3024.0 d=-3.50 v=10.7 g=1 rpm=4851 load=0.30 thr=0.30 st=0.21 beta=-2 slide=0.00 keys=
+t=11.55 s=3024.4 d=-3.52 v=10.7 g=1 rpm=4777 load=0.48 thr=0.48 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
+t=11.58 s=3024.8 d=-3.53 v=10.7 g=1 rpm=4729 load=0.30 thr=0.30 st=0.12 beta=-2 slide=0.00 keys=KeyD
+t=11.62 s=3025.1 d=-3.55 v=10.7 g=1 rpm=4699 load=0.19 thr=0.19 st=0.16 beta=-2 slide=0.00 keys=KeyD
+t=11.65 s=3025.4 d=-3.56 v=10.7 g=1 rpm=4679 load=0.40 thr=0.40 st=0.21 beta=-3 slide=0.00 keys=KeyDKeyW
+t=11.68 s=3025.8 d=-3.57 v=10.7 g=1 rpm=4668 load=0.25 thr=0.25 st=0.26 beta=-2 slide=0.00 keys=KeyD
+t=11.72 s=3026.1 d=-3.58 v=10.7 g=1 rpm=4665 load=0.44 thr=0.44 st=0.32 beta=-2 slide=0.00 keys=KeyDKeyW
+t=11.75 s=3026.5 d=-3.59 v=10.7 g=1 rpm=4667 load=0.28 thr=0.28 st=0.14 beta=-2 slide=0.00 keys=
+t=11.78 s=3026.8 d=-3.59 v=10.7 g=1 rpm=4669 load=0.47 thr=0.47 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
+t=11.82 s=3027.1 d=-3.60 v=10.7 g=1 rpm=4673 load=0.29 thr=0.29 st=0.12 beta=-2 slide=0.00 keys=KeyD
+t=11.85 s=3027.5 d=-3.60 v=10.7 g=1 rpm=4686 load=0.48 thr=0.48 st=0.16 beta=-2 slide=0.00 keys=KeyDKeyW
+t=11.88 s=3027.8 d=-3.60 v=10.8 g=1 rpm=4775 load=0.30 thr=0.30 st=0.21 beta=-2 slide=0.00 keys=KeyD
+t=11.92 s=3028.2 d=-3.59 v=10.8 g=1 rpm=4792 load=0.48 thr=0.48 st=0.26 beta=-2 slide=0.00 keys=KeyDKeyW
+t=11.95 s=3028.5 d=-3.59 v=10.8 g=1 rpm=4799 load=0.30 thr=0.30 st=0.32 beta=-2 slide=0.00 keys=KeyD
+t=11.98 s=3028.9 d=-3.58 v=10.8 g=2 rpm=4779 load=0.03 thr=0.19 st=0.14 beta=-2 slide=0.00 keys=
+t=12.02 s=3029.2 d=-3.58 v=10.7 g=2 rpm=3847 load=0.06 thr=0.40 st=0.09 beta=-2 slide=0.00 keys=KeyDKeyW
+t=12.05 s=3029.6 d=-3.57 v=10.6 g=2 rpm=3324 load=0.04 thr=0.25 st=0.12 beta=-2 slide=0.00 keys=KeyD
+t=12.08 s=3029.9 d=-3.56 v=10.6 g=2 rpm=3026 load=0.07 thr=0.44 st=0.16 beta=-2 slide=0.00 keys=KeyDKeyW
+t=12.12 s=3030.2 d=-3.55 v=10.5 g=2 rpm=2855 load=0.04 thr=0.28 st=0.21 beta=-2 slide=0.00 keys=KeyD
+t=12.15 s=3030.6 d=-3.54 v=10.5 g=2 rpm=2755 load=0.07 thr=0.47 st=0.26 beta=-2 slide=0.00 keys=KeyDKeyW
+t=12.18 s=3030.9 d=-3.52 v=10.4 g=2 rpm=2696 load=0.09 thr=0.60 st=0.08 beta=-2 slide=0.00 keys=KeyW
+t=12.22 s=3031.3 d=-3.51 v=10.3 g=2 rpm=2661 load=0.11 thr=0.71 st=0.09 beta=-2 slide=0.00 keys=KeyWKeyD
+t=12.25 s=3031.6 d=-3.50 v=10.3 g=2 rpm=2945 load=0.78 thr=0.78 st=0.12 beta=-3 slide=0.56 keys=KeyWKeyD
+t=12.28 s=3031.9 d=-3.48 v=10.4 g=2 rpm=3499 load=0.84 thr=0.84 st=0.16 beta=-3 slide=0.05 keys=KeyWKeyD
+t=12.32 s=3032.3 d=-3.46 v=10.4 g=2 rpm=3541 load=0.88 thr=0.88 st=0.21 beta=-3 slide=0.00 keys=KeyWKeyD
+t=12.35 s=3032.6 d=-3.44 v=10.5 g=2 rpm=3313 load=0.91 thr=0.91 st=0.02 beta=-3 slide=0.00 keys=KeyW
+t=12.38 s=3033.0 d=-3.42 v=10.6 g=2 rpm=3082 load=0.93 thr=0.93 st=0.09 beta=-3 slide=0.00 keys=KeyWKeyD
+t=12.42 s=3033.3 d=-3.39 v=10.6 g=2 rpm=2914 load=0.95 thr=0.95 st=0.12 beta=-2 slide=0.00 keys=KeyWKeyD
+t=12.45 s=3033.6 d=-3.37 v=10.7 g=2 rpm=2807 load=0.96 thr=0.96 st=0.16 beta=-2 slide=0.00 keys=KeyWKeyD
+t=12.48 s=3034.0 d=-3.33 v=10.7 g=2 rpm=2744 load=0.97 thr=0.97 st=0.00 beta=-2 slide=0.00 keys=KeyW
+t=12.52 s=3034.3 d=-3.30 v=10.8 g=2 rpm=2749 load=0.98 thr=0.98 st=0.09 beta=-2 slide=0.56 keys=KeyWKeyD
+t=12.55 s=3034.7 d=-3.27 v=10.8 g=2 rpm=3233 load=0.99 thr=0.99 st=0.12 beta=-2 slide=0.56 keys=KeyWKeyD
+t=12.58 s=3035.0 d=-3.23 v=10.8 g=2 rpm=3841 load=0.99 thr=0.99 st=0.16 beta=-2 slide=0.56 keys=KeyWKeyD
+t=12.62 s=3035.4 d=-3.20 v=10.9 g=2 rpm=4166 load=0.99 thr=0.99 st=0.00 beta=-2 slide=0.10 keys=KeyW
+t=12.65 s=3035.8 d=-3.16 v=11.0 g=2 rpm=4083 load=0.99 thr=0.99 st=0.09 beta=-2 slide=0.11 keys=KeyWKeyD
+t=12.68 s=3036.1 d=-3.12 v=11.0 g=2 rpm=3865 load=1.00 thr=1.00 st=0.12 beta=-2 slide=0.00 keys=KeyWKeyD
+t=12.72 s=3036.5 d=-3.08 v=11.1 g=2 rpm=3606 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=12.75 s=3036.8 d=-3.04 v=11.2 g=2 rpm=3361 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
+t=12.78 s=3037.2 d=-2.99 v=11.3 g=2 rpm=3164 load=1.00 thr=1.00 st=0.12 beta=-1 slide=0.00 keys=KeyWKeyD
+t=12.82 s=3037.6 d=-2.94 v=11.3 g=2 rpm=3036 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=12.85 s=3038.0 d=-2.90 v=11.4 g=2 rpm=2963 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
+t=12.88 s=3038.3 d=-2.85 v=11.5 g=2 rpm=2932 load=1.00 thr=1.00 st=0.12 beta=-1 slide=0.00 keys=KeyWKeyD
+t=12.92 s=3038.7 d=-2.80 v=11.6 g=2 rpm=2918 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=12.95 s=3039.1 d=-2.75 v=11.7 g=2 rpm=2925 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
+t=12.98 s=3039.5 d=-2.69 v=11.7 g=2 rpm=3115 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.47 keys=KeyW
+t=13.02 s=3039.8 d=-2.64 v=11.8 g=2 rpm=3425 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
+t=13.05 s=3040.2 d=-2.59 v=11.9 g=2 rpm=3465 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.42 keys=KeyW
+t=13.08 s=3040.6 d=-2.53 v=11.9 g=2 rpm=3774 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.56 keys=KeyWKeyD
+t=13.12 s=3041.0 d=-2.48 v=11.9 g=2 rpm=4267 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
+t=13.15 s=3041.4 d=-2.42 v=12.0 g=2 rpm=4436 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
+t=13.18 s=3041.8 d=-2.36 v=12.1 g=2 rpm=4176 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=13.22 s=3042.2 d=-2.30 v=12.2 g=2 rpm=3832 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
+t=13.25 s=3042.6 d=-2.24 v=12.2 g=2 rpm=3777 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
+t=13.28 s=3043.0 d=-2.18 v=12.3 g=2 rpm=4161 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.47 keys=KeyWKeyD
+t=13.32 s=3043.4 d=-2.12 v=12.4 g=2 rpm=4251 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=13.35 s=3043.8 d=-2.05 v=12.5 g=2 rpm=3975 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
+t=13.38 s=3044.2 d=-1.99 v=12.5 g=2 rpm=3680 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=13.42 s=3044.6 d=-1.93 v=12.6 g=2 rpm=3600 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.56 keys=KeyWKeyD
+t=13.45 s=3045.0 d=-1.87 v=12.6 g=2 rpm=4053 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
+t=13.48 s=3045.4 d=-1.82 v=12.7 g=2 rpm=4480 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.04 keys=KeyWKeyD
+t=13.52 s=3045.8 d=-1.76 v=12.7 g=2 rpm=4598 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
+t=13.55 s=3046.2 d=-1.71 v=12.8 g=2 rpm=4809 load=1.00 thr=1.00 st=0.09 beta=-0 slide=0.56 keys=KeyWKeyD
+t=13.58 s=3046.6 d=-1.65 v=12.8 g=2 rpm=5050 load=1.00 thr=1.00 st=0.00 beta=-0 slide=0.56 keys=KeyW
+t=13.62 s=3047.0 d=-1.60 v=12.9 g=2 rpm=5048 load=1.00 thr=1.00 st=0.09 beta=-0 slide=0.00 keys=KeyWKeyD
+t=13.65 s=3047.5 d=-1.54 v=12.9 g=2 rpm=4844 load=1.00 thr=1.00 st=0.00 beta=-0 slide=0.56 keys=KeyW
+t=13.68 s=3047.9 d=-1.49 v=13.0 g=2 rpm=4978 load=1.00 thr=1.00 st=0.09 beta=-0 slide=0.23 keys=KeyWKeyD
+t=13.72 s=3048.3 d=-1.44 v=13.1 g=2 rpm=4770 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=13.75 s=3048.8 d=-1.39 v=13.2 g=2 rpm=4312 load=1.00 thr=1.00 st=0.09 beta=0 slide=0.00 keys=KeyWKeyD
+t=13.78 s=3049.2 d=-1.34 v=13.3 g=2 rpm=3948 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=13.82 s=3049.6 d=-1.29 v=13.3 g=2 rpm=3735 load=1.00 thr=1.00 st=0.09 beta=0 slide=0.00 keys=KeyWKeyD
+t=13.85 s=3050.0 d=-1.24 v=13.4 g=2 rpm=3606 load=1.00 thr=1.00 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=13.88 s=3050.5 d=-1.20 v=13.5 g=2 rpm=3542 load=1.00 thr=1.00 st=0.09 beta=-0 slide=0.00 keys=KeyWKeyD
+t=13.92 s=3050.9 d=-1.15 v=13.6 g=2 rpm=3499 load=1.00 thr=1.00 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=13.95 s=3051.4 d=-1.11 v=13.7 g=2 rpm=3475 load=1.00 thr=1.00 st=0.09 beta=-0 slide=0.00 keys=KeyWKeyD
+t=13.98 s=3051.8 d=-1.07 v=13.8 g=2 rpm=3465 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=14.02 s=3052.3 d=-1.04 v=13.8 g=2 rpm=3465 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
+t=14.05 s=3052.7 d=-1.01 v=13.9 g=2 rpm=3698 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
+t=14.08 s=3053.2 d=-0.98 v=13.9 g=2 rpm=4326 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.49 keys=KeyWKeyD
+t=14.12 s=3053.7 d=-0.95 v=14.0 g=2 rpm=4523 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=14.15 s=3054.1 d=-0.92 v=14.1 g=2 rpm=4283 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.00 keys=KeyWKeyD
+t=14.18 s=3054.6 d=-0.89 v=14.2 g=2 rpm=4070 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=14.22 s=3055.1 d=-0.86 v=14.3 g=2 rpm=4228 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.56 keys=KeyWKeyD
+t=14.25 s=3055.5 d=-0.84 v=14.3 g=2 rpm=4668 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=14.28 s=3056.0 d=-0.81 v=14.4 g=2 rpm=4666 load=1.00 thr=1.00 st=0.09 beta=-1 slide=0.49 keys=KeyWKeyD
+t=14.32 s=3056.5 d=-0.79 v=14.4 g=2 rpm=4705 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.04 keys=KeyW
+t=14.35 s=3057.0 d=-0.77 v=14.5 g=2 rpm=4559 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=14.38 s=3057.4 d=-0.74 v=14.6 g=2 rpm=4285 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=14.42 s=3057.9 d=-0.72 v=14.7 g=2 rpm=4065 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=14.45 s=3058.4 d=-0.70 v=14.8 g=2 rpm=3923 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=14.48 s=3058.9 d=-0.67 v=14.9 g=2 rpm=3840 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=14.52 s=3059.4 d=-0.65 v=15.0 g=2 rpm=3870 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=14.55 s=3059.9 d=-0.63 v=15.0 g=2 rpm=4125 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.56 keys=KeyW
+t=14.58 s=3060.4 d=-0.61 v=15.1 g=2 rpm=4667 load=1.00 thr=1.00 st=0.00 beta=-1 slide=0.46 keys=KeyW
+t=14.62 s=3060.9 d=-0.59 v=15.1 g=2 rpm=4841 load=0.63 thr=0.63 st=0.00 beta=-1 slide=0.00 keys=
+t=14.65 s=3061.4 d=-0.57 v=15.2 g=2 rpm=4610 load=0.39 thr=0.39 st=0.00 beta=-1 slide=0.01 keys=
+t=14.68 s=3061.9 d=-0.56 v=15.1 g=2 rpm=4390 load=0.25 thr=0.25 st=0.00 beta=-1 slide=0.00 keys=
+t=14.72 s=3062.4 d=-0.54 v=15.1 g=2 rpm=4181 load=0.44 thr=0.44 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=14.75 s=3062.9 d=-0.52 v=15.1 g=2 rpm=4029 load=0.28 thr=0.28 st=0.00 beta=-0 slide=0.00 keys=
+t=14.78 s=3063.4 d=-0.51 v=15.0 g=2 rpm=3932 load=0.17 thr=0.17 st=0.00 beta=-0 slide=0.00 keys=
+t=14.82 s=3063.9 d=-0.50 v=15.0 g=2 rpm=3871 load=0.39 thr=0.39 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=14.85 s=3064.4 d=-0.48 v=15.0 g=2 rpm=3832 load=0.24 thr=0.24 st=0.00 beta=-0 slide=0.00 keys=
+t=14.88 s=3064.9 d=-0.47 v=14.9 g=2 rpm=3806 load=0.44 thr=0.44 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=14.92 s=3065.4 d=-0.46 v=15.0 g=2 rpm=3788 load=0.58 thr=0.58 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=14.95 s=3065.9 d=-0.45 v=15.0 g=2 rpm=3799 load=0.69 thr=0.69 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=14.98 s=3066.4 d=-0.44 v=15.0 g=2 rpm=3815 load=0.77 thr=0.77 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=15.02 s=3066.9 d=-0.43 v=15.1 g=2 rpm=3811 load=0.48 thr=0.48 st=0.00 beta=-0 slide=0.00 keys=
+t=15.05 s=3067.4 d=-0.42 v=15.1 g=2 rpm=3839 load=0.62 thr=0.62 st=0.00 beta=0 slide=0.56 keys=KeyW
+t=15.08 s=3067.9 d=-0.41 v=15.1 g=2 rpm=4025 load=0.39 thr=0.39 st=0.00 beta=0 slide=0.00 keys=
+t=15.12 s=3068.4 d=-0.40 v=15.1 g=2 rpm=4005 load=0.24 thr=0.24 st=0.00 beta=0 slide=0.00 keys=
+t=15.15 s=3068.9 d=-0.40 v=15.0 g=2 rpm=3942 load=0.44 thr=0.44 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=15.18 s=3069.4 d=-0.39 v=15.0 g=2 rpm=3888 load=0.28 thr=0.28 st=0.00 beta=0 slide=0.00 keys=
+t=15.22 s=3069.9 d=-0.38 v=15.0 g=2 rpm=3850 load=0.17 thr=0.17 st=0.00 beta=0 slide=0.00 keys=
+t=15.25 s=3070.4 d=-0.38 v=15.0 g=2 rpm=3823 load=0.39 thr=0.39 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=15.28 s=3070.9 d=-0.38 v=15.0 g=2 rpm=3803 load=0.55 thr=0.55 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=15.32 s=3071.4 d=-0.38 v=15.0 g=2 rpm=3834 load=0.66 thr=0.66 st=0.00 beta=-0 slide=0.56 keys=KeyW
+t=15.35 s=3071.9 d=-0.37 v=15.0 g=2 rpm=4332 load=0.75 thr=0.75 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=15.38 s=3072.4 d=-0.37 v=15.1 g=2 rpm=4434 load=0.47 thr=0.47 st=0.00 beta=-0 slide=0.00 keys=
+t=15.42 s=3072.9 d=-0.38 v=15.0 g=2 rpm=4266 load=0.30 thr=0.30 st=0.00 beta=-0 slide=0.19 keys=
+t=15.45 s=3073.4 d=-0.38 v=15.0 g=2 rpm=4496 load=0.48 thr=0.48 st=0.00 beta=-0 slide=0.56 keys=KeyW
+t=15.48 s=3073.9 d=-0.38 v=15.0 g=2 rpm=4909 load=0.61 thr=0.61 st=0.00 beta=-0 slide=0.07 keys=KeyW
+t=15.52 s=3074.4 d=-0.38 v=15.0 g=2 rpm=4835 load=0.71 thr=0.71 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=15.55 s=3074.9 d=-0.39 v=15.0 g=2 rpm=4537 load=0.45 thr=0.45 st=0.00 beta=-0 slide=0.00 keys=
+t=15.58 s=3075.4 d=-0.39 v=15.0 g=2 rpm=4268 load=0.28 thr=0.28 st=0.00 beta=-0 slide=0.00 keys=
+t=15.62 s=3075.9 d=-0.39 v=15.0 g=2 rpm=4074 load=0.47 thr=0.47 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=15.65 s=3076.4 d=-0.39 v=15.0 g=2 rpm=3945 load=0.61 thr=0.61 st=0.00 beta=0 slide=0.08 keys=KeyW
+t=15.68 s=3076.9 d=-0.39 v=15.0 g=2 rpm=4237 load=0.71 thr=0.71 st=0.00 beta=0 slide=0.56 keys=KeyW
+t=15.72 s=3077.4 d=-0.39 v=15.0 g=2 rpm=4551 load=0.78 thr=0.78 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=15.75 s=3077.9 d=-0.39 v=15.1 g=2 rpm=4469 load=0.49 thr=0.49 st=0.00 beta=0 slide=0.00 keys=
+t=15.78 s=3078.4 d=-0.39 v=15.1 g=2 rpm=4308 load=0.31 thr=0.31 st=0.00 beta=0 slide=0.00 keys=
+t=15.82 s=3078.9 d=-0.39 v=15.1 g=2 rpm=4134 load=0.49 thr=0.49 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=15.85 s=3079.4 d=-0.39 v=15.0 g=2 rpm=4006 load=0.31 thr=0.31 st=0.00 beta=-0 slide=0.00 keys=
+t=15.88 s=3079.9 d=-0.39 v=15.0 g=2 rpm=3919 load=0.19 thr=0.19 st=0.00 beta=-0 slide=0.00 keys=
+t=15.92 s=3080.4 d=-0.39 v=15.0 g=2 rpm=3857 load=0.40 thr=0.40 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=15.95 s=3080.9 d=-0.39 v=15.0 g=2 rpm=3811 load=0.56 thr=0.56 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=15.98 s=3081.4 d=-0.39 v=15.0 g=2 rpm=3783 load=0.67 thr=0.67 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=16.02 s=3081.9 d=-0.40 v=15.0 g=2 rpm=3834 load=0.42 thr=0.42 st=0.00 beta=-1 slide=0.56 keys=
+t=16.05 s=3082.4 d=-0.40 v=15.0 g=2 rpm=4376 load=0.26 thr=0.26 st=0.00 beta=-1 slide=0.56 keys=
+t=16.08 s=3082.9 d=-0.40 v=15.0 g=2 rpm=4619 load=0.45 thr=0.45 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=16.12 s=3083.4 d=-0.40 v=15.0 g=2 rpm=4437 load=0.60 thr=0.60 st=0.00 beta=-1 slide=0.00 keys=KeyW
+t=16.15 s=3083.9 d=-0.40 v=15.0 g=2 rpm=4216 load=0.37 thr=0.37 st=0.00 beta=-0 slide=0.00 keys=
+t=16.18 s=3084.4 d=-0.39 v=15.0 g=2 rpm=4050 load=0.54 thr=0.54 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=16.22 s=3084.9 d=-0.39 v=15.0 g=2 rpm=3940 load=0.66 thr=0.66 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=16.25 s=3085.4 d=-0.38 v=15.0 g=2 rpm=3927 load=0.41 thr=0.41 st=0.00 beta=-0 slide=0.00 keys=
+t=16.28 s=3085.9 d=-0.38 v=15.0 g=2 rpm=3913 load=0.56 thr=0.56 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=16.32 s=3086.4 d=-0.37 v=15.0 g=2 rpm=3874 load=0.35 thr=0.35 st=0.00 beta=-0 slide=0.00 keys=
+t=16.35 s=3086.9 d=-0.36 v=15.0 g=2 rpm=3944 load=0.52 thr=0.52 st=0.00 beta=-0 slide=0.56 keys=KeyW
+t=16.38 s=3087.4 d=-0.35 v=15.0 g=2 rpm=4345 load=0.33 thr=0.33 st=0.00 beta=-0 slide=0.00 keys=
+t=16.42 s=3087.9 d=-0.35 v=15.0 g=2 rpm=4299 load=0.50 thr=0.50 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=16.45 s=3088.4 d=-0.34 v=15.0 g=2 rpm=4177 load=0.63 thr=0.63 st=0.00 beta=-0 slide=0.56 keys=KeyW
+t=16.48 s=3088.9 d=-0.32 v=15.0 g=2 rpm=4541 load=0.40 thr=0.40 st=-0.09 beta=-0 slide=0.00 keys=KeyA
+t=16.52 s=3089.4 d=-0.31 v=15.0 g=2 rpm=4530 load=0.55 thr=0.55 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=16.55 s=3089.9 d=-0.30 v=15.0 g=2 rpm=4312 load=0.35 thr=0.35 st=-0.09 beta=-0 slide=0.00 keys=KeyA
+t=16.58 s=3090.4 d=-0.28 v=15.0 g=2 rpm=4115 load=0.22 thr=0.22 st=0.00 beta=-0 slide=0.00 keys=
+t=16.62 s=3090.9 d=-0.27 v=15.0 g=2 rpm=4038 load=0.42 thr=0.42 st=-0.09 beta=-0 slide=0.56 keys=KeyAKeyW
+t=16.65 s=3091.4 d=-0.25 v=15.0 g=2 rpm=4187 load=0.57 thr=0.57 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=16.68 s=3091.9 d=-0.24 v=15.0 g=2 rpm=4121 load=0.68 thr=0.68 st=-0.09 beta=-0 slide=0.00 keys=KeyWKeyA
+t=16.72 s=3092.4 d=-0.22 v=15.0 g=2 rpm=4017 load=0.43 thr=0.43 st=0.00 beta=-0 slide=0.00 keys=
+t=16.75 s=3092.9 d=-0.20 v=15.0 g=2 rpm=3943 load=0.27 thr=0.27 st=-0.09 beta=-0 slide=0.00 keys=KeyA
+t=16.78 s=3093.4 d=-0.19 v=15.0 g=2 rpm=3887 load=0.46 thr=0.46 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=16.82 s=3093.9 d=-0.17 v=15.0 g=2 rpm=3843 load=0.29 thr=0.29 st=-0.09 beta=-0 slide=0.00 keys=KeyA
+t=16.85 s=3094.4 d=-0.15 v=15.0 g=2 rpm=3808 load=0.47 thr=0.47 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=16.88 s=3094.9 d=-0.13 v=15.0 g=2 rpm=3784 load=0.61 thr=0.61 st=-0.09 beta=-0 slide=0.05 keys=KeyWKeyA
+t=16.92 s=3095.4 d=-0.11 v=15.0 g=2 rpm=4140 load=0.71 thr=0.71 st=0.00 beta=-0 slide=0.90 keys=KeyW
+t=16.95 s=3095.9 d=-0.09 v=15.0 g=2 rpm=4930 load=0.79 thr=0.79 st=-0.09 beta=-0 slide=0.56 keys=KeyWKeyA
+t=16.98 s=3096.4 d=-0.07 v=15.1 g=2 rpm=5253 load=0.84 thr=0.84 st=0.00 beta=-0 slide=0.00 keys=KeyW
+t=17.02 s=3096.9 d=-0.04 v=15.1 g=2 rpm=4939 load=0.53 thr=0.53 st=-0.09 beta=0 slide=0.00 keys=KeyA
+t=17.05 s=3097.4 d=-0.01 v=15.1 g=2 rpm=4551 load=0.65 thr=0.65 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=17.08 s=3097.9 d=0.01 v=15.1 g=2 rpm=4260 load=0.41 thr=0.41 st=-0.09 beta=0 slide=0.00 keys=KeyA
+t=17.12 s=3098.4 d=0.04 v=15.1 g=2 rpm=4071 load=0.26 thr=0.26 st=0.00 beta=0 slide=0.00 keys=
+t=17.15 s=3099.0 d=0.07 v=15.1 g=2 rpm=4188 load=0.45 thr=0.45 st=-0.09 beta=0 slide=0.00 keys=KeyAKeyW
+t=17.18 s=3099.5 d=0.10 v=15.1 g=2 rpm=4201 load=0.28 thr=0.28 st=-0.12 beta=0 slide=0.00 keys=KeyA
+t=17.22 s=3100.0 d=0.13 v=15.1 g=2 rpm=4099 load=0.18 thr=0.18 st=0.00 beta=0 slide=0.00 keys=
+t=17.25 s=3100.5 d=0.16 v=15.0 g=2 rpm=3999 load=0.11 thr=0.11 st=-0.09 beta=0 slide=0.00 keys=KeyA
+t=17.28 s=3101.0 d=0.20 v=15.0 g=2 rpm=3921 load=0.34 thr=0.34 st=-0.12 beta=0 slide=0.00 keys=KeyAKeyW
+t=17.32 s=3101.5 d=0.23 v=15.0 g=2 rpm=3867 load=0.51 thr=0.51 st=0.00 beta=0 slide=0.00 keys=KeyW
+t=17.35 s=3102.0 d=0.26 v=15.0 g=2 rpm=3830 load=0.64 thr=0.64 st=-0.09 beta=0 slide=0.00 keys=KeyWKeyA
+t=17.38 s=3102.4 d=0.29 v=15.0 g=2 rpm=3805 load=0.40 thr=0.40 st=-0.12 beta=0 slide=0.00 keys=KeyA
+t=17.42 s=3102.9 d=0.33 v=15.0 g=2 rpm=3790 load=0.25 thr=0.25 st=0.00 beta=0 slide=0.00 keys=
+t=17.45 s=3103.4 d=0.36 v=15.0 g=2 rpm=3781 load=0.45 thr=0.45 st=-0.09 beta=0 slide=0.00 keys=KeyAKeyW
+t=17.48 s=3103.9 d=0.39 v=15.0 g=2 rpm=3777 load=0.28 thr=0.28 st=-0.12 beta=0 slide=0.00 keys=KeyA
+t=17.52 s=3104.4 d=0.43 v=15.0 g=2 rpm=3779 load=0.47 thr=0.47 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=17.55 s=3104.9 d=0.46 v=15.0 g=2 rpm=3788 load=0.29 thr=0.29 st=-0.09 beta=0 slide=0.00 keys=KeyA
+t=17.58 s=3105.4 d=0.50 v=15.0 g=2 rpm=3797 load=0.18 thr=0.18 st=-0.12 beta=0 slide=0.00 keys=KeyA
+t=17.62 s=3105.9 d=0.53 v=15.0 g=2 rpm=3799 load=0.39 thr=0.39 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=17.65 s=3106.4 d=0.57 v=15.0 g=2 rpm=3796 load=0.55 thr=0.55 st=-0.09 beta=1 slide=0.00 keys=KeyWKeyA
+t=17.68 s=3106.9 d=0.60 v=15.0 g=2 rpm=3789 load=0.67 thr=0.67 st=-0.12 beta=1 slide=0.00 keys=KeyWKeyA
+t=17.72 s=3107.4 d=0.64 v=15.1 g=2 rpm=3791 load=0.75 thr=0.75 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=17.75 s=3107.9 d=0.67 v=15.1 g=2 rpm=3792 load=0.47 thr=0.47 st=-0.09 beta=1 slide=0.00 keys=KeyA
+t=17.78 s=3108.4 d=0.70 v=15.2 g=2 rpm=3794 load=0.30 thr=0.30 st=-0.12 beta=1 slide=0.00 keys=KeyA
+t=17.82 s=3108.9 d=0.73 v=15.1 g=2 rpm=3794 load=0.19 thr=0.19 st=-0.16 beta=1 slide=0.00 keys=KeyA
+t=17.85 s=3109.4 d=0.76 v=15.1 g=2 rpm=3793 load=0.40 thr=0.40 st=0.00 beta=1 slide=0.00 keys=KeyW
+t=17.88 s=3109.9 d=0.79 v=15.1 g=2 rpm=3792 load=0.25 thr=0.25 st=-0.09 beta=1 slide=0.00 keys=KeyA
+t=17.92 s=3110.5 d=0.82 v=15.1 g=2 rpm=3793 load=0.16 thr=0.16 st=-0.12 beta=1 slide=0.00 keys=KeyA

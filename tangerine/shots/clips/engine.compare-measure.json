@@ -2,76 +2,160 @@
  "stems": "engine = full mix - mix with engine silenced",
  "moments": {
   "v001": {
-   "pull (2nd, full throttle, ~4800-5600 rpm)": {
-    "level_dB": 53.6,
+   "pull: full throttle, 2nd": {
+    "level_dB": 53.5,
     "centroid_Hz": 438,
-    "share_above_1kHz_dB": -11.1
+    "share_above_1kHz_dB": -11.0,
+    "rpm_range": [
+     4958,
+     6840
+    ],
+    "mean_load": 0.99
    },
-   "lifted (closed throttle, ~3300-4000 rpm)": {
-    "level_dB": 39.9,
+   "lift + brake: throttle shut, rear wheels locked, engine at idle": {
+    "level_dB": 40.1,
     "centroid_Hz": 29,
-    "share_above_1kHz_dB": -45.9
+    "share_above_1kHz_dB": -45.2,
+    "rpm_range": [
+     900,
+     919
+    ],
+    "mean_load": 0.0
    },
-   "part throttle through the bend (1st, ~4650 rpm)": {
+   "overrun: throttle shut, 1st, revs held by the wheels": {
+    "level_dB": 44.9,
+    "centroid_Hz": 154,
+    "share_above_1kHz_dB": -19.8,
+    "rpm_range": [
+     3273,
+     4736
+    ],
+    "mean_load": 0.16
+   },
+   "part throttle through the bend, 1st": {
     "level_dB": 47.7,
-    "centroid_Hz": 248,
-    "share_above_1kHz_dB": -14.7
+    "centroid_Hz": 247,
+    "share_above_1kHz_dB": -14.8,
+    "rpm_range": [
+     4637,
+     6524
+    ],
+    "mean_load": 0.36
    },
-   "exit, back on full throttle (2nd, ~2700-3800 rpm)": {
-    "level_dB": 52.3,
+   "exit: back on full throttle, 2nd": {
+    "level_dB": 52.2,
     "centroid_Hz": 302,
-    "share_above_1kHz_dB": -12.9
+    "share_above_1kHz_dB": -12.9,
+    "rpm_range": [
+     2744,
+     5050
+    ],
+    "mean_load": 0.97
    },
-   "load vs lift at ~3800 rpm": {
-    "level_change_dB": 12.4,
-    "centroid_change_Hz": 282,
-    "above_1kHz_share_change_dB": 33.2
+   "same revs (3600-4700 rpm): full throttle vs throttle shut": {
+    "steps": [
+     39,
+     6
+    ],
+    "level_change_dB": 9.1,
+    "centroid_full_vs_shut_Hz": [
+     311,
+     107
+    ],
+    "share_above_1kHz_full_vs_shut_dB": [
+     -12.6,
+     -29.9
+    ]
    }
   },
   "v002": {
-   "pull (2nd, full throttle, ~4800-5600 rpm)": {
+   "pull: full throttle, 2nd": {
     "level_dB": 52.9,
-    "centroid_Hz": 630,
-    "share_above_1kHz_dB": -7.8
+    "centroid_Hz": 536,
+    "share_above_1kHz_dB": -8.9,
+    "rpm_range": [
+     4958,
+     6840
+    ],
+    "mean_load": 0.99
    },
-   "lifted (closed throttle, ~3300-4000 rpm)": {
-    "level_dB": 31.8,
+   "lift + brake: throttle shut, rear wheels locked, engine at idle": {
+    "level_dB": 32.1,
     "centroid_Hz": 217,
-    "share_above_1kHz_dB": -19.0
+    "share_above_1kHz_dB": -19.0,
+    "rpm_range": [
+     900,
+     919
+    ],
+    "mean_load": 0.0
    },
-   "part throttle through the bend (1st, ~4650 rpm)": {
-    "level_dB": 45.4,
-    "centroid_Hz": 377,
-    "share_above_1kHz_dB": -14.6
+   "overrun: throttle shut, 1st, revs held by the wheels": {
+    "level_dB": 41.8,
+    "centroid_Hz": 367,
+    "share_above_1kHz_dB": -14.4,
+    "rpm_range": [
+     3273,
+     4736
+    ],
+    "mean_load": 0.16
    },
-   "exit, back on full throttle (2nd, ~2700-3800 rpm)": {
-    "level_dB": 52.4,
-    "centroid_Hz": 386,
-    "share_above_1kHz_dB": -11.9
+   "part throttle through the bend, 1st": {
+    "level_dB": 45.6,
+    "centroid_Hz": 371,
+    "share_above_1kHz_dB": -14.9,
+    "rpm_range": [
+     4637,
+     6524
+    ],
+    "mean_load": 0.36
    },
-   "load vs lift at ~3800 rpm": {
-    "level_change_dB": 20.9,
-    "centroid_change_Hz": 172,
-    "above_1kHz_share_change_dB": 7.2
+   "exit: back on full throttle, 2nd": {
+    "level_dB": 52.5,
+    "centroid_Hz": 352,
+    "share_above_1kHz_dB": -13.0,
+    "rpm_range": [
+     2744,
+     5050
+    ],
+    "mean_load": 0.97
+   },
+   "same revs (3600-4700 rpm): full throttle vs throttle shut": {
+    "steps": [
+     39,
+     6
+    ],
+    "level_change_dB": 11.9,
+    "centroid_full_vs_shut_Hz": [
+     353,
+     332
+    ],
+    "share_above_1kHz_full_vs_shut_dB": [
+     -12.8,
+     -15.9
+    ]
    }
   }
  },
  "windows_s": {
-  "pull (2nd, full throttle, ~4800-5600 rpm)": [
+  "pull: full throttle, 2nd": [
    0.3,
-   2.0
+   2.05
   ],
-  "lifted (closed throttle, ~3300-4000 rpm)": [
-   2.5,
-   3.5
+  "lift + brake: throttle shut, rear wheels locked, engine at idle": [
+   2.3,
+   3.6
   ],
-  "part throttle through the bend (1st, ~4650 rpm)": [
-   5.6,
+  "overrun: throttle shut, 1st, revs held by the wheels": [
+   3.95,
+   4.4
+  ],
+  "part throttle through the bend, 1st": [
+   5.5,
    9.5
   ],
-  "exit, back on full throttle (2nd, ~2700-3800 rpm)": [
+  "exit: back on full throttle, 2nd": [
    10.4,
-   12.6
+   12.65
   ]
  }
 }

@@ -167,7 +167,7 @@ for (let k = 0; k < 60 * 60; k++) {
   else if (shot) { writeFileSync(path.join(framesDir, String(nShot++).padStart(5, '0') + '.jpg'), Buffer.from(st.img.split(',')[1], 'base64')); }
   if (AUDIO_ONLY && clip0 >= 0) nShot += 1;
   if (st.s.s > 2866 && st.s.s < 3120) { maxBeta = Math.max(maxBeta, Math.abs(st.beta)); maxSlide = Math.max(maxSlide, st.slideV); maxD = Math.max(maxD, Math.abs(st.s.d)); }
-  const line = `t=${((st.frame - pre0) / 60).toFixed(2)} s=${st.s.s.toFixed(1)} d=${st.s.d.toFixed(2)} v=${st.s.speed.toFixed(1)} g=${st.s.gear} thr=${st.s.throttle.toFixed(2)} st=${st.s.inputSteer.toFixed(2)} beta=${(st.beta * 57.3).toFixed(0)} slide=${st.slideV.toFixed(2)} keys=${[...held].join('')}`;
+  const line = `t=${((st.frame - pre0) / 60).toFixed(2)} s=${st.s.s.toFixed(1)} d=${st.s.d.toFixed(2)} v=${st.s.speed.toFixed(1)} g=${st.s.gear} rpm=${Math.round(st.s.rpm)} load=${st.s.load.toFixed(2)} thr=${st.s.throttle.toFixed(2)} st=${st.s.inputSteer.toFixed(2)} beta=${(st.beta * 57.3).toFixed(0)} slide=${st.slideV.toFixed(2)} keys=${[...held].join('')}`;
   trace.push(line);
   if (PROBE && k % 6 === 0) console.log(line);
   if (st.s.s > END_S || st.s.upright < 0.5) break;

@@ -208,7 +208,7 @@ class Flat6Processor extends AudioWorkletProcessor {
       const yb = this.pipeB.run(xb, this.heat, g);
       this.bankDelay[this.bdW] = yb; const ybd = this.bankDelay[(this.bdW - this.bdN + 256) & 255]; this.bdW = (this.bdW + 1) & 255;
       let ex = ya + 0.88 * ybd;
-      ex += 0.7 * this.raspBp.run(this.noise() * env) * (0.5 + n);
+      ex += 0.4 * this.raspBp.run(this.noise() * env) * (0.5 + n);
       ex = this.muffLp2.run(this.muffLp.run(ex));
       ex += 0.45 * this.body.run(ex) + 0.35 * this.bright * this.tin.run(ex);
       ex *= 1.5;
@@ -216,7 +216,7 @@ class Flat6Processor extends AudioWorkletProcessor {
       // intake: plenum moan on load, a gasp when the throttle opens, a thin whistle when shut
       const gasp = Math.max(0, lt - this.loadSlow);
       const inLvl = Math.pow(this.charge, 1.5) * (0.25 + 0.9 * n);
-      let ink = 0.9 * this.inRes.run(intake * inLvl) + this.inNoise.run(this.noise()) * (0.22 * inLvl * (0.4 + intake) + 0.5 * gasp * (0.4 + n));
+      let ink = 0.9 * this.inRes.run(intake * inLvl) + this.inNoise.run(this.noise()) * (0.14 * inLvl * (0.4 + intake) + 0.5 * gasp * (0.4 + n));
       if (this.cut) ink += 0.012 * n * this.whistle.run(this.noise());
 
       // valve train: 12 small closing clicks per cycle, the same at any load

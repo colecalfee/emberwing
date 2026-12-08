@@ -7,30 +7,26 @@
   "v001": {
    "engineTrim": 1,
    "lufs": -12.7,
-   "peak": 0.953,
+   "peak": 0.955,
    "events": [
     [
      2.1,
      "lift"
     ],
     [
-     6.33,
+     5.02,
      "crackle"
     ],
     [
-     6.88,
+     6.08,
      "crackle"
     ],
     [
-     7.07,
+     7.15,
      "crackle"
     ],
     [
-     8.79,
-     "crackle"
-    ],
-    [
-     9.52,
+     7.4,
      "crackle"
     ],
     [
@@ -42,20 +38,16 @@
      "lift"
     ],
     [
-     12.7,
-     "crackle"
-    ],
-    [
-     12.79,
+     12.82,
      "crackle"
     ]
    ],
    "stones": 26
   },
   "v002": {
-   "engineTrim": 1,
-   "lufs": -12.8,
-   "peak": 0.871,
+   "engineTrim": 1.0233,
+   "lufs": -12.7,
+   "peak": 0.839,
    "events": [
     [
      2.1,

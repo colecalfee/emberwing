@@ -9,7 +9,7 @@ export class Flat6 {
     this.out.gain.value = 0;
     this.out.connect(dest);
     this.node = null;
-    this.level = 1.09; // calibrated: the comparison clips match in integrated loudness (EBU R128) at this level
+    this.level = 1.115; // calibrated: the comparison clips match in integrated loudness (EBU R128) at this level
     // its own seed, derived without drawing from the mixer's stream (which the gravel uses)
     const seed = ((a.seed ^ 0x9e3779b9) >>> 0) || 1;
     this.ready = (ctx.audioWorklet ? ctx.audioWorklet.addModule(new URL('./flat6-worklet.js', import.meta.url)) : Promise.reject(new Error('no AudioWorklet')))

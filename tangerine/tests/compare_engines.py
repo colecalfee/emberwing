@@ -22,18 +22,32 @@ def read(p):
         x = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').astype(np.float32) / 32768
     return x.reshape(-1, 2).mean(axis=1), sr
 
-# the moments to listen to, in clip seconds (from the mixer's lift / back-on-gas log and the trace)
+# rpm and load from the driving trace (trace time includes the preroll; clip time = trace - trim)
+TR = []
+for line in open(base + '.trace.txt'):
+    kv = dict(p.split('=', 1) for p in line.split() if '=' in p)
+    TR.append((float(kv['t']) - rep['trimSeconds'], float(kv['rpm']), float(kv['load'])))
+TR = np.array(TR)
 ev = rep['engines'][ids[0]]['events']
 lift1 = next(t for t, k in ev if k == 'lift')
 tipin = next(t for t, k in ev if k == 'tipin')
 lift2 = [t for t, k in ev if k == 'lift'][1]
+# windows picked from the trace (see README): what the engine is doing in each
 moments = {
-    'pull (2nd, full throttle, ~4800-5600 rpm)': (0.3, lift1 - 0.1),
-    'lifted (closed throttle, ~3300-4000 rpm)': (lift1 + 0.4, lift1 + 1.4),
-    'part throttle through the bend (1st, ~4650 rpm)': (lift1 + 3.5, tipin - 0.6),
-    'exit, back on full throttle (2nd, ~2700-3800 rpm)': (tipin + 0.3, lift2 - 0.1),
+    'pull: full throttle, 2nd': (0.3, lift1 - 0.05),
+    'lift + brake: throttle shut, rear wheels locked, engine at idle': (lift1 + 0.2, lift1 + 1.5),
+    'overrun: throttle shut, 1st, revs held by the wheels': (3.95, 4.4),
+    'part throttle through the bend, 1st': (5.5, tipin - 0.6),
+    'exit: back on full throttle, 2nd': (tipin + 0.3, lift2 - 0.05),
 }
-same_revs = (('exit, back on full throttle (2nd, ~2700-3800 rpm)', (tipin + 1.6, lift2 - 0.1)), ('lifted (closed throttle, ~3300-4000 rpm)', (lift1 + 0.4, lift1 + 1.4)))
+def rpm_load(a, b):
+    m = (TR[:, 0] >= a) & (TR[:, 0] <= b)
+    return int(TR[m, 1].min()), int(TR[m, 1].max()), round(float(TR[m, 2].mean()), 2)
+# same revs, different load: every trace step with 3,600-4,700 rpm, split by load
+BAND = (3600, 4700)
+def steps(cond):
+    return [t for t, r, l in TR if BAND[0] <= r <= BAND[1] and cond(l) and t >= 0]
+FULL, SHUT = steps(lambda l: l > 0.95), steps(lambda l: l < 0.05)
 
 N, HOP = 4096, 480
 def stft(x, sr):
@@ -57,10 +71,16 @@ for id_ in ids:
         cen = float((P * f).sum() / P.sum())
         hi = 10 * np.log10(P[f > 1000].sum() / P.sum() + 1e-12)
         return {'level_dB': round(float(lvl), 1), 'centroid_Hz': round(cen), 'share_above_1kHz_dB': round(float(hi), 1)}
-    o = {k: seg(*v) for k, v in moments.items()}
-    a, b = seg(*same_revs[0][1]), seg(*same_revs[1][1])
-    o['load vs lift at ~3800 rpm'] = {'level_change_dB': round(a['level_dB'] - b['level_dB'], 1), 'centroid_change_Hz': a['centroid_Hz'] - b['centroid_Hz'],
-                                      'above_1kHz_share_change_dB': round(a['share_above_1kHz_dB'] - b['share_above_1kHz_dB'], 1)}
+    o = {k: {**seg(*v), 'rpm_range': rpm_load(*v)[:2], 'mean_load': rpm_load(*v)[2]} for k, v in moments.items()}
+    def pick(ts):
+        m = np.zeros(len(t), bool)
+        for x in ts: m |= np.abs(t - x) <= 1 / 60
+        P = (S[m] ** 2).mean(axis=0)
+        return 10 * np.log10(P.sum() + 1e-12), float((P * f).sum() / P.sum()), 10 * np.log10(P[f > 1000].sum() / P.sum() + 1e-12)
+    a, b = pick(FULL), pick(SHUT)
+    o[f'same revs ({BAND[0]}-{BAND[1]} rpm): full throttle vs throttle shut'] = {
+        'steps': [len(FULL), len(SHUT)], 'level_change_dB': round(float(a[0] - b[0]), 1), 'centroid_full_vs_shut_Hz': [round(a[1]), round(b[1])],
+        'share_above_1kHz_full_vs_shut_dB': [round(float(a[2]), 1), round(float(b[2]), 1)]}
     out['moments'][id_] = o
 out['windows_s'] = {k: [round(v[0], 2), round(v[1], 2)] for k, v in moments.items()}
 print(json.dumps(out, indent=1))

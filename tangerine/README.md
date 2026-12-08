@@ -46,6 +46,7 @@ Optional: add `?fps` to the URL to show the frame rate and render scale in the t
 | `src/car.js` · `src/carPhysics.js` | the car model, and its 240 Hz raycast-suspension and tyre model |
 | `src/hangar.js` · `src/plane.js` | the hangar room, apron and runway; the plane |
 | `src/camera.js` · `src/input.js` · `src/audio.js` · `src/fx.js` | the camera rig, keyboard input, procedural sound, dust and tyre marks |
+| `src/flat6.js` · `src/flat6-worklet.js` | the engine sound, built one cylinder firing at a time |
 | `vendor/` | three.js r180, vendored so nothing loads from the network |
 | `reference/ref-01-profile.jpg` | the photo the car is measured from |
 | `tests/` | the browser end-to-end test and its keyboard-driving bot; `capture.mjs` records the loose-bend clips, `analyze_audio.py` measures their sound |
@@ -75,12 +76,7 @@ Only one photo was supplied: `reference/ref-01-profile.jpg`, a clean left-side p
 
 The bend is the existing loose-surface right-hander at about 2,980–3,030 m along the route (tightest radius about 33 m). The route, the car's shape and the handling are unchanged; only sound and particles were added.
 
-**Engine (flat six).** Three states, each with its own sound:
-- **On load** (throttle held open): a resonant intake honk and induction roar open up over the main voice.
-- **On lift**: the honk collapses into a low, loose exhaust burble that wobbles at crank rate, with an intake exhale and a few overrun pops from high revs.
-- **Back on the gas** after a lift of at least 0.35 s: a short bark through the honk, an intake gulp and a driveline clunk.
-
-A lift only counts once the throttle has been held open, so feathering the key at part throttle stays a steady light load instead of a string of barks.
+**Engine.** The engine described here at first (honk, burble, overrun pops, tip-in bark) has since been replaced; see *911 Engine Note* below. The two loose-bend clips and the table below still have the old engine.
 
 **Gravel.** Rolling straight on loose ground is a low granular hiss with the odd stone. As the rear slips sideways, a broad, toneless wash of ploughed gravel rises and individual stones start hitting the floorpan and wheel wells: hard clicks, some with a short metallic ring, some dull knocks, spread left to right. The rate follows the rear tyres' sideways scrub, from about one stone a second up to roughly 80. When the tyres hook up, the wash and the stones fall away within a quarter of a second. There is no skid squeal, smoke loop or music.
 
@@ -118,6 +114,60 @@ In the slide, the stone rate and the top band follow the rear slip up, and both 
 
 **Particles.** In the slide clip the grit shows as dark specks thrown low off the rear tyres. The fine dust hangs around the car as it straightens and drives out. In the thickest part of the slide (about 7–9 s) the dust softens the car's paint by about a third. The silhouette and the next turn stay clear. If that is too much, the knob is the haze opacity in `throwGravel` in `src/main.js`.
 
+## 911 Engine Note
+
+Only the engine sound changed. The car, handling, physics, chase camera, route, dust, gravel, hangar and flight are as they were.
+
+**Reference.** I chose a stock 1988 911 3.2 Carrera (naturally aspirated, air-cooled flat six) recorded binaurally on a highway drive with on-ramp pulls: [Porsche 911 3.2 Carrera POV highway drive, binaural audio (stuttcars.com)](https://www.stuttcars.com/video-porsche-911-3-2-carrera-pov-highway-drive-binaural-audio/). **I couldn't open it.** This container's network only reaches package registries, so I found the page in search results but couldn't play, download or measure the recording. I have no timestamps in it, and the new engine was not tuned against it. It's the recording I'd compare against. A Safari build would be closer still; the nearest I found was the 911 SC Safari in [Goodwood's loudest Porsches video](https://goodwood.com/grr/race/historic/video-the-loudest-porsches-ever-made), but that car is likely not stock, and I couldn't open that either. Nothing assumes the reference car's exact motor or exhaust is ours, and no recording is used in the game.
+
+What guided the synthesis instead is how this kind of engine works, plus published descriptions of the 3.2 Carrera:
+- 3.2-litre flat six, firing order 1-6-2-4-3-5, alternating banks.
+- Each bank runs through heat exchangers into one rear silencer, with a single tailpipe.
+- The Motronic injection cuts fuel on the overrun, so a stock car doesn't pop and bang when you lift.
+- From outside and behind, the valve train clatter and the cooling fan are a large part of the sound.
+- The wail people describe comes in above about 4,000 rpm.
+
+**How it's made** (`src/flat6-worklet.js`, an AudioWorklet; `src/flat6.js` connects it to the mixer):
+- **Pulses.** Every cylinder firing is its own exhaust pulse: a sharp blowdown and a slower push-out. How strong and how sharp a pulse is comes from the load (how much air the cylinder took in), not from the revs. At light load the pulses are soft, round and slightly uneven; at full load they are hard, sharp and even. So at the same revs, the note changes character with the throttle, not just its pitch.
+- **Exhaust path.** Each bank's pulses ring through their own header pipe; the two pipes differ slightly in length, so the banks don't sound identical. Both then pass a heat exchanger and silencer stage: a dull, hollow note that gets brighter with load and revs.
+- **Lift.** Off the throttle above about 1,350 rpm, fuel is cut. There is no combustion, just soft pumping pulses, so the exhaust falls away and the valve train (12 closing clicks per cycle) and the fan blade tone, neither of which cares about load, are left exposed.
+- **Getting back on the throttle.** A few lean firings while fuel comes back, plus an intake gasp as the throttle opens.
+- **What's not in it.** No pops, crackle, bark or clunk, and no gravel or volume changes to cover anything. The exhaust is placed a little left of centre, where the 3.2's tailpipe sits.
+
+**The two clips for review** are in `shots/clips/`:
+- `engine-v001.mp4`: the current engine (Sound & Slide 001).
+- `engine-v002.mp4`: the revised engine.
+
+They come from one drive (the clean pass through the loose bend) rendered once: identical frames, camera and inputs. The audio was rendered twice from the same seed, once per engine:
+- **Gravel, wind and everything else are identical.** With each engine silenced, the two mixes differ by at most 1 in 32,768 (one bit).
+- **Loudness-matched.** Both clips measure −12.7 LUFS integrated (EBU R128). The revised engine's game level is set to that calibration.
+- **Reproduce.** `node tests/capture.mjs clean shots/clips/engine.mp4 --engines=v001,v002`, then `python3 tests/compare_engines.py shots/clips/engine`. The old engine is kept in `dev/engine001.js` for this only; the game doesn't load it.
+
+**Where to listen** (clip seconds; revs and load from the driving trace):
+
+| | what the car is doing |
+|---|---|
+| **0.0–2.1 s: pulling under load** | 2nd gear, full throttle, 5,000–6,800 rpm (the rear wheels spin on the gravel, so the revs flare) |
+| **2.1 s: the lift into the bend** | Throttle shut and brakes on. On this surface the brakes lock the rear wheels, and the physics then drops the engine to idle (900 rpm) until about 3.6 s. So this moment is "lift to idle", not a lift at held revs. |
+| **3.9–4.4 s: off the throttle at held revs** | 1st gear, throttle shut, about 3,300–4,700 rpm. This is the best place to hear the load change at similar revs: compare it with 12.0–12.6 s. |
+| 4.4–10.0 s | Part throttle through the bend, 1st gear, about 4,650 rpm with wheelspin flares. |
+| **10.1 s: back on the throttle at the exit** | 2nd gear, full throttle from about 3,200 rpm, pulling to about 4,800 by 12.6 s. |
+| 12.7 s | Easing off to part throttle after the exit. |
+
+**Measured** (engine contribution = full mix minus the engine-silenced mix; uncalibrated dB, compare within the table only):
+
+| | current | revised |
+|---|---|---|
+| Full throttle vs throttle shut, same revs (3,600–4,700 rpm): level drop | 9.1 dB | 11.9 dB |
+| … centre of the sound, full vs shut | 311 Hz → 107 Hz | 353 Hz → 332 Hz |
+| … share of the engine's energy above 1 kHz, full vs shut | −12.6 → −29.9 dB | −12.8 → −15.9 dB |
+| Idle under braking, below full-throttle pull | 13 dB | 21 dB |
+| Overrun pops in the clip | 5 (random from render to render) | 0 |
+
+When the throttle shuts, the current engine goes dull and boomy (its sound centres around 107 Hz). The revised engine gets quieter and thinner instead, and keeps its mechanical top end: the valve clatter and the fan. Whether that reads as a 911 is a listening question.
+
+**What was listened to: nothing.** I can't hear audio. The spectrograms and numbers above are not a listening pass.
+
 ## Asset credits
 
 - **three.js r180** (MIT, © 2010–2025 three.js authors): `vendor/three.module.js`, `vendor/three.core.js`. The licence is in `vendor/THREE-LICENSE.txt`.
@@ -127,7 +177,8 @@ In the slide, the stone rate and the top band follow the rear slip up, and both 
 ## Known limitations
 
 - **Performance is unmeasured on real hardware.** All testing ran on software WebGL (SwiftShader) in a Linux container, at a few frames per second. There is no Mac, GPU or frame-rate result. The renderer lowers its own resolution when frames run long (`?fps` shows it).
-- **Sound has been measured but not heard.** I can't listen. The loose-bend mix was checked with spectrograms and the mixer's event log (see Sound & Slide 001). The rest of the game was checked only by gain levels. The flat-six character, the gravel and the footstep difference between dirt and concrete all need a pass on real speakers.
+- **Sound has been measured but not heard.** I can't listen. The loose-bend mix and the 911 engine note were checked with spectrograms, level measurements and the mixer's event log (see Sound & Slide 001 and 911 Engine Note). The rest of the game was checked only by gain levels. Whether the engine reads as an air-cooled 911, the gravel, and the footstep difference between dirt and concrete all need a pass on real speakers. The reference recording could not be opened from this container.
+- **The engine needs AudioWorklet** (any current desktop Chrome, Safari or Firefox, served from `localhost`). Without it the game runs with no engine sound, and the console says why.
 - **One reference photo.** The front face, rear, tail lights and cabin are provisional (see above).
 - **The takeoff is assisted.** You control the throttle, a little rudder and the rotation. After liftoff the climb, the turn and the view back are scripted. There is no free flight.
 - **On foot** you are a first-person camera with no visible body. The hangar has wall and prop collision, but nothing to climb.
