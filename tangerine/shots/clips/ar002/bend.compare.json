@@ -1,0 +1,64 @@
+{
+ "seed": 20261208,
+ "trimSeconds": 2.05,
+ "clipSeconds": 18.8,
+ "gravelOnlyMaxSampleDiff": 1,
+ "engines": {
+  "v001": {
+   "engineTrim": 1,
+   "lufs": -14.4,
+   "peak": 0.875,
+   "events": [
+    [
+     16.3,
+     "lift"
+    ],
+    [
+     16.5,
+     "crackle"
+    ],
+    [
+     16.63,
+     "crackle"
+    ],
+    [
+     16.95,
+     "tipin"
+    ]
+   ],
+   "stones": 341
+  },
+  "v002": {
+   "engineTrim": 0.871,
+   "lufs": -14.4,
+   "peak": 0.93,
+   "events": [
+    [
+     16.3,
+     "lift"
+    ],
+    [
+     16.95,
+     "tipin"
+    ]
+   ],
+   "stones": 341
+  },
+  "v003": {
+   "engineTrim": 1,
+   "lufs": -14.5,
+   "peak": 1,
+   "events": [
+    [
+     16.3,
+     "lift"
+    ],
+    [
+     16.95,
+     "tipin"
+    ]
+   ],
+   "stones": 341
+  }
+ }
+}
