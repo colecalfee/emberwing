@@ -1,0 +1,8 @@
+{
+  "name": "tangerine-drive-in",
+  "private": true,
+  "type": "module",
+  "description": "Build tooling only. The game itself has no dependencies.",
+  "scripts": { "edition": "node build-edition.mjs" },
+  "devDependencies": { "esbuild": "0.25.10" }
+}

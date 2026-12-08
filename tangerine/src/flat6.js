@@ -1,5 +1,15 @@
-// Main-thread side of the flat-six engine voice. The sound itself is made in flat6-worklet.js.
+// Main-thread side of the flat-six engine voice. The sound itself is made in flat6-core.js.
+//
+// Two ways to run it, same synthesis either way:
+//  - 'worklet': on the audio thread (flat6-worklet.js). Used whenever the page may load a worklet module.
+//  - 'main-thread': a ScriptProcessorNode calling the same code. Used when the worklet cannot load,
+//    which is always the case in the single-file edition (its sandbox forbids loading any module file).
 import { clamp } from './noise.js';
+import { Flat6Core } from './flat6-core.js';
+
+/* global __EDITION__ */
+const SINGLE_FILE = typeof __EDITION__ !== 'undefined' && __EDITION__;
+const BLOCK = 128; // the worklet's block size; the main-thread path updates its controls at the same rate
 
 export class Flat6 {
   constructor(a, dest) {
@@ -9,16 +19,49 @@ export class Flat6 {
     this.out.gain.value = 0;
     this.out.connect(dest);
     this.node = null;
+    this.mode = 'none';
     this.level = 1.115; // calibrated: the comparison clips match in integrated loudness (EBU R128) at this level
     // its own seed, derived without drawing from the mixer's stream (which the gravel uses)
-    const seed = ((a.seed ^ 0x9e3779b9) >>> 0) || 1;
-    this.ready = (ctx.audioWorklet ? ctx.audioWorklet.addModule(new URL('./flat6-worklet.js', import.meta.url)) : Promise.reject(new Error('no AudioWorklet')))
+    const seed = (this.seed = ((a.seed ^ 0x9e3779b9) >>> 0) || 1);
+    this.tg = { rpm: 900, load: 0, ign: 0, loadTc: 0.01 };
+    const tryWorklet = !SINGLE_FILE && ctx.audioWorklet && !a.forceMainThreadEngine;
+    this.ready = (tryWorklet ? ctx.audioWorklet.addModule(new URL('./flat6-worklet.js', import.meta.url)) : Promise.reject(new Error('no worklet here')))
       .then(() => {
         this.node = new AudioWorkletNode(ctx, 'flat6', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2], processorOptions: { seed } });
         this.node.connect(this.out);
         this.p = { rpm: this.node.parameters.get('rpm'), load: this.node.parameters.get('load'), ignition: this.node.parameters.get('ignition') };
+        this.mode = 'worklet';
       })
+      .catch(() => this.startMainThread())
       .catch((err) => { console.warn('engine sound unavailable:', err && err.message); });
+  }
+
+  /** The same synthesis, pulled by a ScriptProcessorNode. */
+  startMainThread() {
+    const ctx = this.a.ctx;
+    if (!ctx.createScriptProcessor) throw new Error('no AudioWorklet and no ScriptProcessorNode');
+    const core = (this.core = new Flat6Core(ctx.sampleRate, this.seed));
+    const tg = this.tg;
+    // smoothed controls, as the worklet's AudioParams would deliver them
+    let rpm = 900, load = 0;
+    const kR = 1 - Math.exp(-(BLOCK / ctx.sampleRate) / 0.012);
+    this.underruns = 0; this.blocks = 0;
+    let lastT = -1;
+    const node = (this.node = ctx.createScriptProcessor(1024, 0, 2));
+    node.onaudioprocess = (e) => {
+      const ob = e.outputBuffer, L = ob.getChannelData(0), R = ob.getChannelData(1), N = L.length;
+      // a late callback shows as a gap in playbackTime (counted, for diagnosis only)
+      if (lastT >= 0 && e.playbackTime - lastT > (N / ctx.sampleRate) * 1.5) this.underruns++;
+      lastT = e.playbackTime; this.blocks++;
+      const kL = 1 - Math.exp(-(BLOCK / ctx.sampleRate) / tg.loadTc);
+      for (let i = 0; i < N; i += BLOCK) {
+        rpm += (tg.rpm - rpm) * kR;
+        load += (tg.load - load) * kL;
+        core.process(L, R, rpm, load, tg.ign > 0.5, i, Math.min(N, i + BLOCK));
+      }
+    };
+    node.connect(this.out);
+    this.mode = 'main-thread';
   }
 
   // the voice reacts to load directly, so the throttle transitions need no extra one-shots
@@ -26,21 +69,24 @@ export class Flat6 {
   onTipIn() {}
 
   update(c) {
-    const a = this.a;
+    const a = this.a, tg = this.tg;
     a.set(this.out.gain, this.level, 0.05);
+    tg.ign = 1; tg.rpm = Math.max(500, c.rpm); tg.load = clamp(c.load, 0, 1); tg.loadTc = 0.01;
     if (!this.p) return;
     const t = a.ctx.currentTime;
     this.p.ignition.setValueAtTime(1, t);
-    this.p.rpm.setTargetAtTime(Math.max(500, c.rpm), t, 0.012);
-    this.p.load.setTargetAtTime(clamp(c.load, 0, 1), t, 0.01);
+    this.p.rpm.setTargetAtTime(tg.rpm, t, 0.012);
+    this.p.load.setTargetAtTime(tg.load, t, 0.01);
   }
   stop(tc) {
     this.a.set(this.out.gain, 0, tc);
+    this.tg.load = 0; this.tg.loadTc = 0.05;
     if (this.p) this.p.load.setTargetAtTime(0, this.a.ctx.currentTime, 0.05);
   }
   reset(now) {
     this.out.gain.cancelScheduledValues(now);
     this.out.gain.setValueAtTime(0, now);
+    this.tg.ign = 0; this.tg.load = 0;
     if (this.p) { this.p.ignition.setValueAtTime(0, now); this.p.load.setValueAtTime(0, now); }
   }
 }

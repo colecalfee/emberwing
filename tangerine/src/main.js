@@ -1028,6 +1028,7 @@ window.__tangerine = {
       hudVisible: ['title', 'legend', 'prompt', 'toast', 'speedo', 'pause', 'end', 'inspect'].filter((k) => !hud[k].classList.contains('hide')),
       masterGain: audio.master ? audio.master.gain.value : null,
       engineGain: audio.eng ? audio.eng.out.gain.value : null,
+      engineVoice: audio.eng ? audio.eng.mode || 'n/a' : 'none', engineUnderruns: audio.eng ? audio.eng.underruns ?? 0 : 0,
       planeGain: audio.pl ? audio.pl.out.gain.value : null,
       audioState: audio.ctx ? audio.ctx.state : 'none',
       route: { crest: W.STATIONS.crest, apron: W.STATIONS.apron, end: W.STATIONS.end },

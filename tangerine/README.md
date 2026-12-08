@@ -46,12 +46,20 @@ Optional: add `?fps` to the URL to show the frame rate and render scale in the t
 | `src/car.js` · `src/carPhysics.js` | the car model, and its 240 Hz raycast-suspension and tyre model |
 | `src/hangar.js` · `src/plane.js` | the hangar room, apron and runway; the plane |
 | `src/camera.js` · `src/input.js` · `src/audio.js` · `src/fx.js` | the camera rig, keyboard input, procedural sound, dust and tyre marks |
-| `src/flat6.js` · `src/flat6-worklet.js` | the engine sound, built one cylinder firing at a time |
+| `src/flat6-core.js` · `src/flat6.js` · `src/flat6-worklet.js` | the engine sound, built one cylinder firing at a time; the mixer side; the audio-thread wrapper |
+| `build-edition.mjs` · `dist/index.html` | the single-file edition and its build script |
 | `vendor/` | three.js r180, vendored so nothing loads from the network |
 | `reference/ref-01-profile.jpg` | the photo the car is measured from |
 | `tests/` | the browser end-to-end test and its keyboard-driving bot; `capture.mjs` records the loose-bend clips, `analyze_audio.py` measures their sound |
 | `dev/car.html` | a turntable for the car alone (`/dev/car.html?view=profile`, also `q34`, `rear`, `front`, `top`) |
 | `shots/` | screenshots written by the test; `shots/clips/` holds the two loose-bend clips and their measurements |
+
+## Single-file edition and rollback
+
+- **Rollback point.** The build that was played and liked before Automotive Refinement 002 is commit `951041a`. History on this branch is never rewritten, so `git checkout 951041a -- tangerine` restores it exactly.
+- **Single-file edition.** `node build-edition.mjs` (after one `npm install` in `tangerine/`, which fetches esbuild only) writes `dist/index.html`: the whole game in one page, three.js and every module inline, nothing fetched. It is built for a review page with a strict sandbox (`script-src 'unsafe-inline'; connect-src 'none'; worker-src 'none'`, no storage). The built file is committed.
+- **Engine voice inside that sandbox.** A worklet module cannot be loaded there, so the same synthesis (`src/flat6-core.js`) runs on the main thread through a ScriptProcessorNode. Where a worklet can load (the dev server) it still runs on the audio thread. The trade: on the main thread the engine can crackle if a frame takes much longer than about 20 ms. That is unmeasured on real hardware.
+- **Tests.** `node tests/edition.mjs` serves `dist/index.html` under the exact policy header and checks load, start, engine voice mode and level, driving, and that nothing was fetched or refused. `node tests/serve-edition.mjs` + `node tests/e2e.mjs --url=http://127.0.0.1:4174` runs the full regression against the single file.
 
 ## The car and the photo
 
