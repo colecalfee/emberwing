@@ -384,16 +384,18 @@ export class Audio {
     set(this.hiss.g.gain, ground * (0.025 + 0.04 * (1 - crunch)) * spN, 0.08);
     set(this.hiss.f.frequency, concrete > 0.5 ? 650 : 1000 + 600 * spN, 0.1);
     // straight-line gravel stays a low hiss; it brightens and thickens with the slide
-    set(this.grit.g.gain, ground * crunch * clamp(sp / 12, 0, 1) * (0.2 + 0.18 * se), 0.06);
+    set(this.grit.g.gain, ground * crunch * clamp(Math.max(sp, 2 * slideV) / 12, 0, 1) * (0.2 + 0.18 * se), 0.06);
     set(this.grit.f.frequency, 1500 + 700 * se, 0.08);
     set(this.grit.src.playbackRate, 0.45 + clamp(sp / 30, 0, 1.2) + 0.3 * se, 0.1);
-    const wash = se * clamp(sp / 6, 0, 1) * (0.2 + 0.8 * crunch) * (1 - concrete * 0.7);
+    // how fast rubber is moving over ground: the car's own speed, or a spinning tyre's when it is barely moving
+    const moving = Math.max(sp, 2 * slideV);
+    const wash = se * clamp(moving / 6, 0, 1) * (0.2 + 0.8 * crunch) * (1 - concrete * 0.7);
     set(this.slide.g.gain, wash * 0.75, 0.03);
     set(this.slide.f.frequency, 600 + 500 * se, 0.06);
     set(this.slide.src.playbackRate, 0.55 + 0.35 * se, 0.08);
     set(this.slideLow.g.gain, wash * 0.5, 0.04);
     // stones off the tyre, hitting the floorpan and wheel wells
-    const stoneRate = ground * crunch * (1.2 * clamp(sp / 18, 0, 1) + 110 * Math.pow(Math.min(se, 1.3), 1.5)) * clamp(sp / 4, 0, 1);
+    const stoneRate = ground * crunch * (1.2 * clamp(sp / 18, 0, 1) + 110 * Math.pow(Math.min(se, 1.3), 1.5)) * clamp(moving / 4, 0, 1);
     let ks = stoneRate * dt;
     while (ks > 0) { if (this.rng() < ks) { this.stone(this.rng() * dt, se); this.log('stone'); } ks -= 1; }
     if (this.events) this.slipTrace.push([+this.ctx.currentTime.toFixed(3), +se.toFixed(3)]);

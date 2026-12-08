@@ -19,7 +19,7 @@ const results = [];
 const check = (name, ok, detail = '') => { results.push(ok); console.log(ok ? 'PASS' : 'FAIL', name, detail); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const size = statSync(join(here, '..', 'dist', 'index.html')).size;
+const size = statSync(process.env.EDITION_FILE || join(here, '..', 'dist', 'index.html')).size;
 check('edition: one file under 4 MB', size < 4 * 1024 * 1024, `${(size / 1024).toFixed(0)} kB`);
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
@@ -63,6 +63,48 @@ try {
   check('nothing refused by the policy, no page errors', errors.length === 0, errors.join(' | '));
   const extra = requests.filter((u) => !u.startsWith(`http://127.0.0.1:${port}/?`) && !u.startsWith('data:') && !u.startsWith('blob:'));
   check('no request other than the page itself', extra.length === 0, extra.join(' '));
+
+  // ---- the two optional cars, chosen with T on the title screen ----
+  const startWith = async (presses) => {
+    await page.goto(`http://127.0.0.1:${port}/?timescale=0.3`);
+    await page.waitForFunction(() => window.__tangerine && window.__tangerine.G.state === 'title', null, { timeout: 120000 });
+    for (let i = 0; i < presses; i++) { await page.keyboard.press('KeyT'); await sleep(150); }
+    const label = await page.evaluate(() => document.getElementById('carName').textContent + ' / ' + document.getElementById('carNote').textContent);
+    await page.keyboard.press('Enter');
+    const t = Date.now();
+    while ((await snap()).state !== 'driving' && Date.now() - t < 60000) await sleep(100);
+    return label;
+  };
+  const gameWait = async (seconds) => { const t = await page.evaluate(() => window.__tangerine.G.time); while ((await page.evaluate(() => window.__tangerine.G.time)) - t < seconds) await sleep(40); };
+  check('standard car: no boost, no nitrous, no gauge', s.config === 'na' && s.boost === 0 && !s.nitroOn && await page.evaluate(() => document.getElementById('aux').classList.contains('hide')), `config=${s.config}`);
+
+  let label = await startWith(1);
+  await page.keyboard.down('KeyW');
+  let peakBoost = 0, early = null;
+  for (let i = 0; i < 60; i++) { await gameWait(0.15); s = await snap(); if (early === null && i === 3) early = s.boost; peakBoost = Math.max(peakBoost, s.boost); if (peakBoost > 0.9) break; }
+  check('turbo: selectable, labelled, boost builds progressively under throttle', s.config === 'turbo' && /Turbo/.test(label) && early < 0.45 && peakBoost > 0.8, `"${label}" boost early ${early?.toFixed(2)} peak ${peakBoost.toFixed(2)}`);
+  check('turbo: boost gauge shown, engine voice running', s.engineVoice === 'main-thread' && await page.evaluate(() => !document.getElementById('aux').classList.contains('hide') && /boost/i.test(document.getElementById('auxLabel').textContent)));
+  await page.keyboard.up('KeyW'); await gameWait(0.8);
+  check('turbo: boost is dumped when the throttle shuts', (await snap()).boost < 0.2, `boost ${(await snap()).boost.toFixed(2)}`);
+  await page.screenshot({ path: join(SHOTS, 'turbo.png') });
+
+  label = await startWith(2);
+  s = await snap();
+  check('nitrous: selectable and clearly labelled as arcade', s.config === 'nitro' && /arcade/i.test(label) && await page.evaluate(() => /arcade/i.test(document.getElementById('auxLabel').textContent)), `"${label}"`);
+  await page.keyboard.down('KeyW'); await gameWait(1.2);
+  check('nitrous: nothing happens without the key', !(await snap()).nitroOn && (await snap()).nitro === 1);
+  await page.keyboard.down('ShiftLeft'); await gameWait(1.0);
+  s = await snap();
+  check('nitrous: Shift with the throttle starts a burn and the bottle drains', s.nitroOn && s.nitro < 0.9, `on=${s.nitroOn} bottle=${s.nitro.toFixed(2)}`);
+  await page.screenshot({ path: join(SHOTS, 'nitrous.png') });
+  await gameWait(3.4);
+  s = await snap();
+  check('nitrous: the burn is limited (bottle empty, burn over, key still held)', !s.nitroOn && s.nitro < 0.05, `on=${s.nitroOn} bottle=${s.nitro.toFixed(2)}`);
+  await page.keyboard.up('ShiftLeft'); await gameWait(4.5);
+  s = await snap();
+  check('nitrous: the bottle recovers after a pause', s.nitro > 0.1 && s.nitro < 0.6, `bottle=${s.nitro.toFixed(2)} after 4.5 s`);
+  await page.keyboard.up('KeyW');
+  check('optional cars: no page errors, nothing refused', errors.length === 0, errors.join(' | '));
 } catch (e) { check('run completed', false, e.message); }
 await browser.close(); srv.close();
 const bad = results.filter((r) => !r).length;

@@ -30,6 +30,9 @@
   #title .sub { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-dim); margin-top: 4px; }
   #title .go { margin-top: 18px; font-size: 13px; letter-spacing: 0.04em; }
   #title .go span { margin-right: 18px; }
+  #title .car { margin-top: 12px; font-size: 12px; color: var(--ink-dim); letter-spacing: 0.04em; }
+  #title .car span { margin-right: 14px; }
+  #title .carName { color: var(--ink); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; }
   #title .focus { margin-top: 10px; font-size: 13px; color: var(--ink-dim); }
   #prompt { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); font-size: 14px; letter-spacing: 0.03em; white-space: nowrap; }
   #toast { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; }
@@ -37,6 +40,12 @@
   #speedo .spd { font: 300 40px/1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   #speedo .row { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); margin-top: 4px; }
   #speedo .gear { display: inline-block; min-width: 1.2em; color: var(--ink); font-weight: 600; letter-spacing: 0; margin-left: 10px; }
+  #speedo .aux { margin-top: 8px; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+  #speedo .aux.hide { display: none; }
+  #speedo .auxBar { display: inline-block; width: 84px; height: 4px; border-radius: 2px; background: rgba(247, 242, 234, 0.25); overflow: hidden; box-shadow: var(--shadow); }
+  #speedo .auxBar i { display: block; height: 100%; width: 0; background: var(--ink); }
+  #speedo .aux.live .auxBar i { background: #ffb347; }
+  #speedo .aux.live .auxLabel { color: var(--ink); }
   #legend { position: absolute; left: 40px; bottom: 40px; font-size: 12px; color: var(--ink-dim); line-height: 1.95; }
   #legend b { font-weight: 500; color: var(--ink); display: inline-block; min-width: 92px; }
   #status { position: absolute; right: 40px; top: 32px; text-align: right; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); line-height: 1.9; }
@@ -53,6 +62,8 @@
   .panel .opt { display: flex; justify-content: space-between; gap: 24px; padding: 6px 0; color: var(--ink-dim); }
   .panel .opt b { color: var(--ink); font-weight: 500; }
   .panel .foot { margin-top: 18px; color: var(--ink); }
+  .panel .cols .hide { display: none; }
+  #legend .hide { display: none; }
   .panel .cols { display: grid; grid-template-columns: auto auto; gap: 2px 26px; margin-top: 14px; font-size: 12px; color: var(--ink-dim); }
   #end { position: absolute; left: 40px; bottom: 44px; }
   #end .brand { font-weight: 600; font-size: 13px; letter-spacing: 0.42em; }
@@ -71,6 +82,7 @@
     <div class="brand">TANGERINE</div>
     <div class="sub">The Drive In</div>
     <div class="go"><span><kbd>Enter</kbd> Start engine</span><span><kbd>I</kbd> Look around the car</span></div>
+    <div class="car"><span class="carName" id="carName">Safari</span><span class="carNote" id="carNote">Naturally aspirated</span><span class="carKey"><kbd>T</kbd> Change</span></div>
     <div class="focus hide" id="focusHint">Click the picture first so the game can hear your keyboard.</div>
   </div>
   <div id="inspectHelp" class="fade hide">
@@ -84,23 +96,27 @@
     <div><b>Brake · reverse</b><kbd>S</kbd> / <kbd>↓</kbd></div>
     <div><b>Steer</b><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> &nbsp;tap to trim, hold to turn</div>
     <div><b>Handbrake</b><kbd>Space</kbd></div>
+    <div class="hide" id="legendBoost"><b>Nitrous</b><kbd>Shift</kbd> / <kbd>X</kbd> &nbsp;hold, with the throttle</div>
     <div><b>Recover</b><kbd>R</kbd> &nbsp; <b style="min-width:0">View</b> <kbd>C</kbd></div>
     <div><b>Pause</b><kbd>Esc</kbd> &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>H</kbd> hide</div>
   </div>
   <div id="prompt" class="fade hide"></div>
   <div id="toast" class="fade hide"></div>
-  <div id="speedo" class="fade hide"><div class="spd">0</div><div class="row"><span class="unit">mph</span><span class="gear">N</span></div></div>
+  <div id="speedo" class="fade hide"><div class="spd">0</div><div class="row"><span class="unit">mph</span><span class="gear">N</span></div>
+    <div class="aux hide" id="aux"><span class="auxLabel" id="auxLabel">Boost</span><span class="auxBar"><i id="auxFill"></i></span></div></div>
   <div id="status"></div>
   <div id="pause" class="panel fade hide">
     <h2>Paused</h2>
     <div class="opt"><span>Sound</span><span><b id="optSound">On</b> <kbd>M</kbd></span></div>
     <div class="opt"><span>Reduced motion</span><span><b id="optMotion">Off</b> <kbd>N</kbd></span></div>
     <div class="opt"><span>Speed units</span><span><b id="optUnits">mph</b> <kbd>U</kbd></span></div>
+    <div class="opt"><span>Car</span><span><b id="optCar">Safari</b> <span id="optCarKey"><kbd>T</kbd></span></span></div>
     <div class="cols">
       <span>Throttle</span><span><kbd>W</kbd> <kbd>↑</kbd></span>
       <span>Brake · reverse</span><span><kbd>S</kbd> <kbd>↓</kbd></span>
       <span>Steer</span><span><kbd>A</kbd> <kbd>D</kbd> <kbd>←</kbd> <kbd>→</kbd></span>
       <span>Handbrake</span><span><kbd>Space</kbd></span>
+      <span id="pauseBoostL" class="hide">Nitrous (arcade mode)</span><span id="pauseBoostK" class="hide"><kbd>Shift</kbd> <kbd>X</kbd></span>
       <span>Interact</span><span><kbd>E</kbd></span>
       <span>Recover to the road</span><span><kbd>R</kbd></span>
       <span>Chase / hood view</span><span><kbd>C</kbd></span>

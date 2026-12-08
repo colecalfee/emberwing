@@ -61,6 +61,14 @@ Optional: add `?fps` to the URL to show the frame rate and render scale in the t
 - **Engine voice inside that sandbox.** A worklet module cannot be loaded there, so the same synthesis (`src/flat6-core.js`) runs on the main thread through a ScriptProcessorNode. Where a worklet can load (the dev server) it still runs on the audio thread. The trade: on the main thread the engine can crackle if a frame takes much longer than about 20 ms. That is unmeasured on real hardware.
 - **Tests.** `node tests/edition.mjs` serves `dist/index.html` under the exact policy header and checks load, start, engine voice mode and level, driving, and that nothing was fetched or refused. `node tests/serve-edition.mjs` + `node tests/e2e.mjs --url=http://127.0.0.1:4174` runs the full regression against the single file.
 
+## Automotive Refinement 002 (in progress)
+
+Work in stages on this branch; each stage rebuilds `dist/index.html`. Sound and driving are in; the car model and the comparison clips follow. Full notes replace this section when the commission is complete.
+
+- **Driving.** The tyres now have real wheel speed: a driven wheel can spin, a braked wheel can lock, and whatever a tyre spends on that it no longer has for cornering. Grip builds to a peak and then eases off gradually. Throttle and brake keys act like feet (quick to half, squeezed to full). Steering follows the slide when you let go. `tests/sim/` runs the same physics headless for measurement.
+- **Sound.** The flat-six voice has been revised (firing jitter, exhaust turbulence, pipework resonances, stronger half orders, fan and valve train) and gravel now follows wheelspin as well as sideways slip. Nobody has listened to it yet.
+- **Cars.** `T` on the title screen: Safari (standard, naturally aspirated), Safari Turbo (boost builds with revs), Arcade Nitrous (hold `Shift` or `X` with the throttle; limited burn, slow refill). The standard car has none of the other two's behaviour.
+
 ## The car and the photo
 
 Only one photo was supplied: `reference/ref-01-profile.jpg`, a clean left-side profile. The body is rebuilt from measurements taken off it at a 2.30 m wheelbase, corrected for the photo's slight rear-quarter perspective. `shots/car-review/6-overlay-on-reference.png` shows the model laid over the photo. That photo governs:

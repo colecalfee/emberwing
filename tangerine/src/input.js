@@ -19,6 +19,8 @@ const BIND = {
   help: ['KeyH'],
   pause: ['Escape', 'KeyP'],
   run: ['ShiftLeft', 'ShiftRight'],
+  boost: ['ShiftLeft', 'ShiftRight', 'KeyX'],
+  config: ['KeyT'],
   zoomIn: ['Equal', 'NumpadAdd', 'KeyQ'],
   zoomOut: ['Minus', 'NumpadSubtract', 'KeyZ'],
   view1: ['Digit1'],

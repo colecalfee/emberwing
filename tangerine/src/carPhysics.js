@@ -31,10 +31,26 @@ const MIN_LEN = 0.0;
 const HULL = [];
 for (const x of [-0.75, 0.75]) for (const z of [-1.85, 0.0, 1.7]) for (const y of [-0.34, 0.66]) HULL.push(new THREE.Vector3(x, y, z));
 
+// Naturally aspirated 3.2-class flat six: 262 N·m at 4,800, about 200 hp at 5,900 (N·m per 1,000 rpm from 0)
+const TORQUE = [110, 150, 205, 236, 254, 262, 247, 214, 150];
 function torqueCurve(rpm) {
-  const x = (rpm - 4700) / 4300;
-  return clamp(262 * (1 - x * x * 0.85), 120, 262);
+  const x = clamp(rpm / 1000, 0, 7.999), i = Math.floor(x), f = x - i;
+  // 4,800 peak sits between the 4k and 5k points
+  return TORQUE[i] + (TORQUE[i + 1] - TORQUE[i]) * f;
 }
+
+const N0 = (MASS * G) / 4;       // static load of an average wheel
+const I_WHEEL = 1.5;             // kg·m², one tall all-terrain tyre and its rim
+const I_ENGINE = 0.13;           // kg·m², crank and flywheel, felt at the wheels through the gearing
+const BRAKE_T = { front: 1500, rear: 880, hand: 3200 }; // N·m per wheel at full pedal
+
+// The three cars. 'na' is the standard one; the other two are opt-in from the title screen.
+export const CONFIGS = {
+  na: { id: 'na', name: 'Safari', note: 'Naturally aspirated' },
+  turbo: { id: 'turbo', name: 'Safari Turbo', note: 'Turbocharged · boost builds with revs' },
+  nitro: { id: 'nitro', name: 'Arcade Nitrous', note: 'Arcade mode · limited nitrous' },
+};
+export const NITRO = { burn: 3.6, refill: 13, wait: 1.4, gain: 0.55 }; // seconds of burn, seconds to refill, wait before refilling
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
 const _f = new THREE.Vector3(), _r = new THREE.Vector3(), _n = { x: 0, y: 1, z: 0 };
@@ -56,6 +72,11 @@ export class CarPhysics {
       lenPrev: STATIC_LEN,
       contact: false,
       load: 0,
+      brakeRel: 1,
+      gripLoad: N0,
+      slipV: 0, // tyre surface speed minus ground speed, m/s (+ spinning, - locking)
+      scrubLat: 0, scrubLong: 0,
+      scrub: 0, // sliding speed of the contact patch over the ground, m/s
       spin: 0,
       spinVel: 0,
       slip: 0, // 0..1+ how far past peak grip
@@ -80,7 +101,7 @@ export class CarPhysics {
     // settle at ground height
     const h = heightAt(pos.x, pos.z);
     this.pos.y = h + CAR.cgHeight + 0.02;
-    for (const w of this.wheels) { w.len = w.lenPrev = STATIC_LEN; w.spin = 0; w.spinVel = 0; w.slip = 0; w.contact = true; }
+    for (const w of this.wheels) { w.len = w.lenPrev = STATIC_LEN; w.spin = 0; w.spinVel = 0; w.slip = 0; w.slipV = 0; w.scrub = 0; w.scrubLat = 0; w.scrubLong = 0; w.brakeRel = 1; w.gripLoad = N0; w.contact = true; }
     this.gear = 1;
     this.rpm = IDLE;
     this.engineOn = false;
@@ -95,6 +116,14 @@ export class CarPhysics {
     this.airborne = 0;
     this.load = 0; // engine load 0..1 for audio
     this.wheelspin = 0;
+    this.limitT = 0;
+    this.boost = 0;        // turbo: 0..1 of full boost
+    this.nitroOn = false;
+    this.nitroSpent = false;
+    this.nitroWait = 0;
+    if (this.nitro === undefined) this.nitro = 1; // tank 0..1
+    if (!this.config) this.config = 'na';
+    this.maxSteer = 0.56;
     this.bumpEvents = 0;
     this.hullHit = 0;
     this.lastImpact = 0;
@@ -137,17 +166,22 @@ export class CarPhysics {
     if (inp.brake > 0.1 && inp.throttle > 0.1 && this.gear > 0) brk = inp.brake; // left-foot style
 
     // throttle smoothing (feeds audio and drive)
-    this.throttle = lerp(this.throttle, thr, 1 - Math.exp(-dt * (thr > this.throttle ? 9 : 14)));
-    this.brake = brk;
+    // the throttle key is a foot too: quick to half, then squeezed to the floor over a third of a second,
+    // so a tap is a part-throttle dab and only a held key is flat out
+    if (thr > this.throttle) this.throttle = Math.min(thr, this.throttle + dt * (this.throttle < 0.5 ? 6 : 1.9));
+    else this.throttle = lerp(this.throttle, thr, 1 - Math.exp(-dt * 14));
+    // the brake key is a foot, not a switch: it takes a moment to press and less to release
+    this.brake = brk > this.brake ? Math.min(brk, this.brake + dt * 5.5) : Math.max(brk, this.brake - dt * 12);
     this.handbrake = inp.handbrake || 0;
 
     const ratio = this.gear > 0 ? GEARS[this.gear - 1] : -REVERSE;
+    const gearing = ratio * FINAL;
     const rear = (this.wheels[2].spinVel + this.wheels[3].spinVel) * 0.5; // rad/s
-    let rpmWheel = Math.abs(rear * ratio * FINAL) * 60 / (2 * Math.PI);
+    const rpmWheel = Math.abs(rear * gearing) * 60 / (2 * Math.PI);
     const launch = this.engineOn ? lerp(IDLE, 3400, this.throttle) : 0;
     let rpmT = Math.max(rpmWheel, this.gear === 1 || this.gear === -1 ? launch : IDLE);
     if (!this.engineOn) rpmT = 0;
-    this.rpm = lerp(this.rpm, Math.min(rpmT, REDLINE + 150), 1 - Math.exp(-dt * 18));
+    this.rpm = lerp(this.rpm, Math.min(rpmT, REDLINE + 250), 1 - Math.exp(-dt * 18));
 
     // automatic gearbox (decisions use road speed, not wheel spin, so lock-ups don't hunt)
     if (this.shiftTimer > 0) this.shiftTimer -= dt;
@@ -158,35 +192,74 @@ export class CarPhysics {
       if (rpmRoad > upAt && this.gear < GEARS.length) { this.gear++; this.shiftTimer = 0.24; this.shifted = 1; }
       else if (this.gear > 1) {
         const lower = road * GEARS[this.gear - 2];
-        const downAt = this.brake > 0.2 ? 3300 : 2300;
-        if (rpmRoad < downAt && lower < 5600) { this.gear--; this.shiftTimer = 0.18; this.shifted = -1; }
+        // down a gear when the revs fall, or on kickdown; first is only taken at low speed off the
+        // throttle, so lifting in a slide never drops the engine onto the rear wheels at high revs
+        const downAt = this.gear === 2 ? (this.brake > 0.2 ? 2100 : 1500) : (this.brake > 0.2 ? 3300 : 2300);
+        const kick = this.gear > 2 && this.throttle > 0.85 && rpmRoad < 3000 && lower < 5000;
+        if ((rpmRoad < downAt || kick) && lower < 5600) { this.gear--; this.shiftTimer = 0.18; this.shifted = -1; }
       }
     }
     const cut = this.shiftTimer > 0 ? 0.15 : 1;
-    const limiter = this.rpm > REDLINE ? 0 : 1;
-    let driveForce = 0;
+    // rev limiter: the ignition cuts for a moment, the revs fall, it fires again
+    if (this.rpm > REDLINE) this.limitT = 0.06;
+    if (this.limitT > 0) this.limitT -= dt;
+    const limiter = this.limitT > 0 ? 0 : 1;
+
+    // ---- performance configurations (the standard car takes none of these branches) ----
+    let gain = 1;
+    if (this.config === 'turbo') {
+      // boost needs exhaust energy: revs and an open throttle. It builds slowly low down, quickly
+      // once the engine is on song, and is dumped when the throttle shuts.
+      const want = this.engineOn ? Math.pow(this.throttle * cut, 1.4) * smoothstep(2300, 4300, this.rpm) : 0;
+      const tau = want > this.boost ? lerp(1.5, 0.5, clamp((this.rpm - 2500) / 3500, 0, 1)) : 0.22;
+      this.boost += (want - this.boost) * (1 - Math.exp(-dt / tau));
+      gain = 0.88 + 0.62 * this.boost; // a little soft off boost (lower compression), about 390 N·m on full boost
+    } else this.boost = 0;
+    if (this.config === 'nitro') {
+      const asking = !!inp.boost && this.engineOn && this.gear > 0 && this.throttle > 0.5;
+      // one press, one burn: when the bottle runs dry the key has to be let go and pressed again
+      if (!inp.boost) this.nitroSpent = false;
+      if (this.nitroOn && this.nitro <= 0) { this.nitroOn = false; this.nitroSpent = true; }
+      else if (this.nitroOn && !asking) this.nitroOn = false;
+      else if (!this.nitroOn && asking && this.nitro > 0.12 && !this.nitroSpent) this.nitroOn = true;
+      if (this.nitroOn) { this.nitro = Math.max(0, this.nitro - dt / NITRO.burn); this.nitroWait = NITRO.wait; }
+      else if (this.nitroWait > 0) this.nitroWait -= dt;
+      else this.nitro = Math.min(1, this.nitro + dt / NITRO.refill);
+      if (this.nitroOn) gain = 1 + NITRO.gain;
+    } else this.nitroOn = false;
+
+    // torque at the rear axle (N·m, signed by gear), and the engine's drag on a closed throttle
+    let driveT = 0, engBrakeT = 0;
     if (this.engineOn) {
-      const tq = torqueCurve(this.rpm) * this.throttle * cut * limiter;
-      driveForce = (tq * ratio * FINAL * 0.86) / R;
-      // engine braking on lift
-      const eb = (1 - this.throttle) * 38 * Math.abs(ratio) * FINAL / R;
-      driveForce -= eb * clamp(fwdSpeed / 2, -1, 1) * (this.gear > 0 ? 1 : 0);
-      this.load = clamp(this.throttle * cut, 0, 1);
+      driveT = torqueCurve(this.rpm) * gain * this.throttle * cut * limiter * gearing * 0.86;
+      engBrakeT = (1 - this.throttle) * (14 + 42 * this.rpm / 7000) * Math.abs(gearing) * clamp((rpmWheel - IDLE) / 500, 0, 1);
+      this.load = clamp(this.throttle * cut * limiter, 0, 1);
     } else this.load = 0;
+    const iDrive = I_ENGINE * gearing * gearing; // engine inertia as the rear wheels feel it
 
     // ---- steering ----
     const sp = Math.max(0, Math.abs(fwdSpeed));
-    // full lock shrinks with speed, and past ~12 m/s it is held near what the tyres can carry,
-    // so a committed key press turns hard without spinning the car
-    const maxSteer = Math.min(0.56 / (1 + sp / 14), (1.5 * 0.85 * G * 2.3) / Math.max(1, sp * sp) + 0.06);
-    // stabiliser: point the fronts along the travel direction when the tail steps out
-    let assist = 0;
-    if (sp > 4) {
-      const vR = this.vel.dot(_rt), vF = Math.max(1, this.vel.dot(_fw));
-      const beta = Math.atan2(vR, vF);
-      if (Math.abs(beta) > 0.06) assist = clamp((beta - Math.sign(beta) * 0.06) * 0.55, -0.3, 0.3);
-    }
-    const target = inp.steer * maxSteer + assist;
+    // Lock shrinks with speed, as a driver's hands do. Past walking pace the fronts are also held
+    // inside a window around the direction the front axle is actually travelling, a little wider
+    // than the slip angle where the surface gives its best grip: holding a key asks for all the
+    // front grip there is and no more, and letting go lets the wheels follow the slide (caster).
+    const lock = 0.56 / (1 + sp / 16);
+    const wyL = this.angVel.dot(_up);
+    const vLatF = this.vel.dot(_rt) + wyL * zA(CAR.uFrontAxle);
+    const thetaF = Math.atan2(vLatF, Math.max(fwdSpeed, 3));
+    const peakF = (this.wheels[0].props.peak + this.wheels[1].props.peak) * 0.5;
+    const win = 1.3 * peakF + 0.02;
+    const wSp = smoothstep(4, 9, sp) * (this.gear > 0 ? 1 : 0);
+    const FULL = 0.6; // the rack's full lock, reachable when the wheels are following a slide
+    let lo = lerp(-lock, Math.max(-FULL, thetaF - win), wSp), hi = lerp(lock, Math.min(FULL, thetaF + win), wSp);
+    if (lo > hi) lo = hi = clamp(thetaF, -FULL, FULL);
+    // In a slide the wheels swing toward the direction of travel and a little past it, as a driver's
+    // hands let them (only the part of the angle beyond ordinary cornering counts). The keys add to
+    // that: steer with the slide to hold it, against it to catch it, let go and it gathers itself up.
+    const DB = 0.09;
+    const follow = wSp * 1.25 * thetaF * smoothstep(DB, 2 * DB, Math.abs(thetaF));
+    const target = clamp(inp.steer * lock + follow, lo, hi);
+    this.maxSteer = lock;
     this.steer = lerp(this.steer, target, 1 - Math.exp(-dt * 22));
 
     // ---- forces ----
@@ -260,60 +333,84 @@ export class CarPhysics {
         const vLong = _v3.x * fx + _v3.y * fy + _v3.z * fz;
         const vLat = _v3.x * rx + _v3.y * ry + _v3.z * rz;
         w.vLong = vLong; w.vLat = vLat;
-        const N = fs;
-        const muN = pr.mu * N;
-        // lateral
-        const alpha = Math.atan2(vLat, Math.max(Math.abs(vLong), 3));
-        const ax = Math.abs(alpha) / pr.peak;
-        let curve = ax < 1 ? ax * (2 - ax) : 1 - (1 - pr.slide) * smoothstep(1, 3.2, ax);
-        let latGrip = 1;
-        if (!w.front && this.handbrake > 0.5) latGrip = 0.45;
-        let Fy = -Math.sign(alpha) * curve * muN * latGrip;
-        // longitudinal
-        let Fx = 0;
-        if (!w.front) Fx += driveForce * 0.5;
-        const brakeMax = this.brake * (w.front ? 4300 : 2600);
-        let Fb = -clamp(vLong * 5000, -brakeMax, brakeMax);
-        if (!w.front && this.handbrake > 0.5) Fb = -clamp(vLong * 5000, -muN, muN);
-        Fx += Fb;
+        // the carcass takes a few centimetres of rolling to follow a change in load
+        w.gripLoad += (fs - w.gripLoad) * (1 - Math.exp(-dt / 0.03));
+        const N = w.gripLoad;
+        // a tyre's grip does not quite keep up with its load, so weight transfer costs grip overall
+        const muN = pr.mu * clamp(1 - 0.09 * (N / N0 - 1), 0.82, 1.08) * N;
+        // Combined slip. Sideways and lengthways slip are each measured against the slip where this
+        // surface gives its best grip, and share one curve: grip builds to the peak, then eases off
+        // (a little on hardpack, more on loose ground). A tyre that is spinning or locked has
+        // little left for cornering; easing off the pedal gives it back.
+        const kP = 0.6 * pr.peak + 0.04;
+        const vk = Math.max(Math.abs(vLong), 1.5);
+        const sy = vLat / Math.max(Math.abs(vLong), 3) / pr.peak;
+        // past the peak the grip eases off gradually (loose ground gives way progressively, it does not snap)
+        const fall = (rho) => smoothstep(1, 5, rho);
+        const grip = (rho) => (rho < 1 ? rho * (2 - rho) : 1 - (1 - pr.slide) * 0.4 * fall(rho));
+        // a spinning or locked tyre on a loose surface digs in: it keeps most of its drive and braking
+        const gripX = (rho) => (rho < 1 ? rho * (2 - rho) : 1 - (1 - pr.slide) * 0.25 * fall(rho));
+        // ...and it still has an edge to lean on, so wheelspin can take at most part of the cornering grip
+        const SXCAP = 1.2;
+        const fxAt = (om) => { const sx = (om * R - vLong) / vk / kP, rho = Math.hypot(sx, sy); return rho < 1e-6 ? 0 : muN * gripX(rho) * sx / rho; };
+        // wheel torques
+        const other = this.wheels[i ^ 1];
+        let Td = 0, Tb = this.brake * (w.front ? BRAKE_T.front : BRAKE_T.rear), inertia = I_WHEEL;
+        if (!w.front) {
+          // limited-slip differential: the faster rear wheel hands torque to the slower one
+          const lockMax = 70 + 0.4 * Math.abs(driveT) * 0.5;
+          Td = driveT * 0.5 + clamp(60 * (other.spinVel - w.spinVel), -lockMax, lockMax);
+          Tb += engBrakeT * 0.5;
+          inertia += iDrive * 0.5;
+        }
+        // a foot eases off a locking wheel (the handbrake does not)
+        const locking = this.brake > 0.05 && Math.abs(vLong) > 2.5 && Math.abs(w.spinVel * R) < Math.abs(vLong) * (1 - 2.3 * kP);
+        w.brakeRel += ((locking ? 0.25 : 1) - w.brakeRel) * (1 - Math.exp(-dt / 0.035));
+        Tb *= w.brakeRel;
+        if (!w.front && this.handbrake > 0.5) Tb = BRAKE_T.hand;
+        if (!this.engineOn && inp.throttle < 0.05 && this.speed < 1.5) Tb = BRAKE_T.hand; // parked
+        // wheel speed, solved implicitly against the tyre's own reaction so it stays stable
+        const om0 = w.spinVel;
+        const Fx0 = fxAt(om0);
+        const dF = Math.max(0, (fxAt(om0 + 0.05) - Fx0) / 0.05);
+        let om = om0 + dt * (Td - Fx0 * R) / (inertia + dt * R * dF);
+        const dB = Tb * dt / inertia;
+        if (Math.abs(om) <= dB) om = 0; else om -= Math.sign(om) * dB;
+        w.spinVel = om;
+        // tyre force at the new wheel speed
+        const sx = (om * R - vLong) / vk / kP, rho = Math.hypot(sx, sy);
+        let Fx = rho < 1e-6 ? 0 : muN * gripX(rho) * sx / rho;
+        const sxc = clamp(sx, -SXCAP, SXCAP), rhoY = Math.hypot(sxc, sy);
+        const Fy = rhoY < 1e-6 ? 0 : -muN * grip(rhoY) * sy / rhoY;
         Fx -= pr.roll * N * Math.tanh(vLong / 0.6);
         Fx -= pr.drag * (N / 3200) * clamp(vLong / 6, -1, 1);
-        if (!this.engineOn || this.gear === 0) {
-          // parked: hold the car still when nearly stopped
-          if (Math.abs(vLong) < 1.5 && inp.throttle < 0.05) Fx += -clamp(vLong * 4000, -muN * 0.8, muN * 0.8);
-        }
-        // friction circle
-        const demand = Math.hypot(Fx, Fy);
-        const lim = muN * 1.05;
-        w.slip = Math.max(0, ax - 1) / 2;
-        let spinX = 0;
-        if (demand > lim && demand > 0) {
-          const s = lim / demand;
-          if (!w.front && Math.abs(Fx) > lim * 0.7 && driveForce * Math.sign(Fx) > 0) spinX = Math.min(3, (demand - lim) / Math.max(lim, 200));
-          Fx *= s; Fy *= s;
-        }
-        w.longSlip = spinX;
-        w.latSlip = Math.abs(alpha);
+        w.slip = Math.max(0, rho - 1) / 2;
+        w.slipV = om * R - vLong;
+        w.longSlip = clamp((Math.abs(w.slipV) - kP * vk) / 3, 0, 3);
+        w.latSlip = Math.abs(Math.atan2(vLat, Math.max(Math.abs(vLong), 3)));
+        // how fast the patch is actually sliding over the ground (drives dust, gravel and tyre sound)
+        w.scrubLong = Math.sign(w.slipV) * Math.max(0, Math.abs(w.slipV) - kP * vk);
+        w.scrubLat = Math.max(0, Math.abs(vLat) - pr.peak * Math.max(Math.abs(vLong), 3));
+        w.scrub = Math.hypot(w.scrubLong, w.scrubLat);
         // apply tyre force slightly above the contact (roll-centre approximation)
         _f.set(fx * Fx + rx * Fy, fy * Fx + ry * Fy, fz * Fx + rz * Fy);
         F.add(_f);
         _r.copy(w.cp).addScaledVector(_up, 0.28).sub(this.pos);
         T.add(_v2.crossVectors(_r, _f));
-        // wheel spin (visual + rpm)
-        const roll = vLong / R;
-        const extra = !w.front && this.engineOn ? spinX * 18 * Math.sign(driveForce || 1) : 0;
-        const locked = (this.handbrake > 0.5 && !w.front) || (this.brake > 0.95 && Math.abs(vLong) > 6 && pr.mu < 0.7);
-        const target = locked ? 0 : roll + extra;
-        w.spinVel = lerp(w.spinVel, target, 1 - Math.exp(-dt * 30));
       } else {
         w.contact = false;
         w.len = Math.min(MAX_LEN, w.len + dt * 1.6);
         w.load = 0;
         w.compVel = 0;
         w.slip = 0; w.longSlip = 0;
-        // free wheel: driven wheels rev with throttle
-        if (!w.front && this.engineOn) w.spinVel = lerp(w.spinVel, w.spinVel + this.throttle * 40 * dt * Math.sign(ratio), 0.5);
-        w.spinVel *= 1 - dt * 0.3;
+        w.slipV = 0; w.scrub = 0; w.scrubLat = 0; w.scrubLong = 0; w.gripLoad *= 1 - Math.min(1, dt / 0.03);
+        // a wheel in the air: the engine spins the driven ones up, the brakes stop any of them
+        let om = w.spinVel;
+        if (!w.front) om += dt * (driveT * 0.5 - Math.sign(om) * engBrakeT * 0.5) / (I_WHEEL + iDrive * 0.5);
+        const Tb = (!w.front && this.handbrake > 0.5) ? BRAKE_T.hand : this.brake * (w.front ? BRAKE_T.front : BRAKE_T.rear);
+        const dB = Tb * dt / I_WHEEL;
+        if (Math.abs(om) <= dB) om = 0; else om -= Math.sign(om) * dB;
+        w.spinVel = om * (1 - dt * 0.3);
       }
       w.spin += w.spinVel * dt;
     }
@@ -439,4 +536,4 @@ export class CarPhysics {
   }
 }
 
-export { GEARS, IDLE, REDLINE, MASS };
+export { GEARS, IDLE, REDLINE, MASS, FINAL, torqueCurve };

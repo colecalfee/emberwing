@@ -50,6 +50,7 @@ try {
   let s = await snap();
   check('launch: title shown, no page errors', s.state === 'title' && s.hudVisible.includes('title') && errors.length === 0, errors.join(' | '));
   check('launch: no audio before first interaction', s.audioState === 'none');
+  check('launch: the standard car is the default (no turbo, no nitrous)', s.config === 'na' && s.boost === 0 && !s.nitroOn, `config=${s.config}`);
   await sleep(800);
   await page.screenshot({ path: join(SHOTS, '01-car-in-daylight.png') });
 

@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const CSP = "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; worker-src 'none'";
-const file = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist', 'index.html');
+const file = process.env.EDITION_FILE || join(dirname(fileURLToPath(import.meta.url)), '..', 'dist', 'index.html'); // EDITION_FILE: test another build
 
 export function serveEdition(port = 4174) {
   return new Promise((resolve) => {

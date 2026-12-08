@@ -25,7 +25,7 @@ export async function makeBot(page, log = console.log) {
   // game's steering value matches it (taps trim, holds commit, as a player would)
   async function steerPursuit(s, err, look) {
     const sp = Math.abs(s.fwd);
-    const maxSteer = Math.min(0.56 / (1 + sp / 14), (1.5 * 0.85 * 9.81 * 2.3) / Math.max(1, sp * sp) + 0.06);
+    const maxSteer = s.maxSteer; // the lock the game gives a held key at this speed
     const delta = Math.atan2(2 * 2.3 * Math.sin(err), look);
     const want = Math.max(-1, Math.min(1, delta / maxSteer));
     const cur = s.inputSteer;

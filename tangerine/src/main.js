@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import * as W from './world.js';
 import { buildLandscape, SKY } from './terrain.js';
 import { buildCar, CAR } from './car.js';
-import { CarPhysics } from './carPhysics.js';
+import { CarPhysics, CONFIGS } from './carPhysics.js';
 import { buildHangar } from './hangar.js';
 import { buildPlane, PLANE, PLANE_DOOR } from './plane.js';
 import { Input } from './input.js';
@@ -24,6 +24,8 @@ const settings = {
   reduced: (store.get('tangerine.reduced') ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? '1' : '0')) === '1',
   units: store.get('tangerine.units') || 'mph',
   legend: true,
+  // which car: 'na' (the standard Safari), 'turbo', or 'nitro' (arcade). Chosen on the title screen.
+  config: CONFIGS[params.get('config')] ? params.get('config') : CONFIGS[store.get('tangerine.config')] ? store.get('tangerine.config') : 'na', // ?config= is for the tests
 };
 
 // ---------------------------------------------------------------------------
@@ -107,6 +109,24 @@ function refreshStatus(fpsText = '') {
   $('optSound').textContent = audio.muted ? 'Off' : 'On';
   $('optMotion').textContent = settings.reduced ? 'On' : 'Off';
   $('optUnits').textContent = settings.units;
+  const cfg = CONFIGS[settings.config];
+  $('carName').textContent = cfg.name; $('carNote').textContent = cfg.note;
+  $('optCar').textContent = cfg.name;
+  const nitro = settings.config === 'nitro';
+  for (const id of ['legendBoost', 'pauseBoostL', 'pauseBoostK']) $(id).classList.toggle('hide', !nitro);
+  $('aux').classList.toggle('hide', settings.config === 'na');
+  $('auxLabel').textContent = nitro ? 'Nitrous · arcade' : 'Boost';
+}
+const CONFIG_ORDER = ['na', 'turbo', 'nitro'];
+function cycleConfig() {
+  settings.config = CONFIG_ORDER[(CONFIG_ORDER.indexOf(settings.config) + 1) % CONFIG_ORDER.length];
+  store.set('tangerine.config', settings.config);
+  applyConfig();
+  toast(`${CONFIGS[settings.config].name} · ${CONFIGS[settings.config].note}`, 2.6);
+}
+function applyConfig() {
+  if (phys) { phys.config = settings.config; phys.boost = 0; phys.nitro = 1; phys.nitroOn = false; }
+  refreshStatus();
 }
 const K = (k) => `<kbd>${k}</kbd>`;
 
@@ -227,6 +247,7 @@ function resetWorld() {
   const sp = startPose();
   phys.reset(sp.pos, sp.yaw);
   phys.engineOn = false;
+  applyConfig();
   car.setDoor(0);
   car.setBrake(false);
   G.door = 0; G.doorTarget = 0; G.doorClosed = true;
@@ -459,21 +480,24 @@ function updateCarFx(dt) {
     _dc.setRGB(0, 0, 0);
     for (let k = 0; k < 7; k++) if (w.surf[k] > 0) { _dc.r += DUST_COL[k].r * w.surf[k]; _dc.g += DUST_COL[k].g * w.surf[k]; _dc.b += DUST_COL[k].b * w.surf[k]; }
     _dc.multiplyScalar(1.9);
+    // dust follows what the tyre is doing to the ground: a little from rolling, a lot from
+    // scrubbing sideways, spinning or locking, and it leaves in the direction the tread throws it
     const slip = Math.max(0, w.latSlip - pr.peak * 0.6) * 4 + w.longSlip * 2;
     const rate = pr.dust * (Math.pow(Math.max(0, sp - 2), 1.1) * 0.55 + slip * 26) * (w.front ? 0.5 : 1);
     let n = Number.isFinite(rate) ? Math.min(rate * dt, 4) : 0; // bounded: at most a few grains per wheel per frame
+    const fling = -clamp(w.slipV, -6, 12) * 0.28; // spinning throws it back, a locked wheel pushes it ahead
     while (n > 0) {
       if (Math.random() < n) {
         const back = 0.25;
         dust.emit(
           w.cp.x + (Math.random() - 0.5) * 0.4 - carFwd.x * back, w.cp.y + 0.15, w.cp.z + (Math.random() - 0.5) * 0.4 - carFwd.z * back,
-          phys.vel.x * 0.25 + (Math.random() - 0.5) * 1.6, 0.4 + Math.random() * 1.1, phys.vel.z * 0.25 + (Math.random() - 0.5) * 1.6,
+          phys.vel.x * 0.25 + carFwd.x * fling + (Math.random() - 0.5) * 1.6, 0.4 + Math.random() * 1.1 + Math.abs(fling) * 0.12, phys.vel.z * 0.25 + carFwd.z * fling + (Math.random() - 0.5) * 1.6,
           0.5 + Math.random() * 0.5 + sp * 0.01, 1.6 + Math.random() * 2.2 + pr.dust, _dc, clamp(0.16 + slip * 0.1, 0, 0.32),
         );
       }
       n -= 1;
     }
-    if (!w.front && pr.crunch > 0.25) throwGravel(w, pr, dt);
+    if (pr.crunch > 0.25 && (!w.front || w.slipV < -1.5)) throwGravel(w, pr, dt);
     // tyre tracks
     const sw = w.surf;
     const strength = clamp(0.06 * sw[0] + 0.12 * sw[1] + 0.42 * sw[2] + 0.16 * sw[3] + 0.4 * sw[4] + 0.2 * sw[6] + slip * 0.25, 0, 0.5) * (1 - sw[5]);
@@ -490,26 +514,27 @@ function updateCarFx(dt) {
 // and leaves fine dust behind that hangs in the light for several seconds.
 const _pv = new THREE.Vector3(), _rel = new THREE.Vector3(), _hz = new THREE.Color();
 function throwGravel(w, pr, dt) {
-  const scrub = phys.speed * Math.sin(Math.max(0, Math.min(1.2, w.latSlip) - pr.peak * 0.8));
-  const spin = Math.max(0, Math.min(2, w.longSlip) - 0.6) * 0.8;
-  const slideV = scrub + spin;
+  // sideways scrub and wheelspin (or lock-up) of this tyre, in m/s of rubber sliding over the ground
+  const scrub = w.scrubLat, spinV = w.scrubLong, spin = Math.abs(spinV);
+  const slideV = scrub + 0.5 * spin;
   if (slideV < 0.35) return;
   // ground velocity of the contact patch
   _rel.subVectors(w.cp, phys.pos);
   _pv.crossVectors(phys.angVel, _rel).add(phys.vel);
   const lat = _pv.dot(_v); // car-right component
   const side = Math.sign(lat) || 1;
-  const k = Math.min(1.5, slideV / 3) * Math.min(1, pr.crunch);
+  const k = Math.min(1.5, slideV / 3) * Math.min(1, pr.crunch) * (w.front ? 0.5 : 1);
   let n = Math.min(60 * k * dt, 6);
   while (n > 0) {
     if (Math.random() < n) {
       const out = (1.2 + Math.random() * 3.2) * Math.min(1, scrub / 2);
-      const back = (1.5 + Math.random() * 4.5) * Math.min(1, spin / 1.5);
+      // stones leave at a share of the tread's own slip speed: a spinning tyre roosts them back, a locked one shoves them ahead
+      const back = Math.sign(spinV) * (0.25 + Math.random() * 0.4) * Math.min(spin, 14);
       const big = Math.random() < 0.12;
       grit.emit(
         w.cp.x + _v.x * side * 0.14 + (Math.random() - 0.5) * 0.2, w.cp.y + 0.06, w.cp.z + _v.z * side * 0.14 + (Math.random() - 0.5) * 0.2,
         _pv.x * 0.55 + _v.x * side * out - carFwd.x * back + (Math.random() - 0.5) * 1.4,
-        0.5 + Math.random() * (big ? 1.2 : 2.4),
+        0.5 + Math.random() * (big ? 1.2 : 2.4) + Math.min(2.5, spin * 0.18),
         _pv.z * 0.55 + _v.z * side * out - carFwd.z * back + (Math.random() - 0.5) * 1.4,
         big ? 0.12 + Math.random() * 0.06 : 0.045 + Math.random() * 0.045, w.cp.y - 0.03, _dc,
       );
@@ -518,16 +543,18 @@ function throwGravel(w, pr, dt) {
   }
   // fine haze: few, faint, long-lived; it is what you see hanging after the car has straightened
   _hz.copy(_dc).multiplyScalar(1.22);
-  let wake = 0;
-  let h = Math.min(pr.dust * 16 * Math.min(1.2, slideV / 2.5) * dt, 2);
+  // A sideways slide leaves its haze in the car's wake for a moment. Wheelspin throws it straight
+  // back instead, so it trails behind the car rather than travelling with it.
+  const spinShare = spin / (scrub + spin + 1e-6);
+  let h = Math.min(pr.dust * 16 * Math.min(1.2, (scrub + 0.35 * spin) / 2.5) * dt, 2);
   while (h > 0) {
     if (Math.random() < h) {
+      const wake = (0.55 + Math.random() * 0.4) * (1 - 0.75 * spinShare);
+      const back = spinShare * Math.sign(spinV) * (0.8 + Math.random() * 1.4);
       dust.emit(
         w.cp.x + (Math.random() - 0.5) * 0.8, w.cp.y + 0.25 + Math.random() * 0.3, w.cp.z + (Math.random() - 0.5) * 0.8,
-        // pulled along in the car's wake for a moment, thrown outward, rising slowly
-        // the car drives out of it, and it is still hanging there after the car has straightened
-        (wake = 0.55 + Math.random() * 0.4, _pv.x * wake + _v.x * side * (0.8 + Math.random() * 1.6) + (Math.random() - 0.5) * 0.8), 0.35 + Math.random() * 0.6,
-        _pv.z * wake + _v.z * side * (0.8 + Math.random() * 1.6) + (Math.random() - 0.5) * 0.8,
+        _pv.x * wake + _v.x * side * (0.8 + Math.random() * 1.6) * (1 - spinShare) - carFwd.x * back + (Math.random() - 0.5) * 0.8, 0.35 + Math.random() * 0.6,
+        _pv.z * wake + _v.z * side * (0.8 + Math.random() * 1.6) * (1 - spinShare) - carFwd.z * back + (Math.random() - 0.5) * 0.8,
         1.8 + Math.random() * 1.4, 6 + Math.random() * 3.5, _hz, 0.26 + Math.random() * 0.12, 1,
       );
     }
@@ -670,9 +697,11 @@ function update(dt) {
   if (st === 'title') {
     if (input.pressed('confirm')) startEngine();
     else if (input.pressed('inspect')) { setState('inspect'); rig.setMode('inspect', settings.reduced ? 0 : 1.2); show(hud.title, false); show(hud.inspect, true); audio.start(); if (G.startedAudioAt < 0) G.startedAudioAt = G.time; }
+    else if (input.pressed('config')) cycleConfig();
     else if (input.pressed('throttle')) toast('Press Enter to start the engine', 2);
   } else if (st === 'inspect') {
     if (input.pressed('confirm')) startEngine();
+    else if (input.pressed('config')) cycleConfig();
     else if (input.pressed('inspect')) exitInspect();
   } else if (st === 'starting') {
     if (!G.starterPlayed && G.stateT >= G.starterAt) { G.starterPlayed = true; audio.starter(0.95); }
@@ -708,6 +737,7 @@ function update(dt) {
     brake: driving && input.down('brake') ? 1 : 0,
     steer: driving ? input.steer : 0,
     handbrake: driving && input.down('handbrake') ? 1 : 0,
+    boost: driving && input.down('boost') ? 1 : 0,
   };
   physAcc += dt;
   let steps = 0;
@@ -799,6 +829,11 @@ function update(dt) {
     hud.spd.textContent = String(Math.round(Math.abs(phys.fwdSpeed) * k));
     hud.unit.textContent = settings.units;
     hud.gear.textContent = !phys.engineOn ? '–' : phys.gear < 0 ? 'R' : String(phys.gear);
+    if (settings.config !== 'na') {
+      const v = settings.config === 'turbo' ? phys.boost : phys.nitro;
+      $('auxFill').style.width = `${Math.round(clamp(v, 0, 1) * 100)}%`;
+      $('aux').classList.toggle('live', settings.config === 'turbo' ? phys.boost > 0.5 : phys.nitroOn);
+    }
   } else if (G.state === 'takeoff' || G.state === 'airborne') {
     show(hud.speedo, true);
     hud.spd.textContent = String(Math.round(G.plane.speed * 1.944));
@@ -816,8 +851,8 @@ function feedAudio(dt) {
   let crunch = 0, slip = 0, grounded = 0, slideV = 0;
   for (const w of phys.wheels) {
     if (!w.contact) continue;
-    // sideways scrub (m/s) past the grip peak at the rear tyres, plus wheelspin
-    if (!w.front) slideV += 0.5 * (phys.speed * Math.sin(Math.max(0, Math.min(1.2, w.latSlip) - w.props.peak * 0.8)) + Math.max(0, Math.min(2, w.longSlip) - 0.6) * 0.8);
+    // rubber sliding over the ground (m/s): sideways scrub past the grip peak, plus wheelspin or lock-up
+    slideV += (w.front ? 0.2 : 0.5) * (w.scrubLat + 0.45 * Math.abs(w.scrubLong));
     grounded++;
     for (let k = 0; k < 7; k++) _surfAvg[k] += w.surf[k] * 0.25;
     crunch += w.props.crunch * 0.25;
@@ -837,6 +872,7 @@ function feedAudio(dt) {
     slip: planeRolling ? 0 : slip,
     grounded: planeRolling ? true : grounded > 0,
     shiftDip: phys.shiftTimer > 0,
+    config: phys.config, boost: phys.boost, nitro: phys.nitroOn ? 1 : 0, limiter: phys.limitT > 0,
     stopTc: 0.18,
   };
   // distance attenuation for the car once you walk away from it
@@ -887,6 +923,7 @@ function setPaused(p) {
   G.paused = p;
   input.clear();
   show(hud.pause, p);
+  $('optCarKey').style.visibility = G.state === 'title' || G.state === 'inspect' ? 'visible' : 'hidden';
   audio.setPaused(p);
   refreshStatus();
 }
@@ -901,6 +938,7 @@ function pausedInput() {
     if (input.pressed('mute')) { audio.setMuted(!audio.muted); refreshStatus(); }
     if (input.pressed('motion')) toggleReduced();
     if (input.pressed('units')) { settings.units = settings.units === 'mph' ? 'km/h' : 'mph'; store.set('tangerine.units', settings.units); refreshStatus(); }
+    if (input.pressed('config') && (G.state === 'title' || G.state === 'inspect')) cycleConfig();
   }
 }
 
@@ -964,7 +1002,7 @@ window.__tangerine = {
   },
   capMark() { return capFrame; },
   // render the logged sound calls from frame f0 on into a WAV (base64), 48 kHz stereo
-  // opts: { engine: 'v001' renders the Sound & Slide 001 engine for comparison, engineTrim, seed }
+  // opts: { engine: 'v001' (Sound & Slide 001, the engine in the build that was played) or 'v002' (f660a8d), for comparison; engineTrim; seed }
   async capAudio(f0, f1, opts = {}) {
     const fps = 60, sr = 48000;
     const len = Math.ceil(((f1 - f0) / fps + 0.5) * sr);
@@ -975,6 +1013,7 @@ window.__tangerine = {
     if (opts.seed != null) a.seed = opts.seed >>> 0;
     if (opts.engineTrim != null) a.engineTrim = opts.engineTrim;
     if (opts.engine === 'v001') a.EngineClass = (await import('../dev/engine001.js')).Engine001;
+    if (opts.engine === 'v002') a.engineWorkletUrl = new URL('../dev/flat6-worklet-002.js', import.meta.url);
     a.start(ctx);
     await a.ready;
     // replay everything before f0 instantly (state such as engine on, tickers) is rebuilt by the per-frame updates
@@ -1019,7 +1058,7 @@ window.__tangerine = {
     const q = W.queryRoute(phys.pos.x, phys.pos.z);
     return {
       state: G.state, paused: G.paused, speed: phys.speed, fwd: phys.fwdSpeed, gear: phys.gear, engineOn: phys.engineOn,
-      rpm: phys.rpm, load: phys.load,
+      rpm: phys.rpm, load: phys.load, maxSteer: phys.maxSteer, config: phys.config, boost: phys.boost, nitro: phys.nitro, nitroOn: phys.nitroOn,
       throttle: phys.throttle, steer: phys.steer, inputSteer: input.steer, heldKeys: [...input.held],
       x: phys.pos.x, y: phys.pos.y, z: phys.pos.z, fx: carFwd.x, fz: carFwd.z, s: q.s, d: q.d, dist: q.dist, hit: q.hit, upright: phys.upright,
       plane: { ...G.plane }, walker: { ...G.walker }, transitions: [...G.transitions], replays: G.replays,

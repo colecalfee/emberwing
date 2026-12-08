@@ -17,6 +17,15 @@
 //    and the cooling fan, which don't care about load, are left exposed. A few weak burns as the
 //    fuel dies off and a few lean ones as it comes back are the only transition sounds.
 //  - No pops, bangs or crackle are added.
+//  - Real engines are not perfectly periodic: every firing lands a fraction of a degree early or late
+//    and the gas rushing out is turbulent. Both are modelled, because a perfectly regular pulse train
+//    is exactly what makes a synthesised engine sound like a synthesiser.
+//  - The pipework rings: besides the headers, the exchanger boxes and the silencer shell each have a
+//    resonance, which gives the note its hollow middle and, under load, its hard metallic edge.
+//  - Turbo (optional car): the turbine sits in the exhaust and smooths the pulses, so the note is
+//    rounder and deeper; the compressor adds a whistle that climbs with boost, the intake a rush of
+//    air, and shutting the throttle on boost lets the charge air out in a fluttering sigh.
+//  - Nitrous (arcade car): a hiss as the solenoid opens, then a harder, brighter note while it flows.
 // Everything random comes from a seeded generator, so a render is repeatable.
 
 const TAU = Math.PI * 2;
@@ -99,6 +108,14 @@ export class Flat6Core {
     this.chatter = new Biquad().set('hp', 3200, 0.7, sr);
     this.fanPh = 0; this.fanNoise = new Biquad(); this.fanLow = new Biquad();
     this.exLp = 0; this.outHp = 0; this.outHpx = 0;
+    // pipework resonances and the turbulence in the gas stream
+    this.f1 = new Biquad().set('bp', 410, 2.2, sr); this.f2 = new Biquad().set('bp', 860, 2.8, sr); this.f3 = new Biquad().set('bp', 2650, 3.2, sr);
+    this.exNoise = new Biquad().set('bp', 1500, 0.45, sr); this.tail = new Biquad().set('hp', 2500, 0.7, sr);
+    this.flowLp = 0;
+    // forced induction and nitrous (silent unless asked for)
+    this.spool = 0; this.spoolPh = 0; this.whineBp = new Biquad(); this.rush = new Biquad().set('bp', 1900, 0.5, sr);
+    this.bov = 0; this.bovT = 9; this.bovBp = new Biquad(); this.wasLoad = 0; this.turbo = 0;
+    this.nit = 0; this.purge = 0; this.nitHp = new Biquad().set('hp', 4200, 0.8, sr);
     this.k = 0;
   }
 
@@ -133,25 +150,48 @@ export class Flat6Core {
       rasp = Math.pow(p, 1.4);
       burn = p;
     }
+    // forced induction packs more air in; the turbine then rounds the pulse off. Nitrous burns harder.
+    if (burn > 0) {
+      A *= 1 + 0.55 * this.spool * this.turbo + 0.3 * this.nit;
+      ta *= 1 + 1.6 * this.turbo; tb *= 1 + 0.5 * this.turbo;
+      rasp *= (1 - 0.6 * this.turbo) * (1 + 0.6 * this.nit);
+    }
     const i = this.pNext; this.pNext = (i + 1) % MAXP;
-    this.pT[i] = 0; this.pA[i] = A; this.pTa[i] = ta; this.pTb[i] = tb;
+    // each firing lands a little late by a random fraction of a degree, more so at light load
+    const period = 20 / Math.max(rpm, 300);
+    const late = Math.max(0, 0.006 + 0.006 * this.gauss()) * (1 + 2.5 * (1 - burn)) * period;
+    this.pT[i] = -late; this.pA[i] = A; this.pTa[i] = ta; this.pTb[i] = tb;
     this.pTd[i] = (240 / 360) / Math.max(rpm / 60, 5); // the exhaust valve is open ~240 crank degrees
     this.pR[i] = rasp; this.pBank[i] = bank; this.pOn[i] = 1;
     this.pI[i] = burn; // intake draw for the cylinder now filling
   }
 
   /** Render one block. rpmT, loadT and on are held for the block (128 samples in the worklet). */
-  process(L, R, rpmT, loadT, on, from = 0, to = L.length) {
+  /** ex (optional): { turbo: 0|1, boost: 0..1, nitro: 0|1 } for the two optional cars. */
+  process(L, R, rpmT, loadT, on, from = 0, to = L.length, ex = null) {
     const sr = this.sr, dt = 1 / sr;
     this.loadT = loadT;
+    const turboT = ex && ex.turbo ? 1 : 0, boostT = ex ? ex.boost || 0 : 0, nitT = ex && ex.nitro ? 1 : 0;
+    this.turbo = turboT;
+    const nBlk = to - from;
+    // boost as heard: the physics supplies it, a short lag keeps it smooth between blocks
+    this.spool += (boostT * turboT - this.spool) * (1 - Math.exp(-(nBlk / sr) / 0.03));
+    // shutting the throttle on boost: the charge air leaves through the bypass valve
+    if (turboT && this.wasLoad > 0.5 && loadT < 0.2 && this.spool > 0.25 && this.bovT > 0.5) { this.bov = this.spool; this.bovT = 0; }
+    this.wasLoad += (loadT - this.wasLoad) * 0.5;
+    if (nitT && this.nit < 0.5 && this.purge < 0.05) this.purge = 1;
+    const kNit = 1 - Math.exp(-(nBlk / sr) / 0.05);
+    this.nit += (nitT - this.nit) * kNit;
+    const duller = 1 - 0.42 * turboT;
+    if (turboT) { this.whineBp.set('bp', 2400 + 7200 * Math.pow(this.spool, 0.8), 9, sr); this.bovBp.set('bp', 3400 - 1900 * Math.min(1, this.bovT / 0.35), 1.1, sr); }
     // block-rate filter updates
     const n0 = this.rpm / 7000;
-    this.muffLp.set('lp', 900 + 2800 * this.bright + 900 * n0, 0.6, sr);
-    this.muffLp2.set('lp', 3800 + 3000 * this.bright, 0.7, sr);
+    this.muffLp.set('lp', (1250 + 3600 * this.bright + 1300 * n0) * duller, 0.6, sr);
+    this.muffLp2.set('lp', (4800 + 5200 * this.bright) * duller, 0.7, sr);
     const fire0 = this.rpm / 20;
     this.inRes.set('bp', 300 + 0.55 * fire0, 2.6, sr);
     this.inNoise.set('bp', 520 + 2.2 * fire0, 0.9, sr);
-    const fanHz = (this.rpm / 60) * 1.6, bpf = fanHz * 11;
+    const fanHz = (this.rpm / 60) * 1.68, bpf = fanHz * 11; // 11 blades, driven at 1.68 times crank speed
     this.fanNoise.set('bp', bpf, 1.6, sr);
     this.fanLow.set('bp', bpf * 0.45, 0.6, sr);
     for (let s = from; s < to; s++) {
@@ -162,7 +202,7 @@ export class Flat6Core {
       this.charge += (lt - this.charge) * (dt / (lt > this.charge ? 0.035 : 0.06));
       this.loadSlow += (lt - this.loadSlow) * (dt / 0.14);
       this.heat += (this.charge * (0.4 + 0.6 * rpm / 7000) + 0.25 - this.heat) * (dt / 2.5);
-      this.bright += (this.charge * (0.45 + 0.55 * rpm / 7000) - this.bright) * (dt / 0.05);
+      this.bright += (Math.min(1.2, this.charge * (0.45 + 0.55 * rpm / 7000) * (1 + 0.25 * this.nit)) - this.bright) * (dt / 0.05);
       const n = rpm / 7000;
 
       // crank: 3 firings per crank turn
@@ -178,6 +218,7 @@ export class Flat6Core {
       for (let i = 0; i < MAXP; i++) {
         if (!this.pOn[i]) continue;
         const t = this.pT[i];
+        if (t < 0) { this.pT[i] = t + dt; continue; }
         const A = this.pA[i];
         const blow = A * (1 - Math.exp(-t / this.pTa[i])) * Math.exp(-t / this.pTb[i]);
         const td = this.pTd[i];
@@ -196,11 +237,21 @@ export class Flat6Core {
       const ya = this.pipeA.run(xa, this.heat, g);
       const yb = this.pipeB.run(xb, this.heat, g);
       this.bankDelay[this.bdW] = yb; const ybd = this.bankDelay[(this.bdW - this.bdN + 256) & 255]; this.bdW = (this.bdW + 1) & 255;
-      let ex = ya + 0.88 * ybd;
-      ex += 0.4 * this.raspBp.run(this.noise() * env) * (0.5 + n);
+      // one bank reaches the silencer a little weaker than the other (a turbo's collector evens them out):
+      // that leaves the half orders in, the growl under a flat six's note
+      let ex = ya + (0.64 + 0.32 * this.turbo) * ybd;
+      // turbulence: the gas stream hisses as it leaves, in step with the pulses
+      const flow = xa + xb;
+      this.flowLp += (flow - this.flowLp) * 0.02;
+      const w1 = this.noise();
+      ex += 0.4 * this.raspBp.run(w1 * env) * (0.5 + n) + (0.22 + 0.3 * this.bright) * (1 - 0.5 * this.turbo) * this.exNoise.run(w1 * (0.35 * this.flowLp + 0.65 * flow));
       ex = this.muffLp2.run(this.muffLp.run(ex));
-      ex += 0.45 * this.body.run(ex) + 0.35 * this.bright * this.tin.run(ex);
-      ex *= 1.5;
+      // the pipework's own resonances: body, the hollow middle, and the metallic edge that comes with load
+      const br = this.bright, edge = 1 - 0.55 * this.turbo;
+      ex += 0.45 * this.body.run(ex) + (0.55 + 0.25 * br) * this.f1.run(ex) + (0.3 + 0.95 * br) * edge * this.f2.run(ex)
+        + 0.5 * br * edge * this.tin.run(ex) + 0.7 * br * (0.35 + n) * edge * this.f3.run(ex);
+      ex += 0.05 * br * (0.3 + n) * this.tail.run(w1 * this.flowLp);
+      ex *= 1.12;
 
       // intake: plenum moan on load, a gasp when the throttle opens, a thin whistle when shut
       const gasp = Math.max(0, lt - this.loadSlow);
@@ -211,15 +262,31 @@ export class Flat6Core {
       // valve train: 12 small closing clicks per cycle, the same at any load
       let tk = 0;
       if (this.tick) { tk = (0.6 + 0.8 * this.rnd()); this.tick = 0; }
-      const mech = (0.16 + 0.34 * n) * (this.tickA.run(tk) * 1.6 + this.tickB.run(tk * 0.8)) + 0.012 * n * this.chatter.run(this.noise());
+      const mech = (0.2 + 0.4 * n) * (this.tickA.run(tk) * 1.6 + this.tickB.run(tk * 0.8)) + (0.006 + 0.016 * n) * this.chatter.run(this.noise());
 
       // cooling fan: blade tone and air rush, rising with revs
       this.fanPh += TAU * bpf * dt; if (this.fanPh > TAU) this.fanPh -= TAU;
       const fl = Math.min(1.4, fanHz / 170); const fl2 = fl * fl;
-      const fan = 0.012 * fl2 * (Math.sin(this.fanPh) + 0.35 * Math.sin(2 * this.fanPh)) + fl2 * (0.05 * this.fanNoise.run(this.noise()) + 0.035 * this.fanLow.run(this.noise()));
+      const fan = 0.026 * fl2 * (Math.sin(this.fanPh) + 0.4 * Math.sin(2 * this.fanPh) + 0.15 * Math.sin(3 * this.fanPh)) + fl2 * (0.07 * this.fanNoise.run(this.noise()) + 0.04 * this.fanLow.run(this.noise()));
 
       // the single tailpipe sits to the left of centre from behind
-      const c = ink + mech + fan;
+      let c = ink + mech + fan;
+      if (this.turbo) {
+        // compressor whistle (a narrow band of noise plus its tone, climbing with boost), the rush of charge air, the bypass sigh
+        const sp = this.spool;
+        this.spoolPh += TAU * (2400 + 7200 * Math.pow(sp, 0.8)) * dt; if (this.spoolPh > TAU) this.spoolPh -= TAU;
+        const w2 = this.noise();
+        c += Math.pow(sp, 1.4) * (0.022 * Math.sin(this.spoolPh) + 0.5 * this.whineBp.run(w2)) * (0.5 + 0.5 * n) + 0.11 * sp * this.charge * this.rush.run(w2);
+        if (this.bovT < 0.6) {
+          const e = Math.exp(-this.bovT / 0.16), flutter = 0.55 + 0.45 * Math.sin(TAU * (26 - 14 * this.bovT) * this.bovT);
+          c += 0.55 * this.bov * e * flutter * this.bovBp.run(w2);
+          this.bovT += dt;
+        }
+      }
+      if (this.nit > 0.01 || this.purge > 0.01) {
+        c += (0.05 * this.nit + 0.3 * this.purge) * this.nitHp.run(this.noise());
+        this.purge *= 1 - dt / 0.12;
+      }
       let l = 1.0 * ex + c, r = 0.8 * ex + c;
       l = Math.tanh(l * 0.9) / 0.9; r = Math.tanh(r * 0.9) / 0.9;
       L[s] = l; if (R !== L) R[s] = r;

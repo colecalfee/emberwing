@@ -16,6 +16,7 @@ import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import path from 'node:path';
+import { makeDrivers } from './drivers.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
@@ -34,7 +35,8 @@ const START_S = +(process.env.START_S || 2860), START_V = +(process.env.START_V 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 page.on('pageerror', (e) => console.log('PAGEERROR', e.message));
-await page.goto(URL + '?capture');
+const CONFIG = (rest.find((a) => a.startsWith('--config=')) || '').slice(9); // na (default), turbo, nitro
+await page.goto(URL + '?capture' + (CONFIG ? '&config=' + CONFIG : ''));
 await page.waitForFunction(() => window.__tangerine && window.__tangerine.G.state === 'title', null, { timeout: 180000 });
 
 const held = new Set();
@@ -50,7 +52,7 @@ async function step(n, shot) {
     const look = 7 + s.speed * 0.55;
     // rear slide in m/s, the same measure the audio uses
     let slideV = 0;
-    for (const w of p.wheels) if (!w.front && w.contact) slideV += 0.5 * (p.speed * Math.sin(Math.max(0, Math.min(1.2, w.latSlip) - w.props.peak * 0.8)) + Math.max(0, Math.min(2, w.longSlip) - 0.6) * 0.8);
+    for (const w of p.wheels) if (w.contact) slideV += (w.front ? 0.2 : 0.5) * (w.scrubLat + 0.45 * Math.abs(w.scrubLong));
     // body slip angle: velocity vs heading
     const vf = p.vel.x * s.fx + p.vel.z * s.fz, vr = p.vel.x * -s.fz + p.vel.z * s.fx;
     return { img, s, look, slideV, beta: Math.atan2(vr, Math.max(0.5, Math.abs(vf))), yawRate: p.angVel.y, frame: T.capMark(),
@@ -58,10 +60,6 @@ async function step(n, shot) {
   }, { n, shot, W, H });
 }
 
-function headingErr(s, tx, tz) {
-  const dx = tx - s.x, dz = tz - s.z, l = Math.hypot(dx, dz) || 1;
-  return Math.atan2((dx * -s.fz + dz * s.fx) / l, (dx * s.fx + dz * s.fz) / l);
-}
 // same pursuit as the e2e bot: work out the wheel angle, tap/hold until the game's steer matches
 async function steerWant(s, want) {
   const cur = s.inputSteer;
@@ -69,69 +67,14 @@ async function steerWant(s, want) {
   else if (want < cur - 0.05) { await up('KeyD'); await down('KeyA'); }
   else { await up('KeyA'); await up('KeyD'); }
 }
-function pursuit(s, err, look) {
-  const sp = Math.abs(s.fwd);
-  const maxSteer = Math.min(0.56 / (1 + sp / 14), (1.5 * 0.85 * 9.81 * 2.3) / Math.max(1, sp * sp) + 0.06);
-  return Math.max(-1, Math.min(1, Math.atan2(2 * 2.3 * Math.sin(err), look) / maxSteer));
-}
 async function pedals(s, thr, brk, hb) {
   if (hb) await down('Space'); else await up('Space');
   if (thr) await down('KeyW'); else await up('KeyW');
   if (brk) await down('KeyS'); else await up('KeyS');
 }
 
-// ---- the two drivers ----
-// CLEAN: brake on the run-in to bend speed, hold a tidy line, roll on the throttle on exit.
-// SLIDE: arrive hot, lift at turn-in so the rear steps out, catch it with opposite lock,
-//        drive it through on the throttle, then straighten and hook up.
-const P = (k, d) => (process.env[k] !== undefined ? +process.env[k] : d);
-const mem = { thr: false, tap: 0, acc: 0 };
-// Feathering: a keyboard player holds a speed by pulsing W. The duty cycle follows the speed
-// error and the pulses are short, so the smoothed throttle sits part-open (light load)
-// instead of swinging between full load and a lift.
-function feather(s, target) {
-  const duty = Math.max(0, Math.min(0.9, 0.35 + (target - s.speed) * 0.35));
-  mem.acc += duty;
-  if (mem.acc >= 1) { mem.acc -= 1; return true; }
-  return false;
-}
-const policy = {
-  // CLEAN: on the gas down the run-in, lift and roll off to bend speed, feather through
-  // on a tidy line, back on the gas once the exit opens.
-  clean(st) {
-    const { s } = st;
-    const err = headingErr(s, st.a.x, st.a.z);
-    let thr = false, brk = false;
-    if (s.s < P('CL_LIFT', 2935)) thr = true;                     // on load down the run-in
-    else if (s.s < 2972) { brk = s.speed > P('CL_V', 11) + 1.5; thr = s.speed < P('CL_V', 11) && feather(s, P('CL_V', 11)); }
-    else if (s.s < P('CL_EXIT', 3030)) thr = feather(s, P('CL_V', 11));
-    else thr = s.speed < 15 ? true : feather(s, 15);
-    return { steer: pursuit(s, err, st.look), thr, brk };
-  },
-  // SLIDE: arrive faster on the gas, lift and flick the handbrake at turn-in, catch it with
-  // opposite lock and hold the angle on the throttle, then straighten and let it hook up.
-  slide(st) {
-    const { s } = st;
-    const err = headingErr(s, st.a.x, st.a.z);
-    let steer = pursuit(s, err, st.look);
-    let thr = false, brk = false, hb = false;
-    const IN = P('SL_IN', 2980), TAP = P('SL_TAP', 0.55), OUT = P('SL_OUT', 3035);
-    const LIFT = P('SL_LIFT', 10), COMMIT = P('SL_COMMIT', 25);
-    if (s.s < IN - LIFT - COMMIT) thr = s.speed < P('SL_V', 15) - 1 ? true : feather(s, P('SL_V', 15));
-    else if (s.s < IN - LIFT) thr = true;                            // on load into the braking point
-    else if (s.s < IN) thr = false;                                  // lift: weight onto the nose, turn in
-    else if (s.s < OUT) {
-      if (mem.tap === 0) mem.tap = st.frame;
-      const since = (st.frame - mem.tap) / 60;
-      if (since < TAP) { hb = true; steer = Math.max(steer, P('SL_TURN', 1)); }
-      else {
-        steer = steer + st.beta * P('SL_K', 1.2);
-        thr = Math.abs(st.beta) < P('SL_BMAX', 0.5);
-      }
-    } else { thr = s.speed < 15 ? true : feather(s, 15); steer = steer + st.beta * 1.5; }
-    return { steer: Math.max(-1, Math.min(1, steer)), thr, brk, hb };
-  },
-};
+// ---- the two drivers live in tests/drivers.mjs, shared with the headless harness ----
+const { policy } = makeDrivers((k, d) => (process.env[k] !== undefined ? +process.env[k] : d));
 
 // ---- run ----
 await page.keyboard.press('Enter');
@@ -222,7 +165,7 @@ if (ENGINES.length) {
     writeFileSync(`${base}-${id}.events.json`, JSON.stringify({ trim: +trim, events: r.events, slipEnv: r.slipTrace }));
   }
   await browser.close();
-  for (const id of ENGINES) mux(`${base}-${id}.wav`, `${base}-${id}.mp4`);
+  if (!AUDIO_ONLY) for (const id of ENGINES) mux(`${base}-${id}.wav`, `${base}-${id}.mp4`);
   writeFileSync(`${base}.compare.json`, JSON.stringify(report, null, 1));
   console.log(JSON.stringify(report, null, 1));
   process.exit(0);

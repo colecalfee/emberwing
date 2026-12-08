@@ -25,9 +25,9 @@ let js = out.outputFiles[0].text;
 // keep the HTML parser from ending the script early
 js = js.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
 
-let rev = 'unknown';
-try { rev = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim(); } catch { /* not a checkout */ }
-try { if (execSync('git status --porcelain -- src index.html vendor', { cwd: root }).toString().trim()) rev += '+'; } catch { /* ignore */ }
+let rev = process.env.REV || 'unknown';
+if (!process.env.REV) try { rev = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim(); } catch { /* not a checkout */ }
+if (!process.env.REV) try { if (execSync('git status --porcelain -- src index.html vendor', { cwd: root }).toString().trim()) rev += '+'; } catch { /* ignore */ }
 
 let html = readFileSync(join(root, 'index.html'), 'utf8');
 const must = (re, what) => { if (!re.test(html)) throw new Error('index.html: expected ' + what); };
