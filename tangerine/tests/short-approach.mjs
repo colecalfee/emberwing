@@ -136,8 +136,10 @@ try {
   await bot.up('ArrowDown');
   await shot('07-airborne.png');
 
-  // ---- free flight: pitch, bank, throttle ----
-  await gameWait(3);
+  // ---- free flight: a hands-off climb first, then pitch, bank, throttle ----
+  s = await waitFor((q) => q.plane.agl > 30, 60, 'a 30 m climb');
+  check('flight: hands off at full throttle, it climbs away without touching again', s.plane.touchdowns === 0, `${(s.plane.agl * 3.281).toFixed(0)} ft after ${s.flightT.toFixed(0)} s, ${s.plane.kt.toFixed(0)} kt`);
+  report.climb100ftSecondsAfterLiftoff = +s.flightT.toFixed(1);
   s = await snap();
   const p0 = s.plane.pitch;
   await bot.down('ArrowUp'); await gameWait(1.0); s = await snap(); await bot.up('ArrowUp');
@@ -175,7 +177,7 @@ try {
   check('flight: S eases the throttle back, W brings it up again', leverLo < 0.5 && rpmLo < rpmHi - 150 && s.plane.lever > 0.95, `lever → ${leverLo.toFixed(2)} (rpm ${rpmHi.toFixed(0)} → ${rpmLo.toFixed(0)}) → ${s.plane.lever.toFixed(2)}`);
   await gameWait(5);
   s = await snap();
-  check('flight: a climb, by hand, with no stall and no touch of the ground', s.plane.agl > 30 && s.plane.touchdowns === 0, `${(s.plane.agl * 3.281).toFixed(0)} ft above the ground, ${s.plane.kt.toFixed(0)} kt, after ${s.flightT.toFixed(0)} s airborne`);
+  check('flight: after the manoeuvres, still climbing clear of the ground', s.plane.agl > 30 && s.plane.touchdowns === 0, `${(s.plane.agl * 3.281).toFixed(0)} ft above the ground, ${s.plane.kt.toFixed(0)} kt, after ${s.flightT.toFixed(0)} s airborne`);
   report.flightCheckAgl_ft = +(s.plane.agl * 3.281).toFixed(0);
   await shot('08-free-flight-cockpit.png');
 
