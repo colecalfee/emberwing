@@ -1,0 +1,187 @@
+{
+ "pass": 33,
+ "total": 33,
+ "results": [
+  {
+   "name": "policy: page served with the delivery header, exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cold load: title, no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "policy is real: storage refused, game carried on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "engine: voice running and audible after Enter",
+   "ok": true,
+   "detail": "voice=main-thread gain=1.200"
+  },
+  {
+   "name": "drive: the short route by keyboard, to the apron",
+   "ok": true,
+   "detail": "runT 41.6 s, max 19.4 m/s, max 1.7 m off centre, route 592 m"
+  },
+  {
+   "name": "drive: the hangar is first seen past the crest",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "park: the apron offers the switch-off (no checkpoint)",
+   "ok": true,
+   "detail": "prompt=\"E Switch off the engine\""
+  },
+  {
+   "name": "park: E switches off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "park: the engine goes quiet",
+   "ok": true,
+   "detail": "engine gain 0"
+  },
+  {
+   "name": "board: inside the hangar shade, one prompt at the plane door",
+   "ok": true,
+   "detail": "prompt=\"E Board the plane\" interior=1.00 walk 12.8 s"
+  },
+  {
+   "name": "board: straight into the cockpit, no interstitial or menu",
+   "ok": true,
+   "detail": "cam=cockpit menus="
+  },
+  {
+   "name": "board: starter ran, prop turning",
+   "ok": true,
+   "detail": "rpm=474"
+  },
+  {
+   "name": "takeoff: W pushes the throttle up and it stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "takeoff: rotation by the player lifts it off",
+   "ok": true,
+   "detail": "liftoff at 56 kt, 228 m from the hangar mark"
+  },
+  {
+   "name": "flight: hands off at full throttle, it climbs away without touching again",
+   "ok": true,
+   "detail": "99 ft after 13 s, 73 kt"
+  },
+  {
+   "name": "flight: ↑ lowers the nose, ↓ raises it",
+   "ok": true,
+   "detail": "pitch 7.9° → -4.6° with ↑; 10.2° → 29.5° with ↓"
+  },
+  {
+   "name": "reduced motion: the cockpit does not roll the horizon",
+   "ok": true,
+   "detail": "camera roll 18.5° normally, 0.0° with reduced motion, bank -18°"
+  },
+  {
+   "name": "flight: ← banks left, → banks right",
+   "ok": true,
+   "detail": "-18° then 18°"
+  },
+  {
+   "name": "flight: let go, the wings come back toward level",
+   "ok": true,
+   "detail": "bank 2.7°"
+  },
+  {
+   "name": "flight: S eases the throttle back, W brings it up again",
+   "ok": true,
+   "detail": "lever → 0.33 (rpm 2566 → 1851) → 1.00"
+  },
+  {
+   "name": "flight: after the manoeuvres, still climbing clear of the ground",
+   "ok": true,
+   "detail": "330 ft above the ground, 75 kt, after 35 s airborne"
+  },
+  {
+   "name": "view: C gives the chase view",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "view: C again looks back at the road from the air",
+   "ok": true,
+   "detail": "(0.01, -0.01) (0.06, -0.00)"
+  },
+  {
+   "name": "view: C returns to the cockpit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mute: M silences everything",
+   "ok": true,
+   "detail": "master 0.000, plane was 0.484"
+  },
+  {
+   "name": "mute: M again brings it back",
+   "ok": true,
+   "detail": "master 0.750 plane 0.484"
+  },
+  {
+   "name": "restart: Enter in the air puts you back in the car at once, clean",
+   "ok": true,
+   "detail": "105 ms game time, 1152 ms wall incl. test round trip; s=36.0 leftovers="
+  },
+  {
+   "name": "restart: R from the pause panel restarts too",
+   "ok": true,
+   "detail": "state=starting"
+  },
+  {
+   "name": "second run: park, walk, board and lift off again",
+   "ok": true,
+   "detail": "liftoff at 56 kt"
+  },
+  {
+   "name": "sound: no \"engine sound unavailable\" warning",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "policy: nothing fetched from anywhere else",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "policy: nothing refused by the policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "report": {
+  "coldLoadWallSeconds": 4.8,
+  "engineVoice": "main-thread",
+  "crestAtRunT": 24.6,
+  "driveTimeSeconds": 45.4,
+  "parkedAtRunT": 47.1,
+  "walkSeconds": 12.8,
+  "firstAirborneAtRunT": 81.9,
+  "liftoffKt": 56,
+  "climb100ftSecondsAfterLiftoff": 13.5,
+  "flightCheckAgl_ft": 330,
+  "airborneFlownSeconds": 39,
+  "restartGameMs": 105,
+  "fileBytes": 724812,
+  "browser": "Chromium 158.0.8127.88 (Playwright, headless, SwiftShader software WebGL), timescale 0.3"
+ }
+}

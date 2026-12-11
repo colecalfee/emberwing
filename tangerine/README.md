@@ -32,7 +32,30 @@ Takeoff: hold `W` until the lever is up (prompted), keep it straight, and at abo
 
 **Tests.** `node tests/short-approach.mjs` plays the whole thing from a cold load by real key events, on the single file under the delivery page's exact header; `--url=http://localhost:4173` runs it on the dev server. `node --import ./tests/sim/three-loader.mjs tests/sim/short-route.mjs` and `tests/sim/flight.mjs` drive the route and fly the plane headless. `tests/e2e.mjs` is 003's regression with its route and ending steps updated. Results: see *Short Approach: results* at the end of this section.
 
-<!-- results -->
+## Short Approach: results
+
+**Played from a cold load by real key events** (`tests/short-approach.mjs`) on `dist/short-approach/index.html` (708 kB, built from `dd40439`), served under the delivery page's exact header. Chromium 158 headless (Playwright), SwiftShader software WebGL, 640×360, game clock slowed to 0.3× so the keyboard bot keeps up; all times below are game time. **33/33 checks passed.** Screenshots and `report.json` in `shots/short-approach/`.
+
+| | |
+|---|---|
+| Drive (engine running to switch-off), the test's keyboard bot | **45.4 s**: on the apron road at 41.6 s, about 4 s of the bot crawling into its parking spot. Crest (hangar in view) at 24.6 s after Enter. |
+| Same route headless at the bot's pace / 25% keener | 39 s / 34 s to the route's end (`tests/sim/short-route.mjs`) |
+| Walk, car door to plane door | 12.8 s |
+| First airborne, from Enter at the car | **81.9 s** (park 47.1 s; walk, board, starter, throttle up, about 15 s of takeoff roll) |
+| Liftoff | 56 kt, about 230 m from the hangar mark; 100 ft about 13.5 s later |
+| Free flight checked | ↑/↓ pitch, ←/→ bank both ways (±18°), wings ease back to level when let go, throttle back to 0.32 and up again, 330 ft and still climbing after 35 s, no touch of the ground after liftoff |
+| Look back | `C` twice: the road between the bend and the crest lands at the centre of the picture |
+| Restart | `Enter` in the air: back in the car on the start line in one frame (105 ms of game time); `Esc` then `R` from the pause panel also. Clean state, plane back in the hangar, silent. A second full park-walk-board-liftoff after restart passed. |
+| Mute | `M` takes the master bus to 0, `M` brings it back |
+| Reduced motion | cockpit horizon does not roll (0.0° against 18.5° normally at 18° of bank) |
+| Policy | storage refused and the game carries on; nothing fetched; nothing refused; no page errors; car engine on the main-thread voice, audible |
+
+**The drive time is at the top of the 30–45 s aim** with the test's bot, which is cautious (19 m/s at most, 13 m/s through the bend, slow onto the apron). A person driving normally should be in the low-to-mid 30s; that is an estimate from the headless runs, not measured with a person.
+
+**Not tested:** Safari, Firefox, a real Mac or any real GPU (all runs were software WebGL in a Linux container); frame rate and whether the main-thread engine crackles; anything by ear (no one has heard the starter, prop, wind or the new mix); trackpad or mouse look in the cockpit (there is none); touch (not required).
+
+**Known rough edges.** From the crest the hangar is small in the picture at first (about 230 m away, in the basin); the runway line reads first. The cockpit is a simple frame, panel and yokes, not a detailed interior; the instruments are decorative (speed and height are in the corner readout). The flight model's numbers are First Circuit's, recalled and unverified.
+
 
 ## Play
 
