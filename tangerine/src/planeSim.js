@@ -128,7 +128,7 @@ export class PlaneSim {
     let pen = contact(s.q);
     const touching = Math.max(pen[0], pen[1], pen[2]) > -0.03;
     if (!touching) { this.onGround = false; this.noseDown = false; return; }
-    if (!this.onGround) { this.touchdowns++; this.maxSink = Math.max(this.maxSink, -s.vel[1]); }
+    if (!this.onGround && this.airborne) { this.touchdowns++; this.maxSink = Math.max(this.maxSink, -s.vel[1]); } // only after a real liftoff
     this.onGround = true;
     const e = eulerOf(s.q);
     // wings level on the wheels, pitch between nosewheel-on-the-ground and the tail touching

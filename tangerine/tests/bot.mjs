@@ -39,7 +39,7 @@ export async function makeBot(page, log = console.log) {
     else if (s.speed > target + 2.5) { await up('KeyW'); await down('KeyS'); }
     else { await up('KeyW'); await up('KeyS'); }
   }
-  const SPEED = { start: 20, playa: 37, rough: 16, run: 22, loose: 11.5, climb: 19, descent: 18, apron: 9 };
+  const SPEED = { start: 20, playa: 37, rough: 16, run: 22, loose: 13, climb: 19, descent: 18, apron: 9 };
 
   async function driveRoute({ timeoutMs = 30 * 60 * 1000, stats } = {}) {
     const t0 = Date.now();

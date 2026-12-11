@@ -57,7 +57,7 @@ export function headingErr(s, tx, tz) {
 }
 
 /** The e2e keyboard bot's route driver (tests/bot.mjs), stepping the sim instead of a browser. */
-export const BOT_SPEED = { start: 20, playa: 37, rough: 16, run: 22, loose: 11.5, climb: 19, descent: 18, apron: 9 };
+export const BOT_SPEED = { start: 20, playa: 37, rough: 16, run: 22, loose: 13, climb: 19, descent: 18, apron: 9 };
 export function botStep(sim, SPEED = BOT_SPEED) {
   const s = sim.snap(), look = 7 + s.speed * 0.55;
   const a = sim.routeAhead(s.s, look), far = sim.routeAhead(s.s, 25 + s.speed * 1.6);

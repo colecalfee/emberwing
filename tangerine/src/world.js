@@ -78,7 +78,7 @@ export function inHangar(x, z, margin = 0) {
 // (Drive In 003's long route, start → playa → rough wash → loose bend → climb, is kept on its
 // own branch, claude/tangerine-drive-in-prototype-r9lcyp.)
 const CONTROL = [
-  [-1290, 2163, 'start'], [-1258, 2164, 'start'], [-1226, 2167, 'run'], [-1196, 2172, 'loose'],
+  [-1262, 2164, 'start'], [-1236, 2166, 'start'], [-1212, 2168, 'run'], [-1190, 2173, 'loose'],
   [-1168, 2182, 'loose'], [-1146, 2200, 'loose'], [-1133, 2226, 'loose'], [-1124, 2258, 'climb'],
   [-1104, 2314, 'climb'], [-1074, 2366, 'descent'], [-1036, 2432, 'descent'],
   [-994, 2488, 'descent'], [-950, 2530, 'apron'], [-916, 2572, 'apron'], [-896, 2585, 'apron'],
