@@ -357,6 +357,7 @@ function switchOff() {
   G.ticking = 0.001;
   if (G.parkedAt < 0) G.parkedAt = G.runT;
   setState('parked');
+  show(hud.legend, false); // the car's keys are done with
   setPrompt('');
 }
 

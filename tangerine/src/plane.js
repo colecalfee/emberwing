@@ -102,7 +102,8 @@ export function buildPlane() {
 
   const f = fuselage();
   const fm = new THREE.Mesh(f.body, paint); fm.castShadow = true; fm.receiveShadow = true; body.add(fm);
-  body.add(new THREE.Mesh(f.glass, glassM));
+  const glass = new THREE.Mesh(f.glass, glassM);
+  body.add(glass);
   // cabin interior silhouette
   const cab = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.7, 1.9), new THREE.MeshStandardMaterial({ color: 0x0d0d0d, roughness: 1 }));
   cab.position.set(0, 1.25, 0.35); body.add(cab);
@@ -218,12 +219,12 @@ export function buildPlane() {
     const ringM = new THREE.MeshStandardMaterial({ color: 0xb9bcbf, roughness: 0.4, metalness: 0.6 });
     const needleM = new THREE.MeshBasicMaterial({ color: 0xf2efe6 });
     const panel = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.44, 0.06), panelM);
-    panel.position.set(0, 1.36, -0.86); panel.rotation.x = -0.12; cockpit.add(panel);
+    panel.position.set(0, 1.3, -0.86); panel.rotation.x = -0.12; cockpit.add(panel);
     const shield = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.05, 0.26), shieldM);
-    shield.position.set(0, 1.6, -0.84); cockpit.add(shield);
+    shield.position.set(0, 1.54, -0.84); cockpit.add(shield);
     for (let k = 0; k < 6; k++) {
       const g = new THREE.Group();
-      g.position.set(-0.46 + (k % 3) * 0.15, 1.45 - Math.floor(k / 3) * 0.15, -0.82);
+      g.position.set(-0.46 + (k % 3) * 0.15, 1.39 - Math.floor(k / 3) * 0.15, -0.82);
       g.rotation.x = -0.12;
       const face = new THREE.Mesh(new THREE.CircleGeometry(0.058, 20), faceM); face.position.z = 0.032; g.add(face);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.008, 6, 24), ringM); ring.position.z = 0.034; g.add(ring);
@@ -239,6 +240,18 @@ export function buildPlane() {
     }
     const floor = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.04, 1.6), shieldM);
     floor.position.set(0, 0.95, 0.1); cockpit.add(floor);
+    // the cabin frame: windscreen posts, centre post, roof, door frames and sills
+    const frameM = new THREE.MeshStandardMaterial({ color: 0x3a3631, roughness: 0.9 });
+    const bar = (w, h, d, x, y, z, rx = 0, rz = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), frameM); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); cockpit.add(m); };
+    for (const sx of [-1, 1]) {
+      bar(0.06, 0.62, 0.06, sx * 0.55, 1.86, -0.7, 0.55, sx * 0.08); // windscreen post
+      bar(0.06, 0.5, 0.06, sx * 0.62, 1.78, 0.45); // door post
+      bar(0.06, 0.06, 1.2, sx * 0.6, 2.05, -0.12); // roof rail
+      bar(0.05, 0.42, 1.25, sx * 0.62, 1.3, -0.12); // door panel below the window
+    }
+    bar(0.03, 0.5, 0.04, 0, 1.84, -0.72, 0.55); // centre strip
+    bar(1.24, 0.04, 1.3, 0, 2.08, -0.1); // headliner
+    bar(1.22, 0.08, 0.1, 0, 2.04, -0.62); // header above the windscreen
   }
   body.add(cockpit);
 
@@ -253,15 +266,16 @@ export function buildPlane() {
     setCockpit(on) {
       cockpit.visible = on;
       cab.visible = !on;
-      paint.side = on ? THREE.DoubleSide : THREE.FrontSide;
-      glassM.opacity = on ? 0.12 : 0.78;
-      paint.needsUpdate = true;
+      fm.visible = !on; // the outer skin is not drawn from inside; the cabin frame stands in for it
+      glass.visible = !on;
+      prop.userData.cockpit = on;
     },
     setProp(rpm, dt) {
       const blades = prop.userData.blades;
       blades.rotation.z += (rpm / 60) * Math.PI * 2 * dt;
       const blur = Math.min(1, Math.max(0, (rpm - 500) / 900));
       prop.userData.disc.material.opacity = blur * 0.32;
+      prop.userData.disc.visible = !prop.userData.cockpit; // from the seat the blur would read as a grey dome
       blades.visible = blur < 0.85;
     },
   };

@@ -170,24 +170,25 @@ export class CameraRig {
   }
 
   viewBackPose(ctx, p, q, dt) {
-    // ahead of and beside the climbing plane, looking back past it across
-    // the basin, the hangar and the road over the ridge
+    // over the plane's shoulder, looking back at the road: the plane in the foreground,
+    // the road from the bend to the crest (and the hangar below it) beyond
     const pp = ctx.planePos;
-    const f = _v.set(ctx.planeFwd.x, 0, ctx.planeFwd.z).normalize();
-    const right = new THREE.Vector3(-f.z, 0, f.x);
-    const want = new THREE.Vector3().copy(pp).addScaledVector(f, 16).addScaledVector(right, -11);
-    want.y = pp.y + 3.5;
+    const toRoad = _v.set(ctx.lookBack.x - pp.x, 0, ctx.lookBack.z - pp.z);
+    const dist = toRoad.length();
+    toRoad.normalize();
+    const right = new THREE.Vector3(-toRoad.z, 0, toRoad.x);
+    const want = new THREE.Vector3().copy(pp).addScaledVector(toRoad, -15).addScaledVector(right, 5);
+    want.y = pp.y + 4.5;
     const vb = this.viewBack;
     if (!vb.init) { vb.pos.copy(want); vb.init = true; }
-    vb.pos.lerp(want, 1 - Math.exp(-dt * (this.reduced ? 3 : 1.8)));
+    vb.pos.lerp(want, 1 - Math.exp(-dt * (this.reduced ? 6 : 4)));
     p.copy(vb.pos);
     p.y = Math.max(p.y, heightAt(p.x, p.z) + 3);
-    // aim between the plane and what lies behind it
-    const behind = new THREE.Vector3().copy(ctx.lookBack);
-    const aim = new THREE.Vector3().copy(pp).lerp(behind, 0.28);
-    aim.y = lerp(pp.y, behind.y, 0.4);
+    // aim at the road, lifted a little when it is near so the plane stays in the picture
+    const aim = new THREE.Vector3().copy(ctx.lookBack);
+    aim.y = lerp(ctx.lookBack.y, pp.y, clamp(60 / Math.max(dist, 60), 0, 0.8));
     lookQuat(p, aim, UP, q);
-    return 46;
+    return 40;
   }
 
   update(dt, ctx, input) {
