@@ -30,7 +30,7 @@ Takeoff: hold `W` until the lever is up (prompted), keep it straight, and at abo
 
 **Reduced motion** (`N`): as before, plus the cockpit camera does not roll the horizon with the wings.
 
-**Tests.** `node tests/short-approach.mjs` plays the whole thing from a cold load by real key events, on the single file under the delivery page's exact header; `--url=http://localhost:4173` runs it on the dev server. `node --import ./tests/sim/three-loader.mjs tests/sim/short-route.mjs` and `tests/sim/flight.mjs` drive the route and fly the plane headless. `tests/e2e.mjs` is 003's regression with its route and ending steps updated. Results: see *Short Approach: results* at the end of this section.
+**Tests.** `tests/e2e.mjs` (003's regression, route and ending steps updated) on the same single file under the same header: **37/37**, log in `tests/last-run.log`. `node tests/short-approach.mjs` plays the whole thing from a cold load by real key events, on the single file under the delivery page's exact header; `--url=http://localhost:4173` runs it on the dev server. `node --import ./tests/sim/three-loader.mjs tests/sim/short-route.mjs` and `tests/sim/flight.mjs` drive the route and fly the plane headless. `tests/e2e.mjs` is 003's regression with its route and ending steps updated. Results: see *Short Approach: results* at the end of this section.
 
 ## Short Approach: results
 
