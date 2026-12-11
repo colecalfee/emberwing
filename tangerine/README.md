@@ -2,9 +2,41 @@
 
 Playable prototype 001: a companion to Emberwing. It runs on its own and changes nothing in Emberwing.
 
+## Short Approach (this branch)
+
+A shorter drive into the hangar, then you get in the plane and fly off. Branched from Drive In 003 (`eca8d35`), which is kept unchanged on `claude/tangerine-drive-in-prototype-r9lcyp`; its single file `dist/index.html` is left here byte-for-byte (`node tests/check-003.mjs` checks both).
+
+**Play:** `dist/short-approach/index.html`, one self-contained page (`node build-edition.mjs` writes it).
+
+**The drive.** The long rally route is gone. You start on gravel just before one loose right-hander (tightest radius about 50 m), climb a short rise to a saddle in the ridge, and at the crest the basin, the runway and the hangar open up below you; then a long open descent onto the concrete apron. 592 m of road. The car, its physics, the sound and the camera are 003's, untouched. Park anywhere on the apron clear of the yellow taxi lane: the switch-off prompt appears when you are stopped there (no checkpoint).
+
+**The handoff.** `E` switches off (the engine goes quiet and ticks), `E` steps out, you walk about 10–15 s into the hangar shade, `E` at the plane's door puts you straight in the left seat: no card, no menu. The starter turns, the prop catches.
+
+**The flight is free, not guided.** It is First Circuit's six-degree-of-freedom light-single model (`src/flight/`, copied unchanged from `claude/emberwing-civilian-prototype-jrpr9b` commit `3a85b82`; unarmed, its handbook figures recalled and unverified). `src/planeSim.js` adds what that model never had, because First Circuit starts on final approach: wheels on the ground (rolling resistance, side grip, nosewheel steering, the nosewheel's weight, the tail limit), the propeller's static pull below about 30 kt (the model's propeller made no thrust standing still), and keyboard shaping. Nothing is scripted: you open the throttle, keep it straight, rotate, climb, turn and throttle back yourself. Three light hands are on: with the roll keys released the wings ease back toward level; with the pitch keys released it holds about 70 kt (60 kt close to the ground) and damps the climb-and-dive swing; a held pull is softened as the wing nears the stall. Flaps are fixed at 10°. No crash: the ground holds the wheels wherever you touch it.
+
+| Plane | |
+|---|---|
+| Throttle lever | `W` up · `S` down (it stays where you leave it) |
+| Pitch | `↓` nose up (pull) · `↑` nose down |
+| Bank | `←` `→` |
+| Steer on the ground · rudder | `A` `D` (on the ground `←` `→` steer too) |
+| Wheel brakes | `Space` |
+| Cockpit → chase → look back at the road | `C` |
+| Drive it again | `Enter` in the air, or `Esc` then `R` at any time |
+
+Takeoff: hold `W` until the lever is up (prompted), keep it straight, and at about 48 kt hold `↓`. It leaves the ground at about 56 kt, roughly 220 m from the hangar.
+
+**Sound.** Gravel to concrete under the tyres (003's surface mix), the hangar's room tone and reverb, the plane's starter, prop and engine, and wind that rises with airspeed (softer from the cockpit). No soundtrack. Everything is generated with standard Web Audio nodes; the car engine runs on the main thread under the delivery sandbox as before.
+
+**Reduced motion** (`N`): as before, plus the cockpit camera does not roll the horizon with the wings.
+
+**Tests.** `node tests/short-approach.mjs` plays the whole thing from a cold load by real key events, on the single file under the delivery page's exact header; `--url=http://localhost:4173` runs it on the dev server. `node --import ./tests/sim/three-loader.mjs tests/sim/short-route.mjs` and `tests/sim/flight.mjs` drive the route and fly the plane headless. `tests/e2e.mjs` is 003's regression with its route and ending steps updated. Results: see *Short Approach: results* at the end of this section.
+
+<!-- results -->
+
 ## Play
 
-The game is reviewed as one self-contained page, `dist/index.html` (see *Single-file edition*). Nothing needs installing to play that page.
+Drive In 003 was reviewed as one self-contained page, `dist/index.html` (see *Single-file edition*). Nothing needs installing to play that page. The Short Approach page is `dist/short-approach/index.html`.
 
 For development only: `node tangerine/serve.mjs` serves the unbundled sources at `http://localhost:4173` (Node 18 or newer, no dependencies). Add `?fps` to show the frame rate and render scale.
 
