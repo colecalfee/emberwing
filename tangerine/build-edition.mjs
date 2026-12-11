@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Builds the single-file edition: tangerine/dist/index.html.
+// Builds the single-file edition. Short Approach: writes tangerine/dist/short-approach/index.html
+// (dist/index.html is the retained Drive In 003 edition, built from bbdecd2; this script no longer
+// writes it). --out=<path relative to tangerine/> writes elsewhere.
 // One self-contained page: three.js and every module bundled into one inline <script type="module">,
 // no importmap, no external file, no network. It is made to run under a strict sandbox
 // (script-src 'unsafe-inline'; connect-src 'none'; worker-src 'none'), where no worklet module can be
@@ -13,6 +15,7 @@ import { execSync } from 'node:child_process';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const LIMIT = 4 * 1024 * 1024;
+const OUT = (process.argv.find((a) => a.startsWith('--out=')) || '--out=dist/short-approach/index.html').slice(6);
 
 const out = await build({
   entryPoints: [join(root, 'src/main.js')],
@@ -41,6 +44,6 @@ html = html.replace('<head>', `<head>\n<meta name="tangerine:source" content="${
 if (/\ssrc=["']|<link\s|@import|url\(\s*["']?(?!data:)/i.test(html.replace(js, ''))) throw new Error('the page still references an external file');
 const bytes = Buffer.byteLength(html);
 if (bytes > LIMIT) throw new Error(`edition is ${bytes} bytes, over the 4 MB limit`);
-mkdirSync(join(root, 'dist'), { recursive: true });
-writeFileSync(join(root, 'dist/index.html'), html);
-console.log(`dist/index.html  ${(bytes / 1024).toFixed(0)} kB  (source ${rev})`);
+mkdirSync(dirname(join(root, OUT)), { recursive: true });
+writeFileSync(join(root, OUT), html);
+console.log(`${OUT}  ${(bytes / 1024).toFixed(0)} kB  (source ${rev})`);

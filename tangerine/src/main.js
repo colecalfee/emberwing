@@ -5,7 +5,8 @@ import { buildLandscape, SKY } from './terrain.js';
 import { buildCar, CAR } from './car.js';
 import { CarPhysics, CONFIGS } from './carPhysics.js';
 import { buildHangar } from './hangar.js';
-import { buildPlane, PLANE, PLANE_DOOR } from './plane.js';
+import { buildPlane, PLANE_DOOR, PLANE_EYE } from './plane.js';
+import { PlaneSim } from './planeSim.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 import { Dust, Grit, Tracks, contactShade } from './fx.js';
@@ -152,7 +153,7 @@ const audio = CAPTURE ? makeRecorder(new Audio()) : new Audio();
 const rig = new CameraRig(camera);
 rig.reduced = settings.reduced;
 
-let land, car, phys, hangar, plane, dust, grit, tracks, shade;
+let land, car, phys, hangar, plane, planeSim, dust, grit, tracks, shade;
 const colliderPlane = [];
 
 const G = {
@@ -181,6 +182,12 @@ const G = {
   bumpCooldown: 0,
   startedAudioAt: -1,
   seenHangar: false,
+  planeView: 'cockpit',
+  runT: 0, // seconds since Enter started the car (stops counting at the first liftoff)
+  airborneAt: -1, // runT at the first liftoff
+  parkedAt: -1, // runT when the engine was switched off on the apron
+  flightT: 0,
+  lookBackSeen: false,
 };
 
 function startPose() {
@@ -190,18 +197,34 @@ function startPose() {
 }
 
 const PLANE_HOME_U = -7.2;
+// The plane's frame is the hangar's own (see planeSim.js): x across the door, y up from the floor, z = -u.
+function planeGroundY(x, z) {
+  const w = W.hangarWorld(-z, x);
+  if (W.inHangar(w.x, w.z, 0.5)) return 0;
+  return W.heightAt(w.x, w.z) - W.HANGAR.floorY;
+}
+function planeBounds(x, z) {
+  // inside the hangar the wheels stay where the wings clear the door posts and walls
+  if (z > -1) return [clamp(x, -4.2, 4.2), Math.min(z, W.HANGAR.depth - 4)];
+  return [x, z];
+}
 function resetPlaneState() {
-  G.plane = { u: PLANE_HOME_U, v: 0, yawDev: 0, speed: 0, alt: 0, pitch: 0, bank: 0, throttle: 0, rpm: 0, on: false, airborne: false, airT: 0, liftU: 0 };
+  planeSim.reset(0, -PLANE_HOME_U - 0.35, 0);
+  G.plane = { u: PLANE_HOME_U, v: 0, alt: 0, speed: 0, kt: 0, agl: 0, pitch: 0, bank: 0, heading: 0, climb: 0, throttle: 0, lever: 0, rpm: 0, on: false, airborne: false, airT: 0, liftU: 0, touchdowns: 0 };
   applyPlanePose();
   plane.setProp(0, 0);
+  plane.setCockpit(false);
 }
 function applyPlanePose() {
+  const mp = planeSim.meshPose();
+  plane.root.position.set(mp.pos[0], mp.pos[1], mp.pos[2]);
+  plane.root.quaternion.set(mp.q[0], mp.q[1], mp.q[2], mp.q[3]);
+  plane.body.rotation.set(0, 0, 0);
   const P = G.plane;
-  plane.root.position.set(P.v, P.alt, -P.u);
-  plane.root.rotation.set(0, P.yawDev, 0);
-  plane.body.rotation.order = 'YXZ';
-  plane.body.rotation.x = P.pitch;
-  plane.body.rotation.z = P.bank;
+  P.u = -mp.pos[2]; P.v = mp.pos[0]; P.alt = mp.pos[1];
+  P.speed = planeSim.speed; P.kt = planeSim.kt; P.agl = planeSim.agl; P.climb = planeSim.climb;
+  P.pitch = planeSim.e.pitch; P.bank = planeSim.e.bank; P.heading = planeSim.e.heading;
+  P.lever = planeSim.lever; P.throttle = planeSim.power; P.touchdowns = planeSim.touchdowns;
 }
 
 async function init() {
@@ -212,6 +235,7 @@ async function init() {
   phys = new CarPhysics();
   hangar = buildHangar(scene, land.colliders);
   plane = buildPlane();
+  planeSim = new PlaneSim(planeGroundY, planeBounds);
   hangar.root.add(plane.root);
   dust = new Dust(scene);
   grit = new Grit(scene);
@@ -259,6 +283,8 @@ function resetWorld() {
   G.events.length = 0;
   G.seenHangar = false;
   G.camView = 'chase';
+  G.planeView = 'cockpit';
+  G.runT = 0; G.airborneAt = -1; G.parkedAt = -1; G.flightT = 0; G.lookBackSeen = false;
   resetPlaneState();
   dust.clear();
   grit.clear();
@@ -329,6 +355,7 @@ function switchOff() {
   phys.engineOn = false;
   G.timing = false;
   G.ticking = 0.001;
+  if (G.parkedAt < 0) G.parkedAt = G.runT;
   setState('parked');
   setPrompt('');
 }
@@ -357,23 +384,33 @@ function board() {
   if (G.state !== 'onfoot') return;
   setState('boarding');
   audio.doorOpen();
-  G.events.push({ at: G.time + 0.7, fn: () => audio.doorClose() });
-  G.events.push({ at: G.time + 1.3, fn: () => { audio.starter(0.8); } });
-  G.events.push({ at: G.time + 2.1, fn: () => { G.plane.on = true; G.plane.rpm = 1500; } });
-  G.events.push({ at: G.time + 2.7, fn: () => { if (G.state === 'boarding') setState('takeoff'); } });
-  cameraTo('planeChase', 2.6);
+  // straight from the hangar shade into the left seat: no menu, no card
+  G.planeView = 'cockpit';
+  G.events.push({ at: G.time + 0.55, fn: () => plane.setCockpit(true) });
+  G.events.push({ at: G.time + 0.8, fn: () => audio.doorClose() });
+  G.events.push({ at: G.time + 1.4, fn: () => { audio.starter(0.9); } });
+  G.events.push({ at: G.time + 2.25, fn: () => { G.plane.on = true; } });
+  G.events.push({ at: G.time + 2.6, fn: () => { if (G.state === 'boarding') setState('takeoff'); } });
+  cameraTo('cockpit', 1.1);
   setPrompt('');
 }
 
 function liftoff() {
   setState('airborne');
   G.plane.airborne = true;
-  G.plane.airT = 0;
+  G.plane.liftU = G.plane.u;
+  if (G.airborneAt < 0) G.airborneAt = G.runT;
   toast('Airborne', 2.5);
   setPrompt('');
-  G.events.push({ at: G.time + 3.0, fn: () => cameraTo('viewBack', 3.2) });
-  G.events.push({ at: G.time + 9.5, fn: () => endCard() });
 }
+
+function setPlaneView(v) {
+  G.planeView = v;
+  plane.setCockpit(v === 'cockpit');
+  if (v === 'lookBack') G.lookBackSeen = true;
+  rig.setMode(v === 'cockpit' ? 'cockpit' : v === 'chase' ? 'planeChase' : 'viewBack', 0);
+}
+const PLANE_VIEWS = ['cockpit', 'chase', 'lookBack'];
 
 function endCard() {
   if (G.state !== 'airborne') return;
@@ -386,7 +423,7 @@ function endCard() {
 }
 
 function replay() {
-  if (G.state !== 'end') return;
+  if (G.state === 'loading' || G.state === 'title') return;
   G.replays++;
   resetWorld();
   rig.update(0.001, camCtx(), input); // start the move from the opening frame, not the sky
@@ -423,20 +460,28 @@ const carFwd = new THREE.Vector3(), carUp = new THREE.Vector3();
 const planeWorld = new THREE.Vector3(), planeFwd = new THREE.Vector3();
 const lookBack = new THREE.Vector3();
 
+const _eye = new THREE.Vector3(), _pq = new THREE.Quaternion(), _hq = new THREE.Quaternion();
+const lookBackRoad = (() => { const a = W.routePoint(W.STATIONS.looseStart + 40), b = W.routePoint(W.STATIONS.crest); return new THREE.Vector3((a.x + b.x) / 2, 0, (a.z + b.z) / 2); })();
 function camCtx() {
   carFwd.set(0, 0, -1).applyQuaternion(phys.quat);
   plane.root.getWorldPosition(planeWorld);
   plane.root.getWorldDirection(planeFwd).negate(); // nose is -Z
-  const crest = W.routePoint(W.STATIONS.crest - 40);
-  lookBack.set(lerp(W.HANGAR.center.x, crest.x, 0.55), W.BASIN_LEVEL + 14, lerp(W.HANGAR.center.z, crest.z, 0.55));
+  // looking back: the road from the bend to the crest, and the hangar below it
+  lookBack.copy(lookBackRoad);
+  lookBack.y = W.heightAt(lookBack.x, lookBack.z) + 6;
+  // left-seat eye and the plane's attitude, in world space
+  _eye.copy(PLANE_EYE);
+  plane.root.localToWorld(_eye);
+  plane.root.getWorldQuaternion(_pq);
   const e = new THREE.Euler().setFromQuaternion(phys.quat, 'YXZ');
   return {
     carPos: phys.pos, carQuat: phys.quat, carFwd, carYaw: e.y, vel: phys.vel, speed: phys.speed, fwdSpeed: phys.fwdSpeed,
     eye: new THREE.Vector3(G.walker.x, G.walker.y + (settings.reduced ? 0 : Math.sin(G.walker.bob) * 0.022), G.walker.z),
     walkYaw: G.walker.yaw, walkPitch: G.walker.pitch,
-    planePos: planeWorld, planeFwd, lookBack,
+    planePos: planeWorld, planeFwd, lookBack, planeEye: _eye, planeQuat: _pq,
   };
 }
+void _hq;
 
 function updateCarVisual(dt) {
   car.group.position.copy(phys.pos);
@@ -627,45 +672,29 @@ function planeDoorWorld() {
   return plane.root.localToWorld(p);
 }
 
+function planeKeys() {
+  const h = (c) => input.held.has(c);
+  const flying = G.state === 'takeoff' || G.state === 'airborne';
+  if (!flying) return {};
+  return {
+    thrUp: h('KeyW'), thrDown: h('KeyS'),
+    pull: h('ArrowDown'), push: h('ArrowUp'),
+    left: h('ArrowLeft'), right: h('ArrowRight'),
+    rudL: h('KeyA'), rudR: h('KeyD'),
+    brake: h('Space'),
+  };
+}
+
 function updatePlane(dt) {
   const P = G.plane;
-  const thrIn = input.down('throttle') ? 1 : 0;
-  const idle = P.on ? 0.1 : 0;
-  const target = Math.max(idle, thrIn);
-  P.throttle += clamp(target - P.throttle, -dt * 1.2, dt * 0.75);
-  if (P.on) P.rpm = damp(P.rpm, lerp(850, 2700, P.throttle), 2.5, dt);
-  else P.rpm = damp(P.rpm, 0, 1.5, dt);
-  if (!P.airborne) {
-    if (G.state === 'takeoff') {
-      const acc = P.throttle * PLANE.maxThrust * (1 - P.speed / 48) - 0.012 * P.speed - (P.throttle < 0.2 ? 0.35 : 0);
-      P.speed = Math.max(0, P.speed + acc * dt);
-      const rud = (input.down('right') ? 1 : 0) - (input.down('left') ? 1 : 0);
-      const want = clamp(P.v * 0.05, -0.18, 0.18);
-      const yawRate = (-rud * 0.22 + (want - P.yawDev) * 1.6) * clamp(P.speed / 5, 0, 1);
-      P.yawDev += yawRate * dt;
-      P.u += P.speed * Math.cos(P.yawDev) * dt;
-      P.v -= P.speed * Math.sin(P.yawDev) * dt;
-      P.v = clamp(P.v, -6.5, 6.5);
-      const pull = input.down('brake');
-      const fast = P.speed > PLANE.vRotate * 0.92;
-      const auto = P.u > W.HANGAR.apronDepth + W.HANGAR.runwayLength * 0.62 && P.speed > PLANE.vRotate;
-      const pitchT = (pull && fast) || auto ? 0.18 : pull ? 0.025 : 0;
-      P.pitch += clamp(pitchT - P.pitch, -dt * 0.25, dt * 0.2);
-      if (auto && !P.autoNoted) { P.autoNoted = true; }
-      if (P.pitch > 0.1 && P.speed > PLANE.vLift) { P.liftU = P.u; liftoff(); }
-    }
-  } else {
-    P.airT += dt;
-    P.speed = Math.min(40, P.speed + dt * (P.throttle * 1.8 - 0.02 * P.speed));
-    const climb = clamp((P.speed - 22) * 0.42, 0, 5.8) * smoothstep(0, 1.5, P.airT);
-    P.alt += climb * dt;
-    P.pitch += clamp(0.12 - P.pitch, -dt * 0.08, dt * 0.08);
-    const turning = smoothstep(4, 7, P.airT);
-    P.bank += clamp(-0.32 * turning - P.bank, -dt * 0.2, dt * 0.2);
-    P.yawDev -= 0.1 * turning * dt;
-    P.u += P.speed * Math.cos(P.yawDev) * dt;
-    P.v -= P.speed * Math.sin(P.yawDev) * dt;
+  if (G.state === 'takeoff' || G.state === 'airborne') {
+    planeSim.update(dt, planeKeys(), P.on);
+    if (!P.airborne && planeSim.airborne) liftoff();
+    if (P.airborne) { P.airT += dt; G.flightT += dt; }
   }
+  // the prop: the model's rpm once running, a slow wind-up from the starter before that
+  const target = P.on ? Math.max(planeSim.rpm, 650) : 0;
+  P.rpm = damp(P.rpm, target, P.on ? 3 : 1.5, dt);
   applyPlanePose();
   plane.setProp(P.rpm, dt);
 }
@@ -726,6 +755,9 @@ function update(dt) {
     else if (input.pressed('confirm')) { phys.engineOn = true; phys.rpm = 1800; G.ticking = 0; setState('driving'); G.timing = true; }
   } else if (st === 'onfoot') {
     if (input.pressed('interact') && planeDoorWorld().distanceTo(_v.set(G.walker.x, G.walker.y - 0.64, G.walker.z)) < 2.7) board();
+  } else if (st === 'takeoff' || st === 'airborne') {
+    if (input.pressed('camera')) setPlaneView(PLANE_VIEWS[(PLANE_VIEWS.indexOf(G.planeView) + 1) % PLANE_VIEWS.length]);
+    if (st === 'airborne' && input.pressed('confirm')) replay();
   } else if (st === 'end') {
     if (input.pressed('confirm')) { replay(); }
   }
@@ -750,6 +782,7 @@ function update(dt) {
   grit.update(dt);
 
   if (G.timing) G.driveTime += dt;
+  if (G.state !== 'title' && G.state !== 'inspect' && G.airborneAt < 0) G.runT += dt;
   if (G.ticking > 0) G.ticking += dt;
 
   // recovery fade
@@ -787,11 +820,15 @@ function update(dt) {
     else if (G.stateT < 6) prompt = `${K('W')}${K('A')}${K('S')}${K('D')} Walk &nbsp; ${K('Shift')} Jog`;
   } else if (G.state === 'takeoff') {
     const P = G.plane;
-    if (P.speed < 2 && P.throttle < 0.5) prompt = `Hold ${K('W')} Full throttle`;
-    else if (P.speed < PLANE.vRotate * 0.92) prompt = `Hold ${K('W')} &nbsp; ${K('A')}${K('D')} Keep it on the centreline`;
-    else prompt = `Hold ${K('S')} / ${K('↓')} Ease back and lift off`;
+    if (P.lever < 0.9 && P.kt < 20) prompt = `Hold ${K('W')} Throttle up`;
+    else if (P.kt < 48) prompt = `${K('A')}${K('D')} Steer &nbsp; ${K('C')} View`;
+    else prompt = `Hold ${K('↓')} Ease back`;
+  } else if (G.state === 'airborne') {
+    if (G.stateT > 2.5 && G.stateT < 11) prompt = `${K('↑')}${K('↓')} Pitch &nbsp; ${K('←')}${K('→')} Bank &nbsp; ${K('W')}${K('S')} Throttle`;
+    else if (G.stateT >= 11 && !G.lookBackSeen && G.stateT < 26) prompt = `${K('C')} Look back at the road`;
+    else if (G.stateT >= 26 && G.flightT > 26) prompt = `${K('Enter')} Drive it again`;
   }
-  if (G.state === 'takeoff' || G.state === 'airborne' || G.state === 'boarding' || G.state === 'end') updatePlane(dt);
+  if (G.state === 'takeoff' || G.state === 'airborne' || G.state === 'boarding' || G.state === 'end' || G.state === 'onfoot') updatePlane(dt);
   setPrompt(prompt);
 
   // ---- camera ----
@@ -836,9 +873,9 @@ function update(dt) {
     }
   } else if (G.state === 'takeoff' || G.state === 'airborne') {
     show(hud.speedo, true);
-    hud.spd.textContent = String(Math.round(G.plane.speed * 1.944));
+    hud.spd.textContent = String(Math.round(G.plane.kt));
     hud.unit.textContent = 'kt';
-    hud.gear.textContent = G.plane.airborne ? '' : '';
+    hud.gear.textContent = G.plane.airborne ? `${Math.round(Math.max(0, G.plane.agl) * 3.281 / 10) * 10} ft` : '';
   } else if (G.state === 'exiting' || G.state === 'onfoot' || G.state === 'boarding') show(hud.speedo, false);
   if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) show(hud.toast, false); }
 
@@ -866,11 +903,11 @@ function feedAudio(dt) {
     load: phys.load,
     thr: phys.throttle,
     slideV: planeRolling ? 0 : slideV,
-    speed: planeRolling ? P.speed : (G.state === 'airborne' || G.state === 'end' ? 0 : phys.speed),
+    speed: planeRolling ? P.speed : (G.state === 'airborne' || G.state === 'end' ? P.speed * (G.planeView === 'cockpit' ? 0.75 : 1) : phys.speed),
     surf: planeRolling ? [0, 0, 0, 0, 0, 1, 0] : _surfAvg,
     crunch: planeRolling ? 0 : crunch,
     slip: planeRolling ? 0 : slip,
-    grounded: planeRolling ? true : grounded > 0,
+    grounded: planeRolling ? true : (G.state === 'airborne' ? false : grounded > 0),
     shiftDip: phys.shiftTimer > 0,
     config: phys.config, boost: phys.boost, nitro: phys.nitroOn ? 1 : 0, limiter: phys.limitT > 0,
     stopTc: 0.18,
@@ -933,7 +970,8 @@ input.onFirstGesture = () => { audio.start(); if (G.startedAudioAt < 0) G.starte
 $('pause').addEventListener('pointerdown', (e) => { e.stopPropagation(); });
 
 function pausedInput() {
-  if (input.pressed('confirm') || input.pressed('pause') || input.pressed('click')) setPaused(false);
+  if (input.pressed('recover') && G.state !== 'title' && G.state !== 'inspect') { setPaused(false); replay(); }
+  else if (input.pressed('confirm') || input.pressed('pause') || input.pressed('click')) setPaused(false);
   else {
     if (input.pressed('mute')) { audio.setMuted(!audio.muted); refreshStatus(); }
     if (input.pressed('motion')) toggleReduced();
@@ -1063,7 +1101,8 @@ window.__tangerine = {
       x: phys.pos.x, y: phys.pos.y, z: phys.pos.z, fx: carFwd.x, fz: carFwd.z, s: q.s, d: q.d, dist: q.dist, hit: q.hit, upright: phys.upright,
       plane: { ...G.plane }, walker: { ...G.walker }, transitions: [...G.transitions], replays: G.replays,
       muted: audio.muted, reduced: settings.reduced, interior: G.interior, prompt: promptHTML.replace(/<[^>]+>/g, ''),
-      driveTime: G.driveTime, seenHangar: G.seenHangar,
+      driveTime: G.driveTime, seenHangar: G.seenHangar, runT: G.runT, parkedAt: G.parkedAt, airborneAt: G.airborneAt, flightT: G.flightT,
+      planeView: G.planeView, camMode: rig.mode, lookBackSeen: G.lookBackSeen, cockpitVisible: plane.cockpit.visible,
       hudVisible: ['title', 'legend', 'prompt', 'toast', 'speedo', 'pause', 'end', 'inspect'].filter((k) => !hud[k].classList.contains('hide')),
       masterGain: audio.master ? audio.master.gain.value : null,
       engineGain: audio.eng ? audio.eng.out.gain.value : null,
@@ -1077,6 +1116,7 @@ window.__tangerine = {
   apronTarget() { const w = W.hangarWorld(18, 17.5); return { x: w.x, z: w.z }; },
   planeDoor() { const p = planeDoorWorld(); return { x: p.x, z: p.z }; },
   hangarDoor() { return { ...W.HANGAR.doorCenter }; },
+  groundAt(x, z) { return W.heightAt(x, z); },
   // test-only: place the car on the route (used for screenshots / quick checks, never in play)
   collidersNear(x, z) { return land.colliders.near(x, z).map((c) => ({ ...c })); },
   place(s, speed = 0) {

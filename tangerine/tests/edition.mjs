@@ -19,7 +19,7 @@ const results = [];
 const check = (name, ok, detail = '') => { results.push(ok); console.log(ok ? 'PASS' : 'FAIL', name, detail); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const size = statSync(process.env.EDITION_FILE || join(here, '..', 'dist', 'index.html')).size;
+const size = statSync(process.env.EDITION_FILE || join(here, '..', 'dist', 'short-approach', 'index.html')).size;
 check('edition: one file under 4 MB', size < 4 * 1024 * 1024, `${(size / 1024).toFixed(0)} kB`);
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });

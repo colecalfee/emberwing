@@ -207,12 +207,56 @@ export function buildPlane() {
   ex.position.set(0.25, 0.84, -1.6);
   body.add(ex);
 
+  // Short Approach: the cockpit, seen only from the left seat. A panel, a glareshield, the
+  // two yokes and a few round instruments; the fuselage is drawn from inside as well.
+  const cockpit = new THREE.Group();
+  cockpit.visible = false;
+  {
+    const panelM = new THREE.MeshStandardMaterial({ color: 0x24272a, roughness: 0.85 });
+    const shieldM = new THREE.MeshStandardMaterial({ color: 0x101214, roughness: 1 });
+    const faceM = new THREE.MeshStandardMaterial({ color: 0x0c0d0e, roughness: 0.5 });
+    const ringM = new THREE.MeshStandardMaterial({ color: 0xb9bcbf, roughness: 0.4, metalness: 0.6 });
+    const needleM = new THREE.MeshBasicMaterial({ color: 0xf2efe6 });
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.44, 0.06), panelM);
+    panel.position.set(0, 1.36, -0.86); panel.rotation.x = -0.12; cockpit.add(panel);
+    const shield = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.05, 0.26), shieldM);
+    shield.position.set(0, 1.6, -0.84); cockpit.add(shield);
+    for (let k = 0; k < 6; k++) {
+      const g = new THREE.Group();
+      g.position.set(-0.46 + (k % 3) * 0.15, 1.45 - Math.floor(k / 3) * 0.15, -0.82);
+      g.rotation.x = -0.12;
+      const face = new THREE.Mesh(new THREE.CircleGeometry(0.058, 20), faceM); face.position.z = 0.032; g.add(face);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.008, 6, 24), ringM); ring.position.z = 0.034; g.add(ring);
+      const needle = new THREE.Mesh(new THREE.PlaneGeometry(0.006, 0.048), needleM); needle.position.set(0, 0, 0.036); needle.geometry.translate(0, 0.022, 0);
+      needle.rotation.z = -0.6 + k * 0.7; g.add(needle);
+      cockpit.add(g);
+    }
+    for (const sx of [-0.28, 0.28]) {
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.22, 8), dark);
+      col.rotation.x = Math.PI / 2; col.position.set(sx, 1.3, -0.72); cockpit.add(col);
+      const yoke = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.016, 6, 18, Math.PI), dark);
+      yoke.rotation.z = Math.PI; yoke.position.set(sx, 1.34, -0.61); cockpit.add(yoke);
+    }
+    const floor = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.04, 1.6), shieldM);
+    floor.position.set(0, 0.95, 0.1); cockpit.add(floor);
+  }
+  body.add(cockpit);
+
   root.traverse((o) => { if (o.isMesh) o.receiveShadow = true; });
   void mergeGeometries;
   return {
     root,
     body,
     prop,
+    cockpit,
+    /** From the left seat: draw the cabin from inside, clear the glass, show the panel. */
+    setCockpit(on) {
+      cockpit.visible = on;
+      cab.visible = !on;
+      paint.side = on ? THREE.DoubleSide : THREE.FrontSide;
+      glassM.opacity = on ? 0.12 : 0.78;
+      paint.needsUpdate = true;
+    },
     setProp(rpm, dt) {
       const blades = prop.userData.blades;
       blades.rotation.z += (rpm / 60) * Math.PI * 2 * dt;
@@ -224,6 +268,8 @@ export function buildPlane() {
 }
 
 // Door position for boarding (left side, local)
+// Left-seat eye point, mesh frame (Short Approach)
+export const PLANE_EYE = new THREE.Vector3(-0.27, 1.74, -0.12);
 export const PLANE_DOOR = new THREE.Vector3(-0.9, 0, 0.2);
 // Takeoff numbers (fictional, tuned for feel)
 export const PLANE = { vRotate: 25, vLift: 27.5, maxThrust: 2.7 };

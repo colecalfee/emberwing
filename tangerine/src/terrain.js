@@ -622,9 +622,12 @@ function buildScatter(colliders) {
     }
   }
   // the start: a small outcrop behind the parked car
+  const st0 = routePoint(0);
   for (let k = 0; k < 14; k++) {
     const a = rnd() * 6.28, r = rnd() * 14;
-    const x = 4 + Math.cos(a) * r * 1.4, z = -26 + Math.sin(a) * r * 0.5;
+    // Short Approach: placed behind the new start (003 used fixed coordinates at its own start)
+    const lx = Math.cos(a) * r * 1.4, lz = -18 + Math.sin(a) * r * 0.5;
+    const x = st0.x - st0.tz * lx + st0.tx * lz, z = st0.z + st0.tx * lx + st0.tz * lz;
     addRock(x, z, 0.6 + rnd() * 2.4, true, 0.9);
   }
   // general scatter over the landscape
@@ -680,7 +683,7 @@ function buildScatter(colliders) {
     ]);
     const tops = [];
     const mats = [];
-    for (let s = 60; s < STATIONS.roughStart + 160; s += 58) {
+    for (let s = 60; s < Math.min(STATIONS.roughStart + 160, STATIONS.crest - 20); s += 58) { // Short Approach: stop at the crest
       const p = routePoint(s);
       const d = -(halfWidthAt(s) + 11);
       const x = p.x - p.tz * d, z = p.z + p.tx * d;

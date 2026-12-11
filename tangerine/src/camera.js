@@ -6,6 +6,7 @@ import { clamp, lerp } from './noise.js';
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _m = new THREE.Matrix4();
 const UP = new THREE.Vector3(0, 1, 0);
+const _X = new THREE.Vector3(1, 0, 0), _q = new THREE.Quaternion();
 
 function lookQuat(pos, target, up = UP, out = new THREE.Quaternion()) {
   _m.lookAt(pos, target, up);
@@ -155,6 +156,19 @@ export class CameraRig {
     return 52;
   }
 
+  // the left seat: the eye rides with the airplane. With reduced motion the horizon is not rolled.
+  cockpit(ctx, p, q) {
+    p.copy(ctx.planeEye);
+    q.copy(ctx.planeQuat);
+    if (this.reduced) {
+      const e = new THREE.Euler().setFromQuaternion(q, 'YXZ');
+      q.setFromEuler(new THREE.Euler(e.x, e.y, 0, 'YXZ'));
+    }
+    // a touch of downward look so the panel's top edge and the nose sit low in the picture
+    q.multiply(_q.setFromAxisAngle(_X, -0.06));
+    return 62;
+  }
+
   viewBackPose(ctx, p, q, dt) {
     // ahead of and beside the climbing plane, looking back past it across
     // the basin, the hangar and the road over the ridge
@@ -188,6 +202,7 @@ export class CameraRig {
       case 'firstPerson': fov = this.firstPerson(ctx, p, q); break;
       case 'planeChase': fov = this.planeChase(ctx, p, q, dt); break;
       case 'viewBack': fov = this.viewBackPose(ctx, p, q, dt); break;
+      case 'cockpit': fov = this.cockpit(ctx, p, q); break;
       case 'fixed': p.copy(this.pos); q.copy(this.quat); fov = this.fov; break;
     }
     if (this.blend) {

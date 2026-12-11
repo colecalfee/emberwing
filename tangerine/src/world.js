@@ -72,17 +72,16 @@ export function inHangar(x, z, margin = 0) {
 
 // ---------------------------------------------------------------------------
 // The route. Control points (x east, z south) with a section label per span.
-// start → playa hardpack (speed) → rough wash → loose bend → climb → crest →
-// descent to the apron. The hangar is hidden by the ridge until the crest.
+// Short Approach: a short gravel run east, one loose right-hander, a short climb to the
+// saddle in the ridge, the crest (the hangar comes into view), then the long open descent
+// to the apron. The hangar is hidden by the ridge until the crest.
+// (Drive In 003's long route, start → playa → rough wash → loose bend → climb, is kept on its
+// own branch, claude/tangerine-drive-in-prototype-r9lcyp.)
 const CONTROL = [
-  [36, 3, 'start'], [0, 0, 'start'], [-120, -6, 'start'], [-250, 14, 'start'], [-380, 66, 'playa'],
-  [-650, 228, 'playa'], [-950, 420, 'playa'], [-1250, 598, 'playa'], [-1490, 752, 'rough'],
-  [-1630, 892, 'rough'], [-1696, 1076, 'rough'], [-1680, 1258, 'rough'], [-1604, 1416, 'run'],
-  [-1520, 1494, 'run'], [-1400, 1538, 'run'], [-1270, 1560, 'loose'], [-1170, 1568, 'loose'],
-  [-1134.6, 1582.6, 'loose'], [-1120, 1618, 'loose'], [-1119, 1680, 'climb'], [-1106, 1820, 'climb'],
-  [-1090, 1960, 'climb'], [-1068, 2072, 'climb'], [-1050, 2180, 'descent'],
-  [-1012, 2330, 'descent'], [-972, 2452, 'descent'], [-950, 2530, 'apron'], [-916, 2572, 'apron'],
-  [-896, 2585, 'apron'],
+  [-1290, 2163, 'start'], [-1258, 2164, 'start'], [-1226, 2167, 'run'], [-1196, 2172, 'loose'],
+  [-1168, 2182, 'loose'], [-1146, 2200, 'loose'], [-1133, 2226, 'loose'], [-1124, 2258, 'climb'],
+  [-1104, 2314, 'climb'], [-1074, 2366, 'descent'], [-1036, 2432, 'descent'],
+  [-994, 2488, 'descent'], [-950, 2530, 'apron'], [-916, 2572, 'apron'], [-896, 2585, 'apron'],
 ];
 
 export const SECTION = { start: 0, playa: 1, rough: 2, loose: 3, climb: 4, descent: 5, apron: 6, run: 7 };
@@ -260,7 +259,7 @@ const BUTTES = [
   [-2700, 260, 240, 78], [640, 1480, 300, 54], [-260, -980, 260, 46], [-2350, 2950, 360, 96],
   [420, 3400, 420, 64], [-3100, 1500, 280, 120], [1500, -300, 380, 70], [-1900, -1500, 320, 85],
 ];
-const RIDGE_Z = 2186;
+const RIDGE_Z = 2386; // Short Approach: 200 m nearer the hangar (003: 2186)
 const runwayEnd = hangarWorld(HANGAR.apronDepth + HANGAR.runwayLength + 40, 0);
 const basinStart = { x: HC.x - D.x * 30, z: HC.z - D.z * 30 };
 

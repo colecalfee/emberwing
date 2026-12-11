@@ -193,25 +193,36 @@ try {
   check('board: inside, interior light/sound engaged and prompt at the plane door', /Board/.test(s.prompt) && s.interior > 0.8, `prompt="${s.prompt}" interior=${s.interior.toFixed(2)}`);
   await page.keyboard.press('KeyE');
   await waitState('takeoff', 30000);
-  check('board: E boards; camera hands off to the plane', true);
-  await page.keyboard.down('KeyW');
-  let rotated = false, liftShot = false;
-  const tt = Date.now();
-  while (Date.now() - tt < 6 * 60 * 1000) {
-    s = await snap();
-    if (!rotated && /Ease back/.test(s.prompt)) { await page.keyboard.down('KeyS'); rotated = true; log('rotating at', (s.plane.speed * 1.944).toFixed(0), 'kt'); }
-    if (s.state === 'airborne' && !liftShot && s.plane.alt > 2.5) { await page.screenshot({ path: join(SHOTS, '03-liftoff.png') }); liftShot = true; }
-    if (s.state === 'end') break;
-    await sleep(50);
-  }
-  await page.keyboard.up('KeyS'); await page.keyboard.up('KeyW');
+  s = await snap();
+  check('board: E boards; straight into the cockpit', s.camMode === 'cockpit' && s.cockpitVisible, `cam=${s.camMode}`);
+  // Short Approach: W is the throttle lever (it stays up), ↓ is the stick (pull), A/D steer on the ground
+  const takeOff = async () => {
+    await page.keyboard.down('KeyW');
+    let rotated = false, liftShot = false;
+    const tt = Date.now();
+    while (Date.now() - tt < 6 * 60 * 1000) {
+      s = await snap();
+      if (s.plane.lever > 0.98) await page.keyboard.up('KeyW');
+      if (!rotated && /Ease back/.test(s.prompt)) { await page.keyboard.down('ArrowDown'); rotated = true; log('rotating at', s.plane.kt.toFixed(0), 'kt'); }
+      if (s.state === 'airborne' && !liftShot && s.plane.agl > 2.5) { await page.screenshot({ path: join(SHOTS, '03-liftoff.png') }); liftShot = true; }
+      if (s.state === 'airborne' && s.plane.agl > 4) break;
+      await sleep(50);
+    }
+    await page.keyboard.up('ArrowDown'); await page.keyboard.up('KeyW');
+    return rotated;
+  };
+  const rotated = await takeOff();
   check('takeoff: player rotation lifts the plane off', s.transitions.includes('airborne') && rotated, `lift at u=${s.plane.liftU.toFixed(0)} m`);
-  await gameWait(1.0);
+  await gameWait(4.0);
+  s = await snap();
+  check('flight: free flight continues; no ending card', s.state === 'airborne' && !s.hudVisible.includes('end') && s.plane.agl > 4, `agl ${s.plane.agl.toFixed(0)} m`);
+  await page.keyboard.press('KeyC'); await page.keyboard.press('KeyC');
+  await gameWait(2.0);
   await page.screenshot({ path: join(SHOTS, 'view-back-end.png') });
   s = await snap();
-  check('end: ending card shows', s.state === 'end' && s.hudVisible.includes('end'));
+  check('flight: C twice looks back', s.camMode === 'viewBack');
   const tr = s.transitions;
-  const once = ['parked', 'exiting', 'onfoot', 'boarding', 'takeoff', 'airborne', 'end'].every((k) => tr.filter((x) => x === k).length === 1);
+  const once = ['parked', 'exiting', 'onfoot', 'boarding', 'takeoff', 'airborne'].every((k) => tr.filter((x) => x === k).length === 1);
   check('state: each handoff happened exactly once', once, tr.join(' → '));
 
   // ---- I/J. replays ----
@@ -220,7 +231,7 @@ try {
     await sleep(150);
     s = await snap();
     const leftovers = s.hudVisible.filter((k) => ['end', 'toast', 'prompt', 'pause', 'inspect'].includes(k));
-    check(`replay ${r}: Enter restarts at the car with clean UI and state`, (s.state === 'starting' || s.state === 'driving') && leftovers.length === 0 && s.plane.u === -7.2 && !s.plane.on && s.plane.alt === 0 && Math.abs(s.s - 36) < 2 && s.driveTime < 1,
+    check(`replay ${r}: Enter restarts at the car with clean UI and state`, (s.state === 'starting' || s.state === 'driving') && leftovers.length === 0 && s.plane.u === -7.2 && !s.plane.on && Math.abs(s.plane.agl) < 0.05 && Math.abs(s.s - 36) < 2 && s.driveTime < 1,
       `state=${s.state} leftovers=${leftovers} plane.u=${s.plane.u} s=${s.s.toFixed(1)}`);
     check(`replay ${r}: plane and engine audio silent, mute kept`, (s.planeGain ?? 0) < 0.02 && s.muted && s.masterGain < 0.02, `plane=${s.planeGain} master=${s.masterGain}`);
     await waitState('driving', 20000);
@@ -233,14 +244,10 @@ try {
     await bot.walkTo(() => page.evaluate(() => window.__tangerine.hangarDoor()), 3);
     await bot.walkTo(() => page.evaluate(() => window.__tangerine.planeDoor()), 1.6);
     await page.keyboard.press('KeyE'); await waitState('takeoff', 30000);
-    await page.keyboard.down('KeyW');
-    let rot = false;
-    const t2 = Date.now();
-    while (Date.now() - t2 < 6 * 60 * 1000) { s = await snap(); if (!rot && /Ease back/.test(s.prompt)) { await page.keyboard.down('KeyS'); rot = true; } if (s.state === 'end') break; await sleep(50); }
-    await page.keyboard.up('KeyS'); await page.keyboard.up('KeyW');
+    await takeOff();
     s = await snap();
     const tr2 = s.transitions;
-    check(`replay ${r}: full handoff sequence again, each once`, s.state === 'end' && ['parked', 'onfoot', 'takeoff', 'airborne', 'end'].every((k) => tr2.filter((x) => x === k).length === r + 1), `replays=${s.replays}`);
+    check(`replay ${r}: full handoff sequence again, each once`, s.state === 'airborne' && ['parked', 'onfoot', 'takeoff', 'airborne'].every((k) => tr2.filter((x) => x === k).length === r + 1), `replays=${s.replays}`);
   }
 } catch (e) {
   if (e.message !== '__quick_done__') { check('no exception', false, e.stack); await page.screenshot({ path: join(SHOTS, 'failure.png') }).catch(() => {}); }
