@@ -24,5 +24,8 @@
 </section>
 <div id="firstFlightCount" hidden aria-live="assertive"></div>
 <div id="hud"><ol id="objectives" aria-label="Mission progress"><li><span aria-hidden="true">✓</span>Penetrate Defenses</li><li><span aria-hidden="true">✓</span>Destroy Launch Site</li><li><span aria-hidden="true">✓</span>Escape North</li></ol><div id="runClock" aria-label="Run timer"><span id="runTime">00:00.0</span><small id="runBest" hidden></small></div><div id="grade"></div><div id="flash"></div><div id="compass" aria-label="Heading"><i></i></div><div id="reticle"></div><div id="capture" hidden></div><div id="target" hidden></div><div id="banditCue" hidden aria-hidden="true"></div><div id="radio" role="status" hidden></div><div id="health" aria-label="Hull"></div><div id="crash">FLIGHT TERMINATED</div><div id="complete"></div></div>
+<aside id="trainingPfd" hidden aria-label="Flight instruments">
+<canvas id="trainingPfdCanvas" width="640" height="196" aria-hidden="true"></canvas>
+</aside>
 <script type="module">import('./src/level1/game.js').catch(error=>{document.getElementById('loadError').hidden=false;document.getElementById('deploy').textContent='UNABLE TO LAUNCH';console.error(error);});</script>
 </body></html>

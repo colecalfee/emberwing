@@ -541,3 +541,19 @@ body[data-onboarding="false"] canvas{
 @media(max-width:700px){
  #firstFlight,#firstFlightCount{display:none!important}
 }
+body[data-mode="training"] #objectives,body[data-mode="training"] #runClock,body[data-mode="training"] #health,body[data-mode="training"] #reticle,body[data-mode="training"] #capture,body[data-mode="training"] #target,body[data-mode="training"] #banditCue,body[data-mode="training"] #compass,body[data-mode="training"] #touchFire,body[data-mode="training"] #touchMissile,body[data-mode="training"] #touchBoost{display:none!important}
+body[data-mode="training"] #firstFlight,body[data-mode="training"] #firstFlightCount{display:none!important}
+#trainingPfd{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:6;pointer-events:none}
+#trainingPfd[hidden]{display:none!important}
+#trainingPfdCanvas{display:block;width:min(640px,92vw);height:auto;opacity:.94}
+#trainingPower{display:none}
+@media(pointer:coarse){
+ body[data-mode="training"] #trainingPower{display:block}
+ body[data-mode="training"] #touchControls{display:block}
+ #trainingPfd{left:max(8px,env(safe-area-inset-left));right:auto;bottom:auto;top:max(8px,env(safe-area-inset-top))}
+ #trainingPfdCanvas{width:min(400px,58vw)}
+}
+#trainingPower button{position:absolute;pointer-events:auto;touch-action:none;border:1px solid rgba(236,233,223,.34);background:rgba(11,14,13,.28);color:#ece9df;letter-spacing:.12em;font:600 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+#touchPowerUp,#touchPowerDown{right:max(28px,env(safe-area-inset-right));width:68px;height:40px;border-radius:12px}
+#touchPowerUp{top:46%}
+#touchPowerDown{top:calc(46% + 48px)}

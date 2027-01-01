@@ -29,7 +29,7 @@ npm run build
 npm start
 ```
 
-Then open `http://127.0.0.1:8892/` for the public first-flight experience, or `/play.html` for the raw game entry used by verification.
+Then open `http://127.0.0.1:8892/` for the public first-flight experience, or `/play.html` for the raw game entry used by verification. Training is opt-in at `/play.html?mode=training` and is documented in [docs/TRAINING.md](docs/TRAINING.md). The strike briefing does not change.
 
 Useful commands:
 
