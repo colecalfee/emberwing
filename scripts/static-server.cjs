@@ -18,7 +18,7 @@ const MIME={
 
 function safePath(root,urlPath){
   const pathname=decodeURIComponent((urlPath||'/').split('?')[0]);
-  const rel=pathname==='/'?'index.html':pathname.replace(/^\/+/, '');
+  const rel=pathname.replace(/^\/+/, '')+(pathname.endsWith('/')?'index.html':'');
   const full=path.resolve(root,rel);
   const base=path.resolve(root)+path.sep;
   if(full!==path.resolve(root)&&!full.startsWith(base))return null;

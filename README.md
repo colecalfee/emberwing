@@ -1,8 +1,14 @@
 # Emberwing
 
-A cinematic browser flight mission across a long desert valley.
+[Fly River Run](https://colecalfee.github.io/emberwing/river-run/) · [Play Valley Strike](https://colecalfee.github.io/emberwing/)
 
-[Play Emberwing](https://colemanvii.github.io/emberwing/)
+## River Run
+
+Fly an assisted one-minute slalom in the SR22 or Vision Jet. Hold left or right to bank, then release to level the wings on your new heading. Speed and altitude are automatic. Fly closer to the center of each gate to score up to 600 points.
+
+Choose **Watch a run**, pause on a bend and compare the white release path with the orange turn. **Take control** lets you test the difference. Use Z to rewind six seconds, G to toggle the guide and R to restart. The flight model illustrates timing and turns. It is a game with no training credit.
+
+## Valley Strike
 
 **Destroy the target. Avoid bandits and SAMs. Exit north.**
 
@@ -46,7 +52,8 @@ Three.js 0.180.0 is bundled in `vendor/` with its MIT license. Launch has no ext
 
 ## Repository layout
 
-- `src/level1/` — canonical game source
+- `river-run/` — River Run page, styles and game module. Open `/river-run/` on the local server.
+- `src/level1/` — canonical Valley Strike source
 - `scripts/` — build, local server, browser checks and full-flight verification
 - `docs/` — design, QA and current implementation notes
 - `vendor/` — vendored runtime dependencies required in-browser
@@ -65,4 +72,4 @@ Historical numbered pages, release notes, legacy build scripts, retired workflow
 
 ## Active prototype
 
-`main` remains the published Level 1 experience. The separate [`level2-desert-prototype`](https://github.com/colemanvii/emberwing/tree/level2-desert-prototype) branch contains the open-desert Level 2 prototype at `level2.html`. It is not part of the published Level 1 site. Preserve this branch while Level 2 is being evaluated.
+`main` serves Valley Strike and River Run. The separate [`level2-desert-prototype`](https://github.com/colemanvii/emberwing/tree/level2-desert-prototype) branch contains the open-desert Level 2 prototype at `level2.html`. It is not part of the published Level 1 site. Preserve this branch while Level 2 is being evaluated.

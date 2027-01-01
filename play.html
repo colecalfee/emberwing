@@ -1,5 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101311"><meta name="description" content="Low-level strike. Destroy the launch site. Get out north."><meta property="og:type" content="website"><meta property="og:site_name" content="EMBERWING"><meta property="og:title" content="EMBERWING — Valley Strike"><meta property="og:description" content="Low-level strike. Destroy the launch site. Get out north."><meta property="og:url" content="https://colemanvii.github.io/emberwing/play.html"><meta property="og:image" content="https://colemanvii.github.io/emberwing/emberwing-og-v2.jpg"><meta property="og:image:secure_url" content="https://colemanvii.github.io/emberwing/emberwing-og-v2.jpg"><meta property="og:image:alt" content="EMBERWING Valley Strike — low-level jet flight through a desert valley"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="EMBERWING — Valley Strike"><meta name="twitter:description" content="Low-level strike. Destroy the launch site. Get out north."><meta name="twitter:image" content="https://colemanvii.github.io/emberwing/emberwing-og-v2.jpg"><link rel="canonical" href="https://colemanvii.github.io/emberwing/play.html"><link rel="image_src" href="https://colemanvii.github.io/emberwing/emberwing-og-v2.jpg"><title>Emberwing — Valley Strike</title><link rel="icon" href="data:,"><link rel="stylesheet" href="src/level1/flight.css?build=alien-encounter-v1"><link rel="stylesheet" href="src/level1/bandit-cue.css"><link rel="stylesheet" href="src/level1/touch.css?build=alien-encounter-v1"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101311"><meta name="description" content="Low-level strike. Destroy the launch site. Get out north."><meta property="og:type" content="website"><meta property="og:site_name" content="EMBERWING"><meta property="og:title" content="EMBERWING — Valley Strike"><meta property="og:description" content="Low-level strike. Destroy the launch site. Get out north."><meta property="og:url" content="https://colemanvii.github.io/emberwing/play.html"><meta property="og:image" content="https://colemanvii.github.io/emberwing/emberwing-og-v2.jpg"><meta property="og:image:secure_url" content="https://colemanvii.github.io/emberwing/emberwing-og-v2.jpg"><meta property="og:image:alt" content="EMBERWING Valley Strike — low-level jet flight through a desert valley"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="EMBERWING — Valley Strike"><meta name="twitter:description" content="Low-level strike. Destroy the launch site. Get out north."><meta name="twitter:image" content="https://colemanvii.github.io/emberwing/emberwing-og-v2.jpg"><link rel="canonical" href="https://colemanvii.github.io/emberwing/play.html"><link rel="image_src" href="https://colemanvii.github.io/emberwing/emberwing-og-v2.jpg"><title>Emberwing — Valley Strike</title><link rel="icon" href="data:,"><link rel="stylesheet" href="src/level1/flight.css?build=alien-encounter-v1"><link rel="stylesheet" href="src/level1/bandit-cue.css"><link rel="stylesheet" href="src/level1/touch.css?build=alien-encounter-v1">
+<style>
+#riverRun{display:none;position:fixed;right:clamp(24px,4vw,70px);top:max(24px,env(safe-area-inset-top));z-index:42;
+ align-items:center;gap:14px;min-height:44px;padding:0 17px;border-radius:5px;
+ background:#15212590;border:1px solid #fff6;color:#fffaf0;text-decoration:none;
+ font:600 12px/1 system-ui,sans-serif;letter-spacing:.01em;touch-action:manipulation}
+#riverRun span{font-size:17px;color:#ff925e}
+#riverRun:hover,#riverRun:focus-visible{background:#131b1eef;border-color:#ff925e}
+body[data-first-flight] #firstFlight:not([hidden]):not(.departing) ~ #riverRun{display:flex}
+@media(pointer:coarse),(max-width:900px){#riverRun{right:max(96px,calc(86px + env(safe-area-inset-right)));top:max(13px,env(safe-area-inset-top));padding:0 12px;gap:9px}}
+@media(max-width:700px){body[data-first-flight] #briefing:not([hidden]) ~ #riverRun{display:flex}}
+</style>
+</head>
 <body data-state="flight">
 <section id="briefing" aria-label="Mission briefing"><div class="brief">
 <p class="eyebrow">EMBERWING // EW-01</p>
@@ -22,6 +34,13 @@
   </div>
   <p class="firstFlightStart">PRESS ENTER TO BEGIN</p>
 </section>
+<a id="riverRun" href="river-run/">River Run <span aria-hidden="true">→</span></a>
+<script>
+ // Let the focused link receive Enter before the flight controls handle it.
+ window.addEventListener('keydown',event=>{
+  if(event.target.id==='riverRun' && event.key==='Enter')event.stopImmediatePropagation();
+ },true);
+</script>
 <div id="firstFlightCount" hidden aria-live="assertive"></div>
 <div id="hud"><ol id="objectives" aria-label="Mission progress"><li><span aria-hidden="true">✓</span>Penetrate Defenses</li><li><span aria-hidden="true">✓</span>Destroy Launch Site</li><li><span aria-hidden="true">✓</span>Escape North</li></ol><div id="runClock" aria-label="Run timer"><span id="runTime">00:00.0</span><small id="runBest" hidden></small></div><div id="grade"></div><div id="flash"></div><div id="compass" aria-label="Heading"><i></i></div><div id="reticle"></div><div id="capture" hidden></div><div id="target" hidden></div><div id="banditCue" hidden aria-hidden="true"></div><div id="radio" role="status" hidden></div><div id="health" aria-label="Hull"></div><div id="crash">FLIGHT TERMINATED</div><div id="complete"></div></div>
 <script type="module">import('./src/level1/game.js?build=alien-encounter-v1').catch(error=>{document.getElementById('loadError').hidden=false;document.getElementById('deploy').textContent='UNABLE TO LAUNCH';console.error(error);});</script>
